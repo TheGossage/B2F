@@ -1,0 +1,39 @@
+# Render Blueprint for the Branded to Film site.
+# In Render: New > Blueprint > pick this repository. Render reads this file,
+# asks for the secret values marked "sync: false", and deploys on every push.
+services:
+  - type: web
+    name: b2f-site
+    runtime: node
+    plan: starter            # a persistent disk needs a paid instance
+    region: ohio
+    buildCommand: echo "No build step - the site has no dependencies"
+    startCommand: node server.mjs
+    healthCheckPath: /
+    autoDeploy: true
+    disk:
+      name: b2f-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data/data
+      - key: UPLOADS_DIR
+        value: /var/data/uploads
+      - key: SITE_URL
+        value: https://www.brandedtofilm.com
+      # Secrets: Render asks for these when you create the Blueprint.
+      - key: LABS_API_KEY
+        sync: false
+      - key: LABS_AGENT_ID
+        sync: false
+      - key: LABS_KB_ID
+        sync: false
+      - key: LABS_VOICE_ID
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MAP_KEY
+        sync: false

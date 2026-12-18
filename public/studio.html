@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Studio — Branded to Film, Kingston</title>
+<meta name="description" content="The only soundstage between Toronto and Montreal: a 19,167 sq ft downtown Kingston broadcast building with a clear-span soundstage, the Grey Stage and an in-house AI pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#E8A33D;--teal:#7FA89C;--red:#E46A4F;--bg:#0B0B0C;--panel:#121114;--line:#222124;--text:#F2EDE4;--muted:#A39D93;--soft:#C9C3B8;--paper:#E4E8CF;--display:'Big Shoulders Display',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section[id],aside[id]{scroll-margin-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+a{color:var(--text);text-decoration:none}a:hover{color:var(--accent)}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.display{font-family:var(--display);font-weight:800;text-transform:uppercase;margin:0;overflow-wrap:break-word;line-height:.92}
+.h2{font-size:clamp(44px,6vw,88px)}
+.lede{color:var(--soft);font-size:18px;line-height:1.6;max-width:620px}
+.section{padding:128px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.btn-solid{background:var(--accent);color:var(--bg)}.btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
+.btn-line{border:1px solid #4A4743}.btn-line:hover{border-color:var(--accent)}
+.caption{margin:10px 0 0;font-size:12px;letter-spacing:.08em;color:#8C877E}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;}
+header nav.wrap{padding-top:12px;padding-bottom:12px}
+.logo{display:inline-flex;align-items:center;line-height:0}.logo img{display:block;height:52px;width:auto;transition:transform .2s ease}.logo:hover img{transform:rotate(-4deg) scale(1.04)}@media (prefers-reduced-motion:reduce){.logo img{transition:none}}
+.links{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;font-weight:500}
+.links a[aria-current]{color:var(--accent)}
+
+/* hero */
+.hero{position:relative;min-height:720px;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.9) 0%,rgba(11,11,12,.55) 45%,rgba(11,11,12,.1) 100%),linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
+.hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:96px}
+.hero h1{font-size:clamp(38px,6.2vw,100px);max-width:13ch;overflow-wrap:normal}
+.hero .lede{margin:28px 0 0}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+
+/* spec strip */
+.specs{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.spec{padding:36px 24px;border-left:1px solid var(--line)}.spec:first-child{border-left:0;padding-left:0}
+.spec b{display:block;font-family:var(--display);font-weight:700;font-size:52px;line-height:1}
+.spec span{display:block;margin-top:8px;color:var(--muted);font-size:14px;line-height:1.4}
+@media (max-width:640px){.spec{border-left:0;padding-left:0;border-top:1px solid var(--line)}.spec:first-child{border-top:0}}
+
+/* location */
+.location{background:var(--panel)}
+.map{margin:48px 0 0;background:var(--paper)}
+.map img{width:100%;height:auto}
+.markets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;margin-top:2px}
+.market{box-shadow:0 0 0 1px var(--line);padding:28px 24px;background:var(--bg)}
+.market b{display:block;font-family:var(--display);font-weight:800;font-size:48px;line-height:1;color:var(--accent)}
+.market .city{display:block;margin-top:10px;font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;color:var(--text)}
+.market span:not(.city){display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.4}
+.market.home{border-top:3px solid var(--red)}.market.home b{color:var(--text)}
+.market.nyc b{color:var(--teal)}
+.reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:24px;margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+.reach b{display:block;font-family:var(--display);font-weight:800;font-size:64px;line-height:1}
+.reach span{display:block;margin-top:8px;color:var(--soft);font-size:16px}
+/* soundstage */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:72px;align-items:center}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr);gap:48px}}
+@media (max-width:560px){.feature-list li{flex-direction:column;gap:4px}.feature-list li b{min-width:0}.grow div{padding:16px}.grow b{font-size:30px}}
+.grow{display:flex;align-items:stretch;gap:2px;margin-top:40px;background:var(--line)}
+.grow div{flex:1;min-width:0;background:var(--panel);padding:24px}
+.grow div:last-child{flex:1.9;border-top:3px solid var(--red)}
+.grow div:first-child{border-top:3px solid var(--teal)}
+.grow b{display:block;font-family:var(--display);font-weight:700;font-size:44px;line-height:1}
+.grow span{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.feature-list{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:2px;background:var(--line)}
+.feature-list li{background:var(--bg);padding:18px 0;display:flex;gap:18px;align-items:baseline}
+.feature-list li b{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;min-width:150px;color:var(--accent)}
+.feature-list li span{color:var(--soft);font-size:16px;line-height:1.5}
+
+/* spaces */
+.spaces{background:var(--panel)}
+.space-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;margin-top:56px}
+.space{box-shadow:0 0 0 1px var(--line);padding:32px 28px 36px;background:var(--panel)}
+.space .n{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.1em;color:var(--accent)}
+.space h3{margin:40px 0 12px;font-family:var(--display);font-weight:700;font-size:30px;line-height:1;text-transform:uppercase}
+.space p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.wide-photo{margin:72px 0 0}
+.wide-photo img{width:100%;aspect-ratio:21/9;object-fit:cover}
+
+/* plans */
+.plans-frame{margin-top:56px;background:var(--paper);padding:clamp(16px,3vw,40px)}
+.plans-frame img{width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:28px;margin-top:20px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:28px;height:0;border-top:3px solid;vertical-align:middle;margin-right:10px}
+
+/* grey stage */
+.grey{background:#18171A}
+.duo{display:grid;grid-template-columns:1.35fr 1fr;gap:2px;margin-top:56px;background:var(--line)}
+.duo figure{margin:0;position:relative;overflow:hidden;background:#000}
+.duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.duo .tag{position:absolute;left:16px;bottom:16px;background:rgba(11,11,12,.8);padding:8px 12px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.duo .arrow{position:absolute;right:16px;top:16px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
+.manifesto{margin:64px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,72px);line-height:.95;text-transform:uppercase;color:var(--teal)}
+.manifesto span{color:#9C9A96}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:48px;margin-top:48px}
+.cols p{margin:0;color:var(--soft);font-size:17px;line-height:1.7}
+
+/* pipeline */
+.stations{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:56px;counter-reset:st}
+@media (max-width:1100px){.stations{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}}
+.station{position:relative;border:1px solid #3A383C;padding:40px 22px 26px;background:var(--panel)}
+.station.ai{border-color:var(--accent);background:#1C1A16}
+.station .num{position:absolute;top:-17px;left:22px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--teal);color:var(--bg);font-weight:700;font-size:15px}
+.station.ai .num{background:var(--accent)}
+.station h3{margin:0;font-family:var(--display);font-weight:800;font-size:30px;line-height:1;text-transform:uppercase}
+.station .where{margin:6px 0 22px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.station.ai .where{color:var(--accent)}
+.station h4{margin:18px 0 6px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.station ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.65;color:var(--soft)}
+.record{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:20px 24px;border:1px solid #3A383C}
+.record b{font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;color:var(--accent)}
+.record ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--soft);font-size:15px}
+.record li+li::before{content:"·";margin-right:18px;color:#6E6A64}
+.note{margin:28px 0 0;font-size:18px;color:var(--soft)}
+
+/* flywheel */
+.fly{background:var(--panel)}
+.fly-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+@media (max-width:900px){.fly-grid{grid-template-columns:minmax(0,1fr);gap:40px}}
+.fly-img{background:var(--paper)}
+.pillar-list{list-style:none;margin:32px 0 0;padding:0}
+.pillar-list li{padding:20px 0;border-top:1px solid var(--line)}
+.pillar-list li:last-child{border-bottom:1px solid var(--line)}
+.pillar-list b{display:block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.pillar-list span{display:block;margin-top:6px;font-family:var(--display);font-weight:700;font-size:28px;text-transform:uppercase}
+.pillar-list em{display:block;margin-top:6px;font-style:normal;color:var(--muted);font-size:15px;line-height:1.5}
+
+/* contact */
+.contact h2{font-size:clamp(44px,6.5vw,104px);max-width:14ch}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1px;margin-top:56px}
+.person{box-shadow:0 0 0 1px var(--line);padding:28px}
+.person h3{margin:0;font-family:var(--display);font-weight:700;font-size:28px;text-transform:uppercase}
+.person p{margin:6px 0 16px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.person a{font-size:15px;color:var(--soft);border-bottom:1px solid #4A4743}.person a:hover{color:var(--accent);border-color:var(--accent)}
+.tagline{margin:72px 0 0;padding-top:40px;border-top:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,30px);letter-spacing:.04em;text-transform:uppercase;color:var(--soft);text-align:center}
+.tagline span{color:var(--accent);margin:0 .4em}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:12px;color:#8C877E}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="/" class="logo" aria-label="Branded to Film home"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="46" height="52" alt="Branded to Film"></a>
+    <div class="links">
+      <a href="/">Home</a><a href="/#vision">Vision</a><a href="/studio.html" aria-current="page">The Studio</a><a href="/#slate">The Work</a><a href="/locations">Locations</a><a href="/films">Film &amp; Crew</a><a href="/news">The Heads Up</a><a href="/#team">The Team</a><a href="/faq">FAQ</a><a href="/investors">Investors</a><a href="/contact">Let&#39;s Talk</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <img src="/building-hero.jpg" alt="The B2F studio building in downtown Kingston at dusk, with its tall glass stairwell lit from inside">
+  <div class="shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">The Studio · Downtown Kingston</p>
+    <h1 class="display">Only soundstage between Toronto &amp; Montreal</h1>
+    <p class="lede">A 19,167 sq ft former broadcast building, blocks from the waterfront, becoming a full-stack studio: soundstage, production offices, post, workshops and a private courtyard, all under one roof.</p>
+    <div class="ctas">
+      <a href="#contact" class="btn btn-solid">Book a tour</a>
+      <a href="#plans" class="btn btn-line">See the floor plans</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section class="specs" aria-label="The building at a glance">
+  <div class="wrap">
+    <div class="spec"><b>19,167</b><span>sq ft downtown broadcast building</span></div>
+    <div class="spec"><b>~23′</b><span>clear-span soundstage</span></div>
+    <div class="spec"><b>600A</b><span>power service, whisper HVAC</span></div>
+    <div class="spec"><b>~6,000</b><span>sq ft private courtyard</span></div>
+    <div class="spec"><b>&lt;3 hrs</b><span>from the GTA, Montreal and Ottawa · 500 km from New York</span></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="section location">
+  <div class="wrap">
+    <p class="eyebrow">Location</p>
+    <h2 class="display h2">The Austin of <span style="color:var(--red)">Canada</span></h2>
+    <p class="lede" style="margin-top:24px">Kingston sits in the middle of a massive TV and film growth opportunity: the corridor holds 40% of Canadians and 60% of the country's media spend, all within a 2.5-hour drive. Manhattan is 5.5 hours away.</p>
+    <figure class="map">
+      <img src="/kingston-map.jpg" alt="Map of the Toronto–Montreal corridor with Kingston at the centre, showing annual film and TV spend: Toronto $2.3B, Montreal $1.2B, Ottawa $80M, Kingston $3–5M, and New York US $60B" loading="lazy">
+    </figure>
+    <div class="markets">
+      <div class="market"><b>$2.3B</b><span class="city">Toronto</span><span>annual film / TV spend</span></div>
+      <div class="market"><b>$1.2B</b><span class="city">Montreal</span><span>annual spend</span></div>
+      <div class="market"><b>$80M</b><span class="city">Ottawa</span><span>annual spend</span></div>
+      <div class="market home"><b>$3–5M</b><span class="city">Kingston</span><span>annual spend today: the gap B2F is built to close</span></div>
+      <div class="market nyc"><b>US $60B</b><span class="city">New York</span><span>film / TV, 5.5 hr drive from Kingston</span></div>
+    </div>
+    <div class="reach">
+      <div><b>40%</b><span>of Canadians</span></div>
+      <div><b>60%</b><span>of the country's media spend</span></div>
+      <div><b>2.5 hrs</b><span>drive from Kingston</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOUNDSTAGE -->
+<section id="soundstage" class="section">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">The soundstage</p>
+      <h2 class="display h2">Built for picture. Ready to grow.</h2>
+      <p class="lede" style="margin-top:24px">An engineered clear-span stage with the height, power and quiet air a production needs, sized for today and planned to nearly double.</p>
+      <div class="grow" aria-label="Soundstage size">
+        <div><b>~2,600</b><span>sq ft today</span></div>
+        <div><b>~5,000</b><span>sq ft expansion</span></div>
+      </div>
+    </div>
+    <ul class="feature-list">
+      <li><b>Height</b><span>~23′ clear span. No columns in the frame.</span></li>
+      <li><b>Power</b><span>600-amp service for lighting and the AI pipeline.</span></li>
+      <li><b>Sound</b><span>Whisper HVAC, so the room stays quiet when the camera rolls.</span></li>
+      <li><b>Stage</b><span>Outfitted as a Grey Stage from day one: grey paint, soft light and tracking marks.</span></li>
+      <li><b>Growth</b><span>Planned expansion from ~2,600 to ~5,000 sq ft.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SPACES -->
+<section id="spaces" class="section spaces">
+  <div class="wrap">
+    <p class="eyebrow">Inside the building</p>
+    <h2 class="display h2">Everything a production needs, one door</h2>
+    <div class="space-grid">
+      <article class="space"><div class="n">01</div><h3>Soundstage</h3><p>Engineered ~23′ clear-span soundstage with 600 amps and whisper HVAC, expandable from ~2,600 to ~5,000 sq ft.</p></article>
+      <article class="space"><div class="n">02</div><h3>First floor</h3><p>Production offices, hair, makeup and wardrobe, post-production, a greenroom and a kitchen.</p></article>
+      <article class="space"><div class="n">03</div><h3>Second floor</h3><p>A podcast studio and longer-term office leases for local media companies.</p></article>
+      <article class="space"><div class="n">04</div><h3>Workshops &amp; storage</h3><p>Dedicated flex spaces and secure holding.</p></article>
+      <article class="space"><div class="n">05</div><h3>Private courtyard</h3><p>About 6,000 sq ft for parking, load-in and mixed-use activations.</p></article>
+    </div>
+    <figure class="wide-photo">
+      <img src="/studio-interior.jpg" alt="Concept rendering of the second floor: a mural, a glass-walled podcast studio and an open production floor" loading="lazy">
+      <figcaption class="caption">Concept rendering of the second floor.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FLOOR PLANS -->
+<section id="plans" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Floor plans</p>
+    <h2 class="display h2">Two floors, one stack</h2>
+    <div class="plans-frame">
+      <a href="/floor-plans.jpg" target="_blank" rel="noopener" aria-label="Open the floor plans full size">
+        <img src="/floor-plans.jpg" alt="Floor plans of the first and second floors, showing the soundstage, offices, meeting rooms, workshop, storage and washrooms" loading="lazy">
+      </a>
+    </div>
+    <div class="legend">
+      <span><i style="border-color:var(--teal)"></i>Soundstage today, ~2,600 sq ft</span>
+      <span><i style="border-color:var(--red)"></i>Planned expansion, ~5,000 sq ft</span>
+      <span>Click the plans to open them full size.</span>
+    </div>
+  </div>
+</section>
+
+<!-- GREY STAGE -->
+<section id="grey-stage" class="section grey">
+  <div class="wrap">
+    <p class="eyebrow">Kingston Grey Stage · The technology layer</p>
+    <h2 class="display h2">Shoot it grey. Set it anywhere.</h2>
+    <div class="duo">
+      <figure>
+        <img src="/grey-stage.jpg" alt="Actors and crew on a grey stage marked with tracking points" loading="lazy">
+        <figcaption class="tag">On the stage</figcaption>
+      </figure>
+      <figure>
+        <img src="/generated-location.jpg" alt="The same two actors placed in a generated cobblestone street at dusk" loading="lazy">
+        <figcaption class="tag" style="color:var(--accent)">In the picture</figcaption>
+      </figure>
+    </div>
+    <p class="caption">Illustration of the Grey Stage approach.</p>
+    <p class="manifesto">Real actors. Real wardrobe. Real props. <span>Limitless locations.</span></p>
+    <div class="cols">
+      <p>In March 2026, Doug Liman shot <em>Bitcoin</em> (Casey Affleck, Gal Gadot) in 20 days inside a ~5,000 sq ft former car showroom in London, wrapped in grey with tracking marked. No sets, no LED volume, no lighting rig. The actors, wardrobe, props and proxy set pieces were real; the 200 locations, from Antarctica to Las Vegas, were generated in post.</p>
+      <p>B2F's soundstage will be outfitted the same way from day one, and B2F's own in-house post suite applies the environments. A slate film gets locations it could never afford; a visiting production gets a cheaper picture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI PIPELINE -->
+<section id="pipeline" class="section">
+  <div class="wrap">
+    <p class="eyebrow">AI pipeline</p>
+    <h2 class="display h2">Grey Stage to AI Lab: one take, five stations</h2>
+    <ol class="stations" aria-label="The five stations">
+      <li class="station"><span class="num">1</span><h3>Camera</h3><p class="where">Grey Stage</p>
+        <h4>Hardware</h4><ul><li><em>Raw</em> cinema camera</li><li>Six lens-data primes</li><li>Wireless focus, video</li><li>Sync clock, sound kit</li></ul>
+        <h4>Software</h4><ul><li><em>Raw</em> + lens metadata</li><li>Slate and take log</li></ul></li>
+      <li class="station"><span class="num">2</span><h3>Tracking</h3><p class="where">Grey Stage</p>
+        <h4>Hardware</h4><ul><li>Ceiling-star tracker</li><li>Four witness cameras</li><li>LiDAR / splat scanner</li><li>HDRI, charts, grids</li></ul>
+        <h4>Software</h4><ul><li>Jetset Cine to start</li><li>Lens distortion maps</li></ul></li>
+      <li class="station"><span class="num">3</span><h3>The Bridge</h3><p class="where">Live preview</p>
+        <h4>Hardware</h4><ul><li>Real-time engine node</li><li>Router and recorders</li><li>Reference monitor</li></ul>
+        <h4>Software</h4><ul><li><em>Unreal</em> Engine</li><li>Live matte + comp</li><li>Light desk data log</li></ul></li>
+      <li class="station"><span class="num">4</span><h3>Machine room</h3><p class="where">Ingest + store</p>
+        <h4>Hardware</h4><ul><li>Ingest cart on fibre</li><li>Disk + flash storage</li><li>25GbE network core</li><li>LTO tape archive</li></ul>
+        <h4>Software</h4><ul><li>Checksummed offload</li><li>Shot tracking, review</li></ul></li>
+      <li class="station ai"><span class="num">5</span><h3>AI Lab</h3><p class="where">Generation</p>
+        <h4>Hardware</h4><ul><li>Eight AI workstations</li><li>96GB-card GPU server</li><li>Cloud GPU overflow</li></ul>
+        <h4>Software</h4><ul><li><em>Seedance, Kling, Luma</em></li><li><em>Beeble Relight</em>, matte</li><li><em>Nuke, Resolve, Topaz</em></li></ul></li>
+    </ol>
+    <div class="record">
+      <b>One timecode, one record per take</b>
+      <ul><li>Raw plate</li><li>Lens data</li><li>Camera track</li><li>Light state</li><li>Stage scan</li><li>Model log</li></ul>
+    </div>
+    <p class="note">No LED wall and no green screen. The stage is grey paint and soft light, so the capital goes into data and compute.</p>
+  </div>
+</section>
+
+<!-- FLYWHEEL -->
+<section id="full-stack" class="section fly">
+  <div class="wrap fly-grid">
+    <figure class="fly-img" style="margin:0"><img src="/flywheel.jpg" alt="The B2F flywheel: film slate, building, technology and services, each feeding the next" loading="lazy"></figure>
+    <div>
+      <p class="eyebrow">Kingston full stack</p>
+      <h2 class="display h2">The studio is the anchor</h2>
+      <p class="lede" style="margin-top:24px">Kingston has never had a capitalized production company willing to build the industry. The building ties B2F's three pillars together.</p>
+      <ul class="pillar-list">
+        <li><b>Pillar 1 · The floor</b><span>Services</span><em>Fees, crew, gear and post on outside productions from Toronto and New York.</em></li>
+        <li><b>Pillar 2 · The ceiling</b><span>Film slate</span><em>Ten owned genre films, world rights held.</em></li>
+        <li><b>Pillar 3 · The anchor</b><span>Studio / Tech</span><em>The downtown broadcast building, home to the Grey Stage.</em></li>
+      </ul>
+      <div class="ctas"><a href="/#studio" class="btn btn-line">Back to the roadmap</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+  <div class="wrap">
+    <p class="eyebrow">Book a tour · Talk stages</p>
+    <h2 class="display">Pioneering Kingston's full-stack studio</h2>
+    <p class="lede" style="margin-top:24px">Building Canada's next great film hub. Talk to us about stage time, production offices or bringing your picture to Kingston.</p>
+    <div class="people">
+      <div class="person"><h3>Roland Gossage</h3><p>CEO · B2F Media Inc.</p><a href="mailto:roland@brandedtofilm.com">roland@brandedtofilm.com</a></div>
+      <div class="person"><h3>Jason O&#39;Brien</h3><p>President · B2F Studio Inc.</p><a href="mailto:jobrien@brandedtofilm.com">jobrien@brandedtofilm.com</a></div>
+      <div class="person"><h3>J. Joly</h3><p>Co-founder · Chief Creative Officer</p><a href="mailto:jjoly@brandedtofilm.com">jjoly@brandedtofilm.com</a></div>
+    </div>
+    <div class="ctas"><a href="/contact" class="btn btn-solid">Talk to the studio</a></div>
+    <p class="tagline">Services are the floor <span>|</span> The slate is the ceiling <span>|</span> Studio is the anchor</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Branded to Film. Kingston, Ontario.</span><span style="display:inline-flex;flex-wrap:wrap;gap:12px 24px"><a href="https://www.instagram.com/wearebrandedtofilm/" target="_blank" rel="noopener" aria-label="Branded to Film on Instagram (opens in a new tab)">Instagram ↗</a><a href="https://www.facebook.com/Branded2Film/" target="_blank" rel="noopener" aria-label="Branded to Film on Facebook (opens in a new tab)">Facebook ↗</a><a href="https://www.linkedin.com/company/branded-to-film/" target="_blank" rel="noopener" aria-label="Branded to Film on LinkedIn (opens in a new tab)">LinkedIn ↗</a><a href="/">← Back to the home page</a></span></div>
+</footer>
+</body>
+</html>

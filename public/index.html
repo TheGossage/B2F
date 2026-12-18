@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branded to Film — Kingston film studio and production company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/widget.css">
+<style>
+:root{--accent:#E8A33D;--bg:#0B0B0C;--panel:#121114;--line:#222124;--text:#F2EDE4;--muted:#A39D93;--soft:#C9C3B8;--display:'Big Shoulders Display',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section[id],aside[id]{scroll-margin-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+a{color:var(--text);text-decoration:none}a:hover{color:var(--accent)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.display{font-family:var(--display);font-weight:800;text-transform:uppercase;margin:0;overflow-wrap:break-word}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.btn-solid{background:var(--accent);color:var(--bg)}.btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
+.btn-line{border:1px solid #4A4743}.btn-line:hover{border-color:var(--accent)}
+
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;}
+header nav.wrap{padding-top:12px;padding-bottom:12px}
+.logo{display:inline-flex;align-items:center;line-height:0}.logo img{display:block;height:52px;width:auto;transition:transform .2s ease}.logo:hover img{transform:rotate(-4deg) scale(1.04)}@media (prefers-reduced-motion:reduce){.logo img{transition:none}}
+.logo span,.dot{color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;font-weight:500}
+.invest-btn{padding:12px 22px;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--accent);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+
+.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.25) 0%,rgba(11,11,12,.6) 55%,var(--bg) 100%)}
+.hero .wrap{position:relative;width:100%;padding-top:108px;padding-bottom:88px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:56px;align-items:end}
+.hero-concierge .eyebrow{margin-bottom:12px}
+.hero-concierge .credit{margin:12px 0 0}
+.hero-concierge .b2fc{--b2fc-card:rgba(11,11,12,.9);--b2fc-edge:rgba(242,237,228,.16);padding:22px;gap:14px}
+.hero-concierge .b2fc::after{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-concierge .b2fc-log{min-height:120px;max-height:240px;background:rgba(21,20,23,.85)}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.hero h1{font-size:clamp(44px,5.6vw,104px);line-height:.88;letter-spacing:-.01em;max-width:12ch}
+.hero p.lede{margin:32px 0 0;max-width:560px;font-size:19px;line-height:1.55;color:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.stat{padding:40px 24px}.stat:first-child{padding-left:0}.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(44px,4.4vw,64px);line-height:1;white-space:nowrap}
+.stat p{margin:8px 0 0;color:var(--muted);font-size:14px}
+
+.stats .story{display:block;padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line)}
+.story-text{margin:0;max-width:min(1040px,100%);font-family:var(--display);font-weight:700;font-size:clamp(22px,3.1vw,44px);line-height:1.18;text-transform:uppercase;color:var(--soft,#C9C3B8)}
+.story-text strong{color:var(--accent)}
+.section{padding:128px 0}
+#studio.section{padding-top:56px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:64px}
+.head h2{font-size:clamp(48px,6vw,88px);line-height:.92;max-width:11ch}
+.head p{margin:0;max-width:420px;color:var(--muted);font-size:17px;line-height:1.6}
+.banner{display:grid;grid-template-columns:1.05fr 1fr 1.45fr;gap:2px;height:460px;margin:0 0 64px;background:var(--line)}
+.banner figure{margin:0;overflow:hidden;background:#000}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner .b-fly{background:#e4e8cf}
+.banner .b-fly img{object-fit:contain}
+@media (max-width:820px){.banner{grid-template-columns:1fr;height:auto}.banner figure{height:300px}}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:2px;background:var(--line)}
+.pillar{background:var(--bg);padding:40px 32px 48px}
+.pillar .n{font-family:var(--display);font-weight:700;font-size:20px;color:var(--accent);letter-spacing:.1em}
+.pillar h3{margin:72px 0 16px;font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,38px);overflow-wrap:break-word;line-height:1;text-transform:uppercase}
+.pillar p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
+.pillar strong{color:var(--text);font-weight:600}
+.pillar-link{display:inline-block;margin-top:18px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.studio-cta{display:flex;justify-content:center;margin-top:48px}
+.stack-line{margin:48px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,30px);letter-spacing:.04em;text-transform:uppercase;color:var(--soft);text-align:center}
+.stack-line span{color:var(--accent);margin:0 .4em}
+
+.slate{background:var(--panel)}
+.slate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:48px;align-items:center}
+.keyart{width:100%;aspect-ratio:2.39/1;background:#1D1C20;display:flex;align-items:center;justify-content:center;color:#6E6A64;font-size:13px;letter-spacing:.1em;text-transform:uppercase;overflow:hidden}
+.keyart{position:relative}
+.keyart:has(video+video) video{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.keyart:has(video+video) video.active{opacity:1}
+.keyart .nav-arrows{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;z-index:2}
+.keyart .nav-arrows button{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:rgba(11,11,12,.7);border:1px solid rgba(242,237,228,.3);color:var(--text);cursor:pointer}
+.keyart .nav-arrows button:hover{border-color:var(--accent);color:var(--accent)}
+.keyart .count{min-width:44px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--text);text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.keyart .controls{z-index:2}
+.keyart img,.keyart video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.keyart .controls{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
+.keyart .controls button{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:rgba(11,11,12,.7);border:1px solid rgba(242,237,228,.3);color:var(--text);cursor:pointer}
+.keyart .controls button:hover{border-color:var(--accent);color:var(--accent)}
+.film+.film{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
+#slate.section{padding-top:72px;padding-bottom:72px}
+#slate .eyebrow{margin-bottom:24px}
+.slate h2{font-size:clamp(56px,7vw,104px);line-height:.9}
+.slate p{margin:24px 0 0;color:var(--soft);font-size:17px;line-height:1.6}
+
+.news{border-top:1px solid #2E2C30}
+.news a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:32px 0;border-bottom:1px solid #2E2C30}
+.news .tag{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8C877E;min-width:120px}
+.news .t{flex:1 1 min(480px,100%);font-family:var(--display);font-weight:700;font-size:32px;line-height:1.1}
+.news .arrow{font-size:24px;color:var(--accent)}
+
+.concierge{background:var(--panel);border-top:1px solid var(--line)}
+.concierge .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:64px;padding:112px 32px}
+.concierge h2{font-size:clamp(44px,5vw,72px);line-height:.95}
+.concierge .lede{margin:24px 0 0;max-width:460px;color:var(--muted);font-size:17px;line-height:1.6}
+.credit{margin:32px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8C877E}
+
+.team{background:var(--panel);border-top:1px solid var(--line)}
+.team h2{font-size:clamp(44px,5vw,72px);margin-bottom:56px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:1px}
+.people .person{box-shadow:0 0 0 1px var(--line)}
+.team .group{margin:0 0 24px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.team .group.advisors{margin-top:80px}
+.person{background:var(--panel);padding:36px 28px 40px}
+.person{display:flex;flex-direction:column}
+.person .socials{list-style:none;margin:auto 0 0;padding:24px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.person .socials a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border:1px solid #3A383C;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.person .socials a:hover{border-color:var(--accent);color:var(--accent)}
+.person .mono{width:72px;height:72px;display:flex;align-items:center;justify-content:center;border:1px solid var(--accent);color:var(--accent);font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.04em;margin-bottom:32px}
+.person h3{margin:0;font-family:var(--display);font-weight:700;font-size:32px;line-height:1.05;text-transform:uppercase}
+.person .role{margin:8px 0 18px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.person .bio{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.invest{text-align:center}
+.invest h2{margin:0 auto;max-width:14ch;font-size:clamp(52px,8vw,128px);line-height:.88}
+.invest p{margin:28px auto 0;max-width:520px;color:var(--muted);font-size:18px;line-height:1.6}
+.invest .btn{margin-top:40px}
+
+footer{border-top:1px solid var(--line)}
+footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px;padding:64px 32px 40px}
+footer .brand{font-family:var(--display);font-weight:800;font-size:40px}
+footer form{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;max-width:440px}
+footer label{width:100%;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C877E}
+footer input{flex:1 1 220px;min-height:48px;padding:0 16px;background:#151417;border:1px solid #3A383C;color:var(--text);font:400 15px Inter,sans-serif}
+footer input::placeholder{color:#8C877E}
+footer button{min-height:48px;padding:0 20px;background:var(--text);color:var(--bg);border:0;font:600 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+footer .cols{display:flex;flex-wrap:wrap;gap:64px;font-size:14px;line-height:2.2}
+footer .cols div{display:flex;flex-direction:column}
+footer .legal{padding:0 32px 40px;font-size:12px;color:#8C877E}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.stat{padding-left:0}.stat+.stat{border-left:0;border-top:1px solid var(--line)}.links{gap:18px}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="logo" aria-label="Branded to Film home"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="46" height="52" alt="Branded to Film"></a>
+    <div class="links">
+      <a href="/" id="homeLink" aria-current="page">Home</a><a href="#vision">Vision</a><a href="#studio">The Studio</a><a href="#slate">The Work</a><a href="/locations">Locations</a><a href="/films">Film &amp; Crew</a><a href="/news">The Heads Up</a><a href="#team">The Team</a><a href="/faq">FAQ</a><a href="/investors">Investors</a><a href="/contact">Let&#39;s Talk</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section id="top" class="hero">
+  <img src="https://brandedtofilm.com/wp-content/uploads/2022/12/Den-Mother-Crimson-4950-20220926.jpg" alt="">
+  <div class="shade" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Kingston, Ontario · Film &amp; content production</p>
+      <h1 class="display">Creators. Builders. Visionaries.</h1>
+      <p class="lede">We make movies — and we're building the studio, the slate and the crew to turn South Eastern Ontario into a film and content production hub.</p>
+      <div class="ctas">
+        <a href="#slate" class="btn btn-solid"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Watch the reel</a>
+        <a href="#studio" class="btn btn-line">See the studio plan</a>
+      </div>
+    </div>
+    <aside id="concierge" class="hero-concierge" aria-label="Studio concierge">
+      <p class="eyebrow">Studio concierge · Ask us anything</p>
+      <div id="b2f-concierge" data-site="https://www.brandedtofilm.com"></div>
+      <p class="credit">Voice assistant powered by Rezolve Labs</p>
+    </aside>
+  </div>
+</section>
+
+<section id="vision" class="stats">
+  <div class="wrap">
+    <div class="stat"><b>19,167</b><p>Sq ft downtown broadcast building, home to the B2F studio</p></div>
+    <div class="stat"><b>2% = $100M</b><p>Target share of Ontario film &amp; TV, a year</p></div>
+    <div class="stat"><b>SEON</b><p>South Eastern Ontario, built into a production hub</p></div>
+  </div>
+  <div class="wrap story">
+    <p class="eyebrow">The story</p>
+    <p class="story-text">Every regional production hub was built the same way: a stable incentive, an anchor producer delivering pipeline and a local crew that grows two- to three-fold in five years. Kingston has every advantage to become a $100M industry, but has never had a capitalized company willing to build it. <strong>B2F is that company.</strong></p>
+  </div>
+</section>
+
+<section id="studio" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Kingston full stack</p>
+    <div class="head">
+      <h2 class="display">The roadmap to a studio hub</h2>
+      <p>2 hours from the GTA, under three hours from Montreal and Ottawa, and 500&nbsp;km from New York. Kingston has never had a capitalized production company like B2F willing to build the industry. B2F made the only two $1M films ever produced with majority local crew.</p>
+    </div>
+    <div class="banner">
+      <figure class="b-fly"><img src="/flywheel.jpg" alt="The B2F flywheel: film slate, building, technology and services, each feeding the next" loading="lazy"></figure>
+      <figure class="b-stage"><img src="/grey-stage.jpg" alt="Actors and crew filming on a grey stage marked with tracking points" loading="lazy"></figure>
+      <figure class="b-build"><img src="/building.jpg" alt="B2F's downtown Kingston broadcast building at dusk" loading="lazy"></figure>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <div class="n">Pillar 1 · The floor</div>
+        <h3>Services</h3>
+        <p>We are a full service studio that provides facilities, financing, pre-production, production support, post-production, and distribution/marketing under one roof.</p>
+      </article>
+      <article class="pillar">
+        <div class="n">Pillar 2 · The ceiling</div>
+        <h3>Film slate</h3>
+        <p>Ten owned genre films, world rights held. <strong>USD to CDN stretches the USD by $0.40 on every dollar, then our tax credits add an additional 40% on that.</strong></p>
+      </article>
+      <article class="pillar">
+        <div class="n">Pillar 3 · The anchor</div>
+        <h3>Studio / Tech</h3>
+        <p><strong>19,167 sq ft downtown broadcast building bought with debt at a fifth of replacement cost.</strong> Home to the Grey Stage.</p>
+        <a href="/studio.html" class="pillar-link">Explore the studio →</a>
+      </article>
+    </div>
+    <div class="studio-cta"><a href="/studio.html" class="btn btn-solid">Explore the studio</a></div>
+    <p class="stack-line">Services are the floor <span>|</span> The slate is the ceiling <span>|</span> Studio is the anchor</p>
+  </div>
+</section>
+
+<section id="slate" class="section slate">
+  <div class="wrap">
+    <p class="eyebrow">On the slate</p>
+    <article class="slate-grid film">
+      <div class="keyart" data-fallback="DEN MOTHER CRIMSON key art">
+        <video src="/VID-20260929-WA0006.mp4#t=2" class="active" playsinline preload="metadata" aria-label="Den Mother Crimson footage, clip 1 of 2"></video>
+        <video src="/VID-20260929-WA0008.mp4#t=2" playsinline preload="metadata" aria-label="Den Mother Crimson footage, clip 2 of 2"></video>
+        <div class="nav-arrows">
+          <button type="button" class="prev" aria-label="Previous Den Mother Crimson clip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+          <span class="count" aria-live="polite">1 / 2</span>
+          <button type="button" class="next" aria-label="Next Den Mother Crimson clip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="controls">
+        <button type="button" class="playpause" aria-pressed="false" aria-label="Play Den Mother Crimson">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><g class="i-pause" style="display:none"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></g><path class="i-play" d="M7 4.5v15l12-7.5z"/></svg>
+        </button>
+        <button type="button" class="sound" aria-pressed="true" aria-label="Turn sound off for Den Mother Crimson">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="x" d="m23 9-6 6M17 9l6 6" style="display:none"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        </button>
+        </div>
+      </div>
+      <div>
+        <h2 class="display">Den Mother Crimson</h2>
+        <p>Written by J. Joly &amp; J. Hirschfield. Starring Daniel Kash, Enuka Okuma, Sara Mitich, Saad Siddiqui, Esther Vlessing &amp; Tom Sinclair.</p>
+        <div class="ctas" style="margin-top:32px">
+          <a href="/den-mother-crimson.html" class="btn btn-line">About the film</a>
+        </div>
+      </div>
+    </article>
+    <article class="slate-grid film">
+      <div class="keyart" data-fallback="DOOM BOOGIE key art">
+        <video src="/VID-20260929-WA0007.mp4#t=2" playsinline preload="metadata" aria-label="Doom Boogie footage"></video>
+        <div class="controls">
+        <button type="button" class="playpause" aria-pressed="false" aria-label="Play Doom Boogie">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><g class="i-pause" style="display:none"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></g><path class="i-play" d="M7 4.5v15l12-7.5z"/></svg>
+        </button>
+        <button type="button" class="sound" aria-pressed="true" aria-label="Turn sound off for Doom Boogie">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="x" d="m23 9-6 6M17 9l6 6" style="display:none"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        </button>
+        </div>
+      </div>
+      <div>
+        <h2 class="display">Doom Boogie</h2>
+        <p>Shot in Kingston, Doom Boogie has wrapped production, and B2F returns to the Kingston Canadian Film Festival with it.</p>
+        <div class="ctas" style="margin-top:32px">
+          <a href="/doom-boogie.html" class="btn btn-line">About the film</a>
+          <a href="/news/b2f-returns-to-kcff-with-doom-boogie" class="btn" style="color:var(--accent)">Festival details</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="news" class="section">
+  <div class="wrap">
+    <h2 class="display" style="font-size:clamp(44px,5vw,72px);margin-bottom:48px">News &amp; Events</h2>
+    <div class="news">
+      <!--NEWS:LATEST-->
+      <a href="/news/b2f-returns-to-kcff-with-doom-boogie"><span class="tag">Event</span><span class="t">B2F returns to KCFF with DOOM BOOGIE</span><span class="arrow" aria-hidden="true">→</span></a>
+      <!--/NEWS:LATEST-->
+    </div>
+    <p style="margin:32px 0 0"><a class="btn btn-line" href="/news">All news &amp; events →</a></p>
+  </div>
+</section>
+
+<section id="team" class="section team">
+  <div class="wrap">
+    <p class="eyebrow">The people behind the picture</p>
+    <h2 class="display">Meet the team</h2>
+    <h3 class="group">Management</h3>
+    <div class="people">
+      <article class="person">
+        <div class="mono" aria-hidden="true">RG</div>
+        <h3>Roland Gossage</h3>
+        <p class="role">CEO &amp; Chairman of the Board</p>
+        <p class="bio">25+ years in enterprise software. CEO of GroupBy from 2013 through its acquisition by Rezolve Ai, where he is now Chief Growth Officer. Previously led Canadian operations at Endeca and started at Cognos. Forbes Technology Council member, Chairman of TypeEh Studios, and a B2F investor and associate producer since 2022.</p>
+        <ul class="socials" aria-label="Roland Gossage online">
+          <li><a href="https://www.imdb.com/name/nm8045091/" target="_blank" rel="noopener" aria-label="Roland Gossage on IMDb">IMDb</a></li>
+          <li><a href="https://www.linkedin.com/in/rolandgossage/" target="_blank" rel="noopener" aria-label="Roland Gossage on LinkedIn">LinkedIn</a></li>
+          <!-- todo instagram: Roland Gossage on Instagram -->
+        </ul>
+      </article>
+      <article class="person">
+        <div class="mono" aria-hidden="true">JO</div>
+        <h3>Jason O&#39;Brien</h3>
+        <p class="role">President</p>
+        <p class="bio">Entrepreneur and executive across sports, media and technology. Venture Partner at Strand Venture Partners and former adjunct professor of Sport Finance at Sacred Heart University. Co-founded Mercury Communications Group, then served as CRO of 2Dialog (acquired by Pursuant) and EVP of VIKTRE, signing 500+ professional and Olympic athletes.</p>
+        <ul class="socials" aria-label="Jason O&#39;Brien online">
+          <!-- todo imdb: Jason O&#39;Brien on IMDb -->
+          <li><a href="https://www.linkedin.com/in/jasonobriengoal/" target="_blank" rel="noopener" aria-label="Jason O&#39;Brien on LinkedIn">LinkedIn</a></li>
+          <!-- todo instagram: Jason O&#39;Brien on Instagram -->
+        </ul>
+      </article>
+      <article class="person">
+        <div class="mono" aria-hidden="true">JJ</div>
+        <h3>J. Joly</h3>
+        <p class="role">Chief Creative Officer</p>
+        <p class="bio">Serial entrepreneur with a career of building award-winning media and tech ventures, with deep sector experience in development, production and marketing across film, TV and apps.</p>
+        <ul class="socials" aria-label="J. Joly online">
+          <li><a href="https://www.imdb.com/name/nm1116485/" target="_blank" rel="noopener" aria-label="J. Joly on IMDb">IMDb</a></li>
+          <!-- todo linkedin: J. Joly on LinkedIn -->
+          <li><a href="https://www.instagram.com/j_dot_joly/" target="_blank" rel="noopener" aria-label="J. Joly on Instagram">Instagram</a></li>
+        </ul>
+      </article>
+      <article class="person">
+        <div class="mono" aria-hidden="true">BW</div>
+        <h3>Brian Wideen</h3>
+        <p class="role">CFO</p>
+        <p class="bio">Tech and media entrepreneur, beginning in telecom, education software and video games (EA Canada); most recently VP Finance at GrowthWorks and East Side Games (TSX).</p>
+        <!-- todo imdb: Brian Wideen on IMDb -->
+          <!-- todo linkedin: Brian Wideen on LinkedIn -->
+          <!-- todo instagram: Brian Wideen on Instagram -->
+      </article>
+    </div>
+    <h3 class="group advisors">Our advisors</h3>
+    <div class="people">
+      <article class="person">
+        <div class="mono" aria-hidden="true">RP</div>
+        <h3>Rodrigo Piza</h3>
+        <p class="role">Studio design &amp; operation</p>
+        <p class="bio">An award-winning executive in global entertainment, he is CEO of Digital TV Group, which owns and operates over 1,000,000 sq ft of soundstages, production support space and post-production houses in Mexico, Brazil, Colombia and Spain.</p>
+        <!-- todo imdb: Rodrigo Piza on IMDb -->
+          <!-- todo linkedin: Rodrigo Piza on LinkedIn -->
+          <!-- todo instagram: Rodrigo Piza on Instagram -->
+      </article>
+      <article class="person">
+        <div class="mono" aria-hidden="true">FS</div>
+        <h3>Frank Siracusa</h3>
+        <p class="role">Film / TV production</p>
+        <p class="bio">Top Ontario producer. His company, Whizbang Films, has overseen major productions for Amazon, Hulu, Netflix and NBC, to name a few.</p>
+        <ul class="socials" aria-label="Frank Siracusa online">
+          <li><a href="https://www.imdb.com/name/nm0802731/" target="_blank" rel="noopener" aria-label="Frank Siracusa on IMDb">IMDb</a></li>
+          <!-- todo linkedin: Frank Siracusa on LinkedIn -->
+          <!-- todo instagram: Frank Siracusa on Instagram -->
+        </ul>
+      </article>
+      <article class="person">
+        <div class="mono" aria-hidden="true">RS</div>
+        <h3>Richard Stursberg</h3>
+        <p class="role">Media policy</p>
+        <p class="bio">Served as President of Canadian Cable TV, Chairman of the Canadian TV Fund, Executive Director of Telefilm and Executive Vice President of English Services at the CBC. He has written books on Canadian media strategy and culture.</p>
+        <!-- todo imdb: Richard Stursberg on IMDb -->
+          <!-- todo linkedin: Richard Stursberg on LinkedIn -->
+          <!-- todo instagram: Richard Stursberg on Instagram -->
+      </article>
+      <article class="person">
+        <div class="mono" aria-hidden="true">KM</div>
+        <h3>Katrina Matheson</h3>
+        <p class="role">Distribution</p>
+        <p class="bio">20 years in film and TV financing roles at Lionsgate, Miramax, Focus and Constantin.</p>
+        <!-- todo imdb: Katrina Matheson on IMDb -->
+          <!-- todo linkedin: Katrina Matheson on LinkedIn -->
+          <!-- todo instagram: Katrina Matheson on Instagram -->
+      </article>
+      <article class="person">
+        <div class="mono" aria-hidden="true">PV</div>
+        <h3>Paul Vella</h3>
+        <p class="role">Production financing</p>
+        <p class="bio">Executive financing and production roles with Alliance Atlantis, the CMF, Ontario Creates, the CBC and Telefilm Canada.</p>
+        <ul class="socials" aria-label="Paul Vella online">
+          <li><a href="https://www.imdb.com/name/nm1365706/" target="_blank" rel="noopener" aria-label="Paul Vella on IMDb">IMDb</a></li>
+          <!-- todo linkedin: Paul Vella on LinkedIn -->
+          <!-- todo instagram: Paul Vella on Instagram -->
+        </ul>
+      </article>
+      <article class="person">
+        <div class="mono" aria-hidden="true">SL</div>
+        <h3>Shane Liquornik</h3>
+        <p class="role">M&amp;A &amp; growth investing</p>
+        <p class="bio">Vice President at Double Black Capital, where he launched the firm&#39;s technology advisory practice across media tech, gaming and tech-enabled services. Venture Partner at Lalotte Ventures; previously M&amp;A at Clariti Strategic Advisors and KPMG. JD/MBA, Queen&#39;s University.</p>
+        <ul class="socials" aria-label="Shane Liquornik online">
+          <!-- todo imdb: Shane Liquornik on IMDb -->
+          <li><a href="https://www.linkedin.com/in/shaneliquornik/" target="_blank" rel="noopener" aria-label="Shane Liquornik on LinkedIn">LinkedIn</a></li>
+          <!-- todo instagram: Shane Liquornik on Instagram -->
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Questions producers ask</p>
+    <h2 class="display" style="font-size:clamp(44px,5vw,72px);margin-bottom:48px">Filming in Canada, answered</h2>
+    <div class="news">
+      <!--FAQ:TEASER-->
+      <a href="/faq"><span class="t">How do Canadian and Ontario film tax credits work?</span><span class="arrow" aria-hidden="true">→</span></a>
+      <!--/FAQ:TEASER-->
+    </div>
+    <p style="margin:32px 0 0"><a class="btn btn-line" href="/faq">All questions &amp; answers →</a></p>
+  </div>
+</section>
+
+<section id="invest" class="section invest">
+  <div class="wrap">
+    <h2 class="display">Build the hub with us</h2>
+    <p>We're seeking investment partners for Kingston's first purpose-built studio.</p>
+    <a href="/investors" class="btn btn-solid">Investor relations →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap top" style="padding-left:32px;padding-right:32px">
+    <div style="flex:1 1 360px">
+      <div class="brand">BRANDED TO FILM<span class="dot">.</span></div>
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks!'">
+        <label for="email">Get studio updates</label>
+        <input id="email" type="email" placeholder="you@company.com" required>
+        <button type="submit">Sign up</button>
+      </form>
+    </div>
+    <div class="cols">
+      <div><a href="#vision">Vision</a><a href="#slate">Projects</a><a href="#news">News &amp; Events</a><a href="#invest">Invest</a></div>
+      <div><a href="https://www.instagram.com/wearebrandedtofilm/" target="_blank" rel="noopener" aria-label="Branded to Film on Instagram (opens in a new tab)">Instagram</a><a href="https://www.facebook.com/Branded2Film/" target="_blank" rel="noopener" aria-label="Branded to Film on Facebook (opens in a new tab)">Facebook</a><a href="https://twitter.com/branded2film" target="_blank" rel="noopener">X / Twitter</a><a href="https://www.linkedin.com/company/branded-to-film/" target="_blank" rel="noopener" aria-label="Branded to Film on LinkedIn (opens in a new tab)">LinkedIn</a></div>
+    </div>
+  </div>
+  <p class="wrap legal">© 2026 Branded to Film. Kingston, Ontario. Preview build — not the live site.</p>
+</footer>
+
+<script>
+(function () {
+  const boxes = [...document.querySelectorAll(".keyart")];
+  boxes.forEach((box) => {
+    const vids = [...box.querySelectorAll("video")], b = box.querySelector(".sound"), pp = box.querySelector(".playpause");
+    if (!vids.length || !b || !pp) return;
+    let i = Math.max(0, vids.findIndex((v) => v.classList.contains("active")));
+    vids.forEach((v, n) => v.classList.toggle("active", n === i));
+    const cur = () => vids[i];
+    const name = (v => v.replace(/^Turn sound (on|off) for /, ""))(b.getAttribute("aria-label") || "");
+    let wantPlay = false, wantSound = true; // nothing plays until Play is pressed; sound is on by default
+    const paint = () => {
+      const playing = !cur().paused;
+      pp.setAttribute("aria-pressed", String(playing));
+      pp.setAttribute("aria-label", (playing ? "Pause " : "Play ") + name);
+      pp.querySelector(".i-pause").style.display = playing ? "" : "none";
+      pp.querySelector(".i-play").style.display = playing ? "none" : "";
+      b.setAttribute("aria-pressed", String(wantSound));
+      b.setAttribute("aria-label", (wantSound ? "Turn sound off for " : "Turn sound on for ") + name);
+      b.querySelector(".x").style.display = wantSound ? "none" : "";
+      b.querySelector(".wave").style.display = wantSound ? "" : "none";
+      const c = box.querySelector(".count"); if (c) c.textContent = (i + 1) + " / " + vids.length;
+    };
+    const apply = () => {
+      vids.forEach((v, n) => {
+        v.muted = !wantSound;
+        if (n !== i || !wantPlay) { v.pause(); return; }
+        v.play().catch(() => { wantPlay = false; paint(); });
+      });
+      paint();
+    };
+    const START = 2; // every clip starts (and loops back) 2 seconds in
+    const toStart = (v) => { try { if (v.duration > START) v.currentTime = START; } catch (e) {} };
+    vids.forEach((v) => {
+      v.addEventListener("loadedmetadata", () => { if (v.currentTime < START) toStart(v); });
+      v.addEventListener("ended", () => { toStart(v); if (v === cur() && wantPlay) v.play().catch(() => {}); });
+      v.addEventListener("play", paint); v.addEventListener("pause", paint);
+      v.addEventListener("error", () => { if (vids.every((x) => x.error)) box.textContent = box.dataset.fallback || ""; });
+    });
+    box._stop = () => { if (wantPlay) { wantPlay = false; apply(); } };
+    pp.addEventListener("click", () => {
+      wantPlay = cur().paused;
+      if (wantPlay) boxes.forEach((o) => { if (o !== box && o._stop) o._stop(); }); // one film plays at a time
+      apply();
+    });
+    b.addEventListener("click", () => { wantSound = !wantSound; apply(); });
+    const go = (d) => {
+      i = (i + d + vids.length) % vids.length;
+      toStart(cur());
+      vids.forEach((v, n) => v.classList.toggle("active", n === i));
+      apply();
+    };
+    const prev = box.querySelector(".prev"), next = box.querySelector(".next");
+    if (prev) prev.addEventListener("click", () => go(-1));
+    if (next) next.addEventListener("click", () => go(1));
+    apply();
+  });
+})();
+</script>
+<script src="/widget.js" defer></script>
+<script>
+// Home resets the page: back to the top, videos stopped, a fresh start.
+document.getElementById("homeLink").addEventListener("click", function (e) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  e.preventDefault();
+  try { history.scrollRestoration = "manual"; } catch (_) {}
+  document.querySelectorAll("video").forEach(function (v) { v.pause(); });
+  window.scrollTo(0, 0);
+  location.replace("/");
+});
+</script>
+</body>
+</html>

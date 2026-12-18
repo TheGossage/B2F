@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Film &amp; crew admin — Branded to Film</title>
+<style>
+:root{--accent:#E8A33D;--teal:#7FA89C;--red:#E46A4F;--bg:#0B0B0C;--panel:#121114;--panel2:#18171A;--line:#222124;--line2:#3A383C;--text:#F2EDE4;--muted:#A39D93;--soft:#C9C3B8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,12,.95);z-index:1000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;background:transparent;border:1px solid var(--line2);font-size:13px;font-weight:600;letter-spacing:.06em;cursor:pointer;text-decoration:none;color:var(--text)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:var(--bg)}.btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
+.btn-danger{border-color:rgba(228,106,79,.6);color:var(--red)}.btn-danger:hover{border-color:var(--red);color:var(--red)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn-sm{min-height:32px;padding:0 10px;font-size:12px}
+input[type=text],input[type=search],input[type=password],input[type=url],input[type=number],select,textarea{width:100%;min-height:40px;padding:8px 12px;background:var(--panel);border:1px solid var(--line2)}
+textarea{min-height:110px;resize:vertical}
+label,.lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.hint{font-size:12px;color:#8C877E;margin:4px 0 0}
+.login{max-width:380px;margin:12vh auto;padding:32px;border:1px solid var(--line2);background:var(--panel)}
+.login h1{margin:0 0 20px;font-size:22px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:10px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs a{padding:8px 14px;border:1px solid transparent;color:var(--soft);font-size:13px;font-weight:600;letter-spacing:.06em;text-decoration:none}.tabs a:hover{color:var(--text);border-color:var(--line2)}.tabs a[aria-current]{color:var(--accent);border-color:var(--accent)}
+.sub{display:flex;flex-wrap:wrap;gap:0;padding:0 28px;border-bottom:1px solid var(--line)}
+.sub button{min-height:48px;padding:0 18px;background:none;border:0;border-bottom:2px solid transparent;font-weight:600;color:var(--muted);cursor:pointer}
+.sub button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line)}
+.bar input[type=search]{max-width:320px}
+.bar .note{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+.tablewrap{overflow:auto;max-height:calc(100vh - 190px)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line2);z-index:1}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td,tr.row.sel td{background:var(--panel2)}
+td .n{font-weight:600}td .s{color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--line2);color:var(--soft);margin:0 4px 4px 0}
+.pill.on{border-color:var(--teal);color:var(--teal)}.pill.off{border-color:var(--red);color:var(--red)}
+.editor{border-left:1px solid var(--line);padding:22px 24px 40px;max-height:calc(100vh - 190px);overflow:auto;background:var(--panel)}
+@media (max-width:1100px){.editor,.tablewrap{max-height:none}.editor{border-left:0;border-top:1px solid var(--line)}}
+.editor h2{margin:0 0 16px;font-size:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+.field{margin:0 0 16px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;text-transform:none;letter-spacing:0;color:var(--text);margin:0 0 10px;font-weight:400}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px}
+.roles .check{margin:0 0 6px;font-size:13px}
+.credrows{display:grid;gap:6px}
+.cred{display:grid;grid-template-columns:1.4fr 1fr 1fr 34px;gap:6px}
+.cred.own{grid-template-columns:1.6fr 80px 1fr 1fr 34px}
+@media (max-width:560px){.cred,.cred.own{grid-template-columns:1fr 1fr}}
+.cred button{min-height:40px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer}
+.cred button:hover{color:var(--red);border-color:var(--red)}
+.img-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.imgprev{display:block;max-width:160px;max-height:200px;margin-top:8px;border:1px solid var(--line2)}
+.actions{position:sticky;bottom:-40px;display:flex;flex-wrap:wrap;gap:10px;padding:16px 0;background:var(--panel);border-top:1px solid var(--line);margin-top:8px}
+.consent{padding:12px 14px;border:1px solid rgba(232,163,61,.5);background:rgba(232,163,61,.06);margin:0 0 16px}
+.consent .check{margin:0}
+.empty{padding:40px 28px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);line-height:1.6}
+.wrapS{max-width:1200px;margin:0 auto;padding:24px 28px 80px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line2);background:var(--panel);padding:20px}
+.panel h2{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.dot{width:9px;height:9px;border-radius:50%;background:#6E6A64;display:inline-block;margin-right:6px}
+.dot.done{background:var(--teal)}.dot.error{background:var(--red)}.dot.busy{background:var(--accent);animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.dot.busy{animation:none}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line2);padding:12px 18px;font-size:14px;z-index:2000}
+code{background:var(--bg);padding:1px 5px;border:1px solid var(--line2);font-size:12px}
+</style>
+</head>
+<body>
+<section id="loginView" class="login" hidden>
+  <h1 style="display:flex;align-items:center;gap:14px"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="46" height="52" alt="Branded to Film"> Film &amp; crew admin</h1>
+  <form id="loginForm">
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn btn-solid" type="submit" style="width:100%;margin-top:8px">Sign in</button>
+  </form>
+</section>
+
+<div id="appView" hidden>
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:16px"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="35" height="40" alt="Branded to Film"><nav class="tabs" aria-label="Admin sections"><a href="/admin">Locations</a><a href="/admin/films" aria-current="page">Film &amp; Crew</a><a href="/admin/news">News &amp; Events</a><a href="/admin/faq">Q&amp;A</a><a href="/admin/seo">SEO</a><a href="/admin/social">Social</a></nav></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/films" target="_blank" rel="noopener">View /films ↗</a><button class="btn" id="logout" type="button">Sign out</button></div>
+  </div>
+  <div class="sub" role="tablist" aria-label="Film & crew">
+    <button type="button" role="tab" aria-selected="true" data-view="prod">B2F productions</button>
+    <button type="button" role="tab" aria-selected="false" data-view="crew">Cast &amp; crew directory</button>
+    <button type="button" role="tab" aria-selected="false" data-view="king">Shot in Kingston</button>
+    <button type="button" role="tab" aria-selected="false" data-view="cat">Wikidata catalogue</button>
+  </div>
+
+  <!-- productions and crew share the list + editor layout -->
+  <div id="listView">
+    <div class="bar">
+      <input type="search" id="find" placeholder="Search…" aria-label="Search">
+      <button class="btn btn-solid" type="button" id="addBtn">+ Add</button>
+      <span class="note" id="listNote"></span>
+    </div>
+    <div class="grid">
+      <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table><p class="empty" id="listEmpty" hidden></p></div>
+      <form class="editor" id="editor" autocomplete="off" hidden></form>
+    </div>
+  </div>
+
+  <div id="catView" class="wrapS" hidden>
+    <div class="cols">
+      <div class="panel">
+        <h2>Daily update</h2>
+        <dl class="kv" id="syncKv"></dl>
+        <p class="note" id="syncProgress" style="margin:12px 0 0"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+          <button class="btn btn-solid" type="button" id="syncNow">Update now</button>
+          <button class="btn" type="button" id="syncFull">Read everything again</button>
+        </div>
+        <p class="note" style="margin:16px 0 0">Each run asks Wikidata which titles are in scope and when each was last edited, then reads only the new and edited ones. The first run reads everything and can take 10 to 30 minutes; after that a run takes a minute or two. Data from Wikidata is CC0 (free to republish); the navigator credits it and links each title to IMDb by its IMDb number.</p>
+      </div>
+      <form class="panel" id="settingsForm">
+        <h2>What it covers</h2>
+        <label class="check"><input type="checkbox" id="sEnabled"> Update every day</label>
+        <div class="field"><label for="sHour">At (server's local time)</label><select id="sHour"></select></div>
+        <label class="check"><input type="checkbox" id="sOntario"> Titles with a filming location in Ontario (any year)</label>
+        <label class="check"><input type="checkbox" id="sCanada"> Canadian titles (country of origin: Canada)</label>
+        <div class="field" style="margin-left:28px"><label for="sFrom">…released in or after</label><input type="number" id="sFrom" min="1900" max="2100" style="max-width:140px"></div>
+        <div class="field"><span class="lbl">Kinds</span><div class="roles" id="sKinds"></div></div>
+        <div class="field"><label for="sExtra">Always include these Wikidata IDs</label><input type="text" id="sExtra" placeholder="Q12345, Q67890"><p class="hint">For example a B2F title once someone adds it to Wikidata.</p></div>
+        <div class="field"><label for="sMax">Most titles to keep</label><input type="number" id="sMax" min="100" max="100000" style="max-width:160px"></div>
+        <button class="btn btn-solid" type="submit">Save</button>
+        <p class="note" style="margin:12px 0 0">Kingston itself has few titles tagged with a filming location on Wikidata yet, so Ontario is the useful scope. Changes apply from the next update.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const api = async (method, path, body, raw) => {
+    const r = await fetch(path, { method, credentials: "same-origin", headers: raw ? { "Content-Type": "application/octet-stream" } : body ? { "Content-Type": "application/json" } : {}, body: raw || (body ? JSON.stringify(body) : undefined) });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && path !== "/api/admin/login") { showLogin(); throw new Error("Signed out."); }
+    if (!r.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
+  };
+  const toast = (msg) => { document.querySelectorAll(".toast").forEach((x) => x.remove()); const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); };
+  const when = (iso) => iso ? new Date(iso).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" }) : "—";
+  let D = { productions: [], crew: [], roles: {}, kinds: {}, statuses: {}, settings: {}, sync: {} }, view = "prod", current = null, poll = null;
+
+  function showLogin() { $("#appView").hidden = true; $("#loginView").hidden = false; $("#pw").focus(); }
+  async function reload() { D = await api("GET", "/api/admin/films"); }
+  async function showApp() { await reload(); $("#loginView").hidden = true; $("#appView").hidden = false; const v = new URLSearchParams(location.search).get("view"); setView(["prod", "crew", "king", "cat"].includes(v) ? v : "prod"); }
+  $("#loginForm").addEventListener("submit", async (e) => { e.preventDefault(); $("#loginErr").textContent = ""; try { await api("POST", "/api/admin/login", { password: $("#pw").value }); $("#pw").value = ""; await showApp(); } catch (err) { $("#loginErr").textContent = err.message; } });
+  $("#logout").addEventListener("click", async () => { await api("POST", "/api/admin/logout").catch(() => {}); showLogin(); });
+
+  function setView(v) {
+    view = v; current = null;
+    document.querySelectorAll(".sub button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+    $("#listView").hidden = v === "cat"; $("#catView").hidden = v !== "cat";
+    history.replaceState(null, "", "/admin/films" + (v === "prod" ? "" : "?view=" + v));
+    if (v === "cat") return paintCatalogue();
+    $("#editor").hidden = true; $("#find").value = "";
+    $("#addBtn").textContent = { prod: "+ Add production", crew: "+ Add person", king: "+ Add a title" }[v];
+    $("#thead").innerHTML = { prod: "<tr><th>Title</th><th>Status</th><th>Credits</th><th>Shown</th></tr>", crew: "<tr><th>Name</th><th>Roles</th><th>Credits</th><th>Shown</th></tr>", king: "<tr><th>Title</th><th>Where in Kingston</th><th>Wikidata</th><th>Shown</th></tr>" }[v];
+    renderRows();
+  }
+  document.querySelectorAll(".sub button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+
+  // ---------- list ----------
+  function renderRows() {
+    const q = $("#find").value.trim().toLowerCase();
+    const arr = list().filter((x) => !q || JSON.stringify(x).toLowerCase().includes(q));
+    $("#tbody").innerHTML = arr.map((x) => view === "king"
+      ? `<tr class="row${current?.id === x.id ? " sel" : ""}" data-id="${x.id}" tabindex="0"><td><div class="n">${esc(x.title)}</div><div class="s">${x.year || ""} ${esc(D.kinds[x.kind] || "")}</div></td><td>${esc(x.where)}</td><td>${x.wikidata ? `<a href="https://www.wikidata.org/wiki/${esc(x.wikidata)}" target="_blank" rel="noopener">${esc(x.wikidata)}</a>` : '<span class="s">—</span>'}</td><td>${x.published ? '<span class="pill on">Published</span>' : '<span class="pill off">Hidden</span>'}</td></tr>`
+      : view === "prod"
+      ? `<tr class="row${current?.id === x.id ? " sel" : ""}" data-id="${x.id}" tabindex="0"><td><div class="n">${esc(x.title)}</div><div class="s">${x.year || ""} ${esc(D.kinds[x.kind] || "")}</div></td><td>${esc(D.statuses[x.status] || "")}</td><td>${x.credits.length}</td><td>${x.published ? '<span class="pill on">Published</span>' : '<span class="pill off">Hidden</span>'}</td></tr>`
+      : `<tr class="row${current?.id === x.id ? " sel" : ""}" data-id="${x.id}" tabindex="0"><td><div class="n">${esc(x.name)}</div><div class="s">${esc(x.location)}</div></td><td>${esc(x.roles.map((r) => D.roles[r]).join(", "))}</td><td>${x.credits.length}</td><td>${x.published ? '<span class="pill on">Published</span>' : '<span class="pill off">Draft</span>'}</td></tr>`).join("");
+    $("#listEmpty").hidden = arr.length > 0;
+    $("#listEmpty").textContent = view === "king" ? "No Kingston titles yet." : view === "prod" ? "No productions yet." : "Nobody in the directory yet. Add people who have agreed to be listed, with the roles they want work in.";
+    $("#listNote").textContent = view === "king" ? `${D.kingston.length} titles · ${D.kingston.filter((x) => x.published).length} shown` : view === "prod" ? `${D.productions.length} productions` : `${D.crew.length} people · ${D.crew.filter((x) => x.published).length} published`;
+  }
+  $("#find").addEventListener("input", renderRows);
+  $("#tbody").addEventListener("click", (e) => { const r = e.target.closest("tr.row"); if (r) edit(r.dataset.id); });
+  $("#tbody").addEventListener("keydown", (e) => { if (e.key === "Enter") { const r = e.target.closest("tr.row"); if (r) edit(r.dataset.id); } });
+  $("#addBtn").addEventListener("click", () => edit(null));
+
+  // ---------- editors ----------
+  const opts = (o, sel) => Object.entries(o).map(([k, v]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
+  const f = (id, label, val, extra = "") => `<div class="field"><label for="${id}">${label}</label><input type="text" id="${id}" value="${esc(val ?? "")}" ${extra}></div>`;
+  function imgField(id, label, val, kind) {
+    return `<div class="field"><label for="${id}">${label}</label><div class="img-row"><input type="text" id="${id}" value="${esc(val || "")}" placeholder="Image address"><label class="btn" style="margin:0;text-transform:none;letter-spacing:.06em">Upload<input type="file" accept="image/jpeg,image/png,image/webp" data-up="${id}" data-kind="${kind}" hidden></label></div><img class="imgprev" id="${id}Prev" alt="" ${val ? `src="${esc(val)}"` : "hidden"}></div>`;
+  }
+  function prodCredRow(c = {}) {
+    const people = D.crew.map((p) => `<option value="${p.id}"${p.id === c.personId ? " selected" : ""}>${esc(p.name)}</option>`).join("");
+    return `<div class="cred"><input type="text" placeholder="Name" value="${esc(c.name || "")}" data-k="name" aria-label="Name"><select data-k="role" aria-label="Role">${opts(D.roles, c.role || "cast")}</select><input type="text" placeholder="Character / note" value="${esc(c.character || "")}" data-k="character" aria-label="Character"><button type="button" data-del aria-label="Remove">✕</button>${D.crew.length ? `<select data-k="personId" aria-label="Directory profile" style="grid-column:1/-2"><option value="">Not linked to a directory profile</option>${people}</select>` : ""}</div>`;
+  }
+  function ownCredRow(c = {}) {
+    return `<div class="cred own"><input type="text" placeholder="Title" value="${esc(c.title || "")}" data-k="title" aria-label="Title"><input type="text" placeholder="Year" value="${esc(c.year || "")}" data-k="year" aria-label="Year" inputmode="numeric"><select data-k="role" aria-label="Role">${opts(D.roles, c.role || "crew")}</select><input type="text" placeholder="Note" value="${esc(c.note || "")}" data-k="note" aria-label="Note"><button type="button" data-del aria-label="Remove">✕</button></div>`;
+  }
+  const list = () => ({ prod: D.productions, crew: D.crew, king: D.kingston }[view]);
+  const kindPath = () => ({ prod: "productions", crew: "crew", king: "kingston" }[view]);
+  function edit(id) {
+    const arr = list();
+    current = id ? arr.find((x) => x.id === id) : { id: null };
+    const x = current, E = $("#editor");
+    if (view === "king") E.innerHTML = `
+      <h2>${x.id ? esc(x.title) : "New Kingston title"}</h2>
+      ${f("eTitle", "Title", x.title, "required maxlength=200")}
+      <div class="row2"><div class="field"><label for="eYear">Year</label><input type="number" id="eYear" value="${x.year || ""}" min="1900" max="2100"></div><div class="field"><label for="eKind">Kind</label><select id="eKind">${opts(D.kinds, x.kind || "film")}</select></div></div>
+      ${f("eWhere", "Where in Kingston", x.where, 'maxlength=200 placeholder="Kingston Penitentiary"')}
+      <div class="field"><label for="eNote">What was shot here</label><textarea id="eNote" maxlength="600">${esc(x.note || "")}</textarea></div>
+      ${f("eSource", "Source link", x.source, 'placeholder="A news story or Tourism Kingston page"')}
+      <div class="row2">${f("eWd", "Wikidata ID", x.wikidata, 'placeholder="Q12345"')}${f("eImdb", "IMDb title number", x.imdb, 'placeholder="tt1234567"')}</div>
+      <p class="hint" style="margin:-8px 0 16px">With a Wikidata ID, the next daily update adds its full cast and crew.</p>
+      <label class="check"><input type="checkbox" id="ePub" ${x.id ? (x.published ? "checked" : "") : "checked"}> Show on the site</label>
+      <div class="actions"><button class="btn btn-solid" type="submit">Save</button>${x.id ? '<button class="btn btn-danger" type="button" id="delBtn">Delete</button>' : ""}<button class="btn" type="button" id="cancelBtn">Close</button></div>`;
+    else if (view === "prod") E.innerHTML = `
+      <h2>${x.id ? esc(x.title) : "New production"}</h2>
+      ${f("eTitle", "Title", x.title, "required maxlength=200")}
+      <div class="row3"><div class="field"><label for="eYear">Year</label><input type="number" id="eYear" value="${x.year || ""}" min="1900" max="2100"></div><div class="field"><label for="eKind">Kind</label><select id="eKind">${opts(D.kinds, x.kind || "film")}</select></div><div class="field"><label for="eStatus">Status</label><select id="eStatus">${opts(D.statuses, x.status || "development")}</select></div></div>
+      ${f("eLogline", "Logline (one sentence)", x.logline, "maxlength=300")}
+      <div class="field"><label for="eSynopsis">Synopsis</label><textarea id="eSynopsis" maxlength="6000">${esc(x.synopsis || "")}</textarea></div>
+      <div class="row2">${f("eGenres", "Genres (commas)", (x.genres || []).join(", "))}${f("eFilmed", "Filmed in", x.filmedIn)}</div>
+      ${imgField("ePoster", "Poster", x.poster, "film-images")}
+      <div class="row2">${f("ePage", "Film page on this site", x.page, 'placeholder="/doom-boogie.html"')}${f("eTrailer", "Trailer link", x.trailer)}</div>
+      <div class="row2">${f("eImdb", "IMDb title number", x.imdb, 'placeholder="tt1234567"')}${f("eWd", "Wikidata ID", x.wikidata, 'placeholder="Q12345"')}</div>
+      <div class="field"><span class="lbl">Cast &amp; crew</span><div class="credrows" id="creds">${(x.credits || []).map(prodCredRow).join("")}</div><button type="button" class="btn btn-sm" id="addCred" style="margin-top:8px">+ Add a credit</button><p class="hint">Link a credit to a directory profile and it shows on their page.</p></div>
+      <div class="row2"><div class="field"><label for="eOrder">Order on /films</label><input type="number" id="eOrder" value="${x.order ?? 0}"></div><div class="field"><label class="check" style="margin-top:26px"><input type="checkbox" id="ePub" ${x.id ? (x.published ? "checked" : "") : "checked"}> Show on the site</label></div></div>
+      <div class="actions"><button class="btn btn-solid" type="submit">Save</button>${x.id ? `<a class="btn" href="/films/${esc(x.slug)}" target="_blank" rel="noopener">View ↗</a><button class="btn btn-danger" type="button" id="delBtn">Delete</button>` : ""}<button class="btn" type="button" id="cancelBtn">Close</button></div>`;
+    else E.innerHTML = `
+      <h2>${x.id ? esc(x.name) : "New person"}</h2>
+      <div class="consent"><label class="check"><input type="checkbox" id="eConsent" ${x.consent ? "checked" : ""}> This person agreed to be listed publicly, with the details below.</label></div>
+      ${f("eName", "Name", x.name, "required maxlength=120")}
+      ${f("eHeadline", "Headline", x.headline, 'maxlength=160 placeholder="Gaffer with 10 years in features and series"')}
+      <div class="field"><span class="lbl">Roles</span><div class="roles">${Object.entries(D.roles).map(([k, v]) => `<label class="check"><input type="checkbox" name="role" value="${k}" ${(x.roles || []).includes(k) ? "checked" : ""}> ${esc(v)}</label>`).join("")}</div></div>
+      <div class="row2">${f("eLoc", "Based in", x.location, 'placeholder="Kingston, ON"')}${f("eUnions", "Unions (commas)", (x.unions || []).join(", "), 'placeholder="ACTRA, IATSE 873"')}</div>
+      <div class="field"><label for="eBio">Bio</label><textarea id="eBio" maxlength="4000">${esc(x.bio || "")}</textarea></div>
+      ${imgField("ePhoto", "Photo (with their permission)", x.photo, "crew-images")}
+      <div class="row2">${f("eImdb", "IMDb name number", x.imdb, 'placeholder="nm1234567"')}${f("eWd", "Wikidata ID", x.wikidata, 'placeholder="Q12345"')}</div>
+      <p class="hint" style="margin:-8px 0 16px">With a Wikidata ID, their credits from the catalogue join this profile.</p>
+      <div class="row3">${f("eInsta", "Instagram", x.instagram, 'placeholder="@handle"')}${f("eWeb", "Website", x.website)}${f("eReel", "Reel link", x.reel)}</div>
+      <div class="field"><span class="lbl">Other credits</span><div class="credrows" id="creds">${(x.credits || []).map(ownCredRow).join("")}</div><button type="button" class="btn btn-sm" id="addCred" style="margin-top:8px">+ Add a credit</button><p class="hint">B2F productions they're credited on are added automatically.</p></div>
+      <label class="check"><input type="checkbox" id="eAvail" ${x.available === false ? "" : "checked"}> Taking work</label>
+      <label class="check"><input type="checkbox" id="ePub" ${x.published ? "checked" : ""}> Show on the site</label>
+      <p class="hint">No phone numbers or emails are shown publicly; visitors reach people through Branded to Film.</p>
+      <div class="actions"><button class="btn btn-solid" type="submit">Save</button>${x.id && x.published ? `<a class="btn" href="/crew/${esc(x.slug)}" target="_blank" rel="noopener">View ↗</a>` : ""}${x.id ? '<button class="btn btn-danger" type="button" id="delBtn">Delete</button>' : ""}<button class="btn" type="button" id="cancelBtn">Close</button></div>`;
+    E.hidden = false; E.scrollTop = 0; renderRows();
+    (E.querySelector("#eTitle") || E.querySelector("#eName")).focus();
+  }
+  const ed = $("#editor");
+  ed.addEventListener("click", async (e) => {
+    if (e.target.id === "addCred") { $("#creds").insertAdjacentHTML("beforeend", view === "prod" ? prodCredRow() : ownCredRow()); $("#creds").lastElementChild.querySelector("input").focus(); }
+    if (e.target.matches("[data-del]")) e.target.closest(".cred").remove();
+    if (e.target.id === "cancelBtn") { ed.hidden = true; current = null; renderRows(); }
+    if (e.target.id === "delBtn") {
+      const name = current.title || current.name;
+      if (!window.confirm(`Delete ${name}? This can't be undone.`)) return;
+      try { await api("DELETE", `/api/admin/${kindPath()}/${current.id}`); toast(`Deleted ${name}.`); await reload(); ed.hidden = true; current = null; renderRows(); } catch (err) { toast(err.message); }
+    }
+  });
+  ed.addEventListener("input", (e) => { if (e.target.id === "ePoster" || e.target.id === "ePhoto") { const p = $("#" + e.target.id + "Prev"); p.hidden = !e.target.value; if (e.target.value) p.src = e.target.value; } });
+  ed.addEventListener("change", async (e) => {
+    const inp = e.target.closest("input[data-up]"); if (!inp || !inp.files[0]) return;
+    const file = inp.files[0]; if (file.size > 8 * 1024 * 1024) return toast("That image is over 8 MB.");
+    try { const r = await api("POST", `/api/admin/${inp.dataset.kind}`, null, file); const t = $("#" + inp.dataset.up); t.value = r.url; t.dispatchEvent(new Event("input", { bubbles: true })); toast("Image uploaded. Save to keep it."); } catch (err) { toast(err.message); }
+    inp.value = "";
+  });
+  ed.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = (id) => ($("#" + id)?.value ?? "").trim();
+    const rows = [...ed.querySelectorAll("#creds .cred")].map((r) => Object.fromEntries([...r.querySelectorAll("[data-k]")].map((i) => [i.dataset.k, i.value.trim()])));
+    const body = view === "king"
+      ? { title: v("eTitle"), year: v("eYear"), kind: v("eKind"), where: v("eWhere"), note: v("eNote"), source: v("eSource"), wikidata: v("eWd"), imdb: v("eImdb"), published: $("#ePub").checked }
+      : view === "prod"
+      ? { title: v("eTitle"), year: v("eYear"), kind: v("eKind"), status: v("eStatus"), logline: v("eLogline"), synopsis: v("eSynopsis"), genres: v("eGenres"), filmedIn: v("eFilmed"), poster: v("ePoster"), page: v("ePage"), trailer: v("eTrailer"), imdb: v("eImdb"), wikidata: v("eWd"), credits: rows.filter((r) => r.name), order: v("eOrder"), published: $("#ePub").checked }
+      : { name: v("eName"), headline: v("eHeadline"), roles: [...ed.querySelectorAll('input[name=role]:checked')].map((i) => i.value), location: v("eLoc"), unions: v("eUnions"), bio: v("eBio"), photo: v("ePhoto"), imdb: v("eImdb"), wikidata: v("eWd"), instagram: v("eInsta"), website: v("eWeb"), reel: v("eReel"), credits: rows.filter((r) => r.title), available: $("#eAvail").checked, published: $("#ePub").checked, consent: $("#eConsent").checked };
+    const kind = kindPath();
+    try {
+      const r = current.id ? await api("PUT", `/api/admin/${kind}/${current.id}`, body) : await api("POST", `/api/admin/${kind}`, body);
+      toast("Saved."); await reload(); edit(r.item.id);
+    } catch (err) { toast(err.message); }
+  });
+
+  // ---------- catalogue ----------
+  function paintCatalogue() {
+    const s = D.settings, y = D.sync, st = D.stats;
+    $("#sEnabled").checked = s.enabled; $("#sOntario").checked = s.ontario; $("#sCanada").checked = s.canada; $("#sFrom").value = s.canadaFrom; $("#sMax").value = s.maxTitles; $("#sExtra").value = (s.extra || []).join(", ");
+    $("#sHour").innerHTML = Array.from({ length: 24 }, (_, h) => `<option value="${h}"${h === s.hour ? " selected" : ""}>${String(h).padStart(2, "0")}:07</option>`).join("");
+    $("#sKinds").innerHTML = Object.entries(D.kinds).map(([k, l]) => `<label class="check"><input type="checkbox" name="kind" value="${k}" ${s.kinds.includes(k) ? "checked" : ""}> ${esc(l)}</label>`).join("");
+    paintSync(y, st);
+  }
+  function paintSync(y, st) {
+    const busy = y.running || ["listing", "reading", "labels"].includes(y.status);
+    const cls = busy ? "busy" : y.status === "error" ? "error" : y.status === "done" ? "done" : "";
+    const label = busy ? "Updating…" : y.status === "error" ? "Last update failed" : y.lastSuccess ? "Up to date" : "Not run yet";
+    $("#syncKv").innerHTML = [
+      ["Status", `<span class="dot ${cls}"></span>${label}`],
+      ["Titles", (st?.catalog ?? y.total ?? 0).toLocaleString("en-CA")],
+      ["People and names", (y.people ?? 0).toLocaleString("en-CA")],
+      ["Last update", y.lastSuccess ? `${when(y.lastSuccess)}${y.seconds != null ? ` (${y.seconds}s: ${y.added || 0} new, ${y.updated || 0} edited, ${y.removed || 0} removed)` : ""}` : "—"],
+      ["Next update", D.settings.enabled ? when(y.nextRun) : "Off"],
+      ...(y.status === "error" ? [["Error", `<span style="color:var(--red)">${esc(y.error)}</span>`]] : []),
+    ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    $("#syncProgress").textContent = busy ? y.progress || "Starting…" : "";
+    $("#syncNow").disabled = $("#syncFull").disabled = busy;
+    clearTimeout(poll);
+    if (busy && view === "cat") poll = setTimeout(async () => { try { await reload(); paintSync(D.sync, D.stats); } catch {} }, 3000);
+  }
+  async function startSync(full) {
+    try { const r = await api("POST", "/api/admin/films-sync", { full }); D.sync = r.sync; paintSync(D.sync, D.stats); toast(full ? "Reading every title again. This takes a while." : "Update started."); } catch (err) { toast(err.message); }
+  }
+  $("#syncNow").addEventListener("click", () => startSync(false));
+  $("#syncFull").addEventListener("click", () => { if (window.confirm("Read every title from Wikidata again? This can take 10 to 30 minutes.")) startSync(true); });
+  $("#settingsForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    try {
+      const r = await api("PUT", "/api/admin/films-settings", { enabled: $("#sEnabled").checked, hour: $("#sHour").value, ontario: $("#sOntario").checked, canada: $("#sCanada").checked, canadaFrom: $("#sFrom").value, kinds: [...document.querySelectorAll("input[name=kind]:checked")].map((i) => i.value), extra: $("#sExtra").value, maxTitles: $("#sMax").value });
+      D.settings = r.settings; D.sync = { ...D.sync, ...r.sync }; paintCatalogue(); toast("Saved. Changes apply from the next update.");
+    } catch (err) { toast(err.message); }
+  });
+
+  api("GET", "/api/admin/films").then(() => showApp()).catch(() => showLogin());
+})();
+</script>
+</body>
+</html>

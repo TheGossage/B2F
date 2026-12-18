@@ -1,0 +1,782 @@
+[
+ {
+  "category": "Making film and TV in Canada",
+  "order": 1,
+  "question": "Why do film and TV productions shoot in Canada?",
+  "answer": "Productions shoot in Canada for three main reasons: refundable federal and provincial tax credits that return a large share of labour costs, experienced crews in hubs like Ontario, British Columbia and Quebec, and the favourable exchange rate for productions budgeted in US dollars. Canada also offers a wide range of locations that double for American and European cities.",
+  "sources": []
+ },
+ {
+  "category": "Making film and TV in Canada",
+  "order": 2,
+  "question": "How big is the film and television industry in Canada?",
+  "answer": "Canada's film and television production volume was about $10.2 billion in 2024/25, supporting roughly 181,000 jobs, according to the Canadian Media Producers Association's Profile 2025 report. Foreign location and service production made up more than half of that volume.",
+  "sources": [
+   "https://profile.cmpa.ca/"
+  ]
+ },
+ {
+  "category": "Making film and TV in Canada",
+  "order": 3,
+  "question": "Which Canadian province has the most film and TV production?",
+  "answer": "Ontario had the largest volume of film and television production in Canada in 2024/25, at about $3.84 billion, ahead of British Columbia and Quebec, according to the CMPA's Profile 2025 report. Ontario's volume grew about 18.5% that year.",
+  "sources": [
+   "https://profile.cmpa.ca/"
+  ]
+ },
+ {
+  "category": "Making film and TV in Canada",
+  "order": 4,
+  "question": "What is the difference between a Canadian production and a service production?",
+  "answer": "A Canadian production is owned and controlled by a Canadian company and meets Canadian content rules, so it can claim the Canadian Film or Video Production Tax Credit (CPTC) and provincial credits like Ontario's OFTTC. A service production is typically a foreign-owned project that hires a Canadian company to shoot here; it claims the Production Services Tax Credit (PSTC) and credits like Ontario's OPSTC instead.",
+  "sources": []
+ },
+ {
+  "category": "Making film and TV in Canada",
+  "order": 5,
+  "question": "Can an American producer shoot a film in Canada?",
+  "answer": "Yes. American and other foreign producers shoot in Canada every year, usually through a Canadian production services company. That company employs the crew in Canada and claims the federal Production Services Tax Credit (16% of qualified Canadian labour) plus provincial credits, such as Ontario's 21.5% OPSTC on qualifying Ontario spending.",
+  "sources": [
+   "https://www.canada.ca/en/canadian-heritage/services/funding/cavco-tax-credits/film-video-production-services.html",
+   "https://ontariocreates.ca/tax-incentives/opstc"
+  ]
+ },
+ {
+  "category": "Making film and TV in Canada",
+  "order": 6,
+  "question": "What is a production services company?",
+  "answer": "A production services company is a Canadian corporation that delivers a production on behalf of the copyright owner: hiring local crew, renting gear and locations, managing payroll and claiming the production services tax credits. Branded to Film offers production services in Kingston, Ontario for independent producers from Toronto, New York and beyond.",
+  "sources": []
+ },
+ {
+  "category": "Making film and TV in Canada",
+  "order": 7,
+  "question": "Do I need a Canadian partner to film in Canada?",
+  "answer": "For a service production you generally work through a Canadian production services company with a permanent establishment in the province, which is what makes the tax credits claimable. For a Canadian-content production, the producer and copyright owner must themselves be Canadian. An official treaty co-production is another route for foreign partners.",
+  "sources": []
+ },
+ {
+  "category": "Making film and TV in Canada",
+  "order": 8,
+  "question": "What is an official treaty co-production in Canada?",
+  "answer": "An official treaty co-production is a film or series made under one of Canada's audiovisual co-production treaties with other countries. Treaty co-productions are treated as national productions in each partner country, so the Canadian share can access Canadian tax credits and funding. Telefilm Canada administers co-production recommendations.",
+  "sources": []
+ },
+ {
+  "category": "Making film and TV in Canada",
+  "order": 9,
+  "question": "How long does it take to get Canadian film tax credits paid?",
+  "answer": "Timing varies, but producers usually wait months after the production year: certificates must be issued by CAVCO and the provincial agency, then the credit is claimed on the corporate tax return. Because of the wait, most producers borrow against expected credits through tax credit financing from a bank or specialized lender.",
+  "sources": []
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 10,
+  "question": "What is the Canadian Film or Video Production Tax Credit (CPTC)?",
+  "answer": "The CPTC is a fully refundable federal tax credit for Canadian-controlled production companies making Canadian-content film or video. It equals 25% of qualified labour expenditure, and qualified labour can't exceed 60% of the production cost net of assistance, which caps the credit at 15% of that net cost. It is administered by CAVCO and the Canada Revenue Agency.",
+  "sources": [
+   "https://www.canada.ca/en/canadian-heritage/services/funding/cavco-tax-credits/canadian-film-video-production.html"
+  ]
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 11,
+  "question": "What is the Film or Video Production Services Tax Credit (PSTC)?",
+  "answer": "The PSTC is a refundable federal tax credit of 16% of qualified Canadian labour expenditures, available to Canadian or foreign-owned production companies making accredited productions in Canada. There is no Canadian content requirement and no limit on the credit amount for an eligible production.",
+  "sources": [
+   "https://www.canada.ca/en/canadian-heritage/services/funding/cavco-tax-credits/film-video-production-services.html"
+  ]
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 12,
+  "question": "Can I claim both the CPTC and the PSTC on the same production?",
+  "answer": "No. A production can claim either the Canadian Film or Video Production Tax Credit (CPTC) or the Production Services Tax Credit (PSTC), not both. Canadian-content productions generally claim the CPTC; foreign or service productions claim the PSTC.",
+  "sources": [
+   "https://www.canada.ca/en/canadian-heritage/services/funding/cavco-tax-credits/canadian-film-video-production.html"
+  ]
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 13,
+  "question": "What is CAVCO?",
+  "answer": "CAVCO, the Canadian Audio-Visual Certification Office, is part of the Department of Canadian Heritage. It certifies productions for the two federal film tax credits (CPTC and PSTC) and co-administers them with the Canada Revenue Agency.",
+  "sources": [
+   "https://www.canada.ca/cavco"
+  ]
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 14,
+  "question": "How does the CAVCO Canadian content points system work?",
+  "answer": "CAVCO awards points when Canadians fill key creative roles such as director, screenwriter, lead performers, director of photography, editor and composer. A live-action production generally needs at least 6 of 10 points, with the director or screenwriter and at least one of the two lead performers being Canadian, to qualify for the CPTC.",
+  "sources": [
+   "https://www.canada.ca/en/canadian-heritage/services/funding/cavco-tax-credits/canadian-film-video-production.html"
+  ]
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 15,
+  "question": "What is the minimum budget for the PSTC?",
+  "answer": "The PSTC has minimum production costs: generally $1 million for a feature film, and per-episode minimums for series that depend on episode length. Check CAVCO's PSTC guidelines for the current thresholds before budgeting.",
+  "sources": [
+   "https://www.canada.ca/en/canadian-heritage/services/funding/cavco-tax-credits/film-video-production-services.html"
+  ]
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 16,
+  "question": "What counts as qualified labour for Canadian film tax credits?",
+  "answer": "Qualified labour generally means salaries and wages paid to Canadian residents for work on the production in Canada, plus eligible remuneration paid to Canadian individuals or their loan-out companies. Rules differ between the CPTC, PSTC and provincial credits, so producers confirm eligibility with their tax credit accountant.",
+  "sources": []
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 17,
+  "question": "Are Canadian film tax credits refundable?",
+  "answer": "Yes. The federal CPTC and PSTC and Ontario's film credits (OFTTC, OPSTC and OCASE) are refundable: if the credit is larger than the corporation's tax owing, the government pays the difference in cash. That is why producers can finance against them.",
+  "sources": [
+   "https://www.canada.ca/en/canadian-heritage/services/funding/cavco-tax-credits/canadian-film-video-production.html",
+   "https://www.ontariocreates.ca/our-sectors/film-tv/tax-credits"
+  ]
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 18,
+  "question": "What is tax credit financing for film?",
+  "answer": "Tax credit financing is a loan secured against a production's expected refundable tax credits. A bank or specialized lender advances a percentage of the estimated credits during production, and the loan is repaid when the government pays the credits. Branded to Film has used this kind of financing on its productions.",
+  "sources": []
+ },
+ {
+  "category": "Federal tax credits (CPTC & PSTC)",
+  "order": 19,
+  "question": "Do online-only productions qualify for Canadian tax credits?",
+  "answer": "Often yes. CAVCO maintains a list of eligible online platforms that can satisfy the CPTC's 'shown in Canada' requirement, and Ontario's 2023 regulatory changes extended its film credits to qualifying productions released exclusively online. Check current eligibility with CAVCO and Ontario Creates.",
+  "sources": [
+   "https://www.canada.ca/cavco",
+   "https://ontariocreates.ca/tax-incentives/ofttc"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 20,
+  "question": "What film tax credits does Ontario offer?",
+  "answer": "Ontario offers three refundable film and TV tax credits: the Ontario Film and Television Tax Credit (OFTTC) at 35% of qualified Ontario labour for Canadian productions, the Ontario Production Services Tax Credit (OPSTC) at 21.5% of qualifying Ontario production spending, and the Ontario Computer Animation and Special Effects Tax Credit (OCASE) at 18% of eligible animation and VFX labour.",
+  "sources": [
+   "https://www.ontariocreates.ca/our-sectors/film-tv/tax-credits"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 21,
+  "question": "What is the Ontario Film and Television Tax Credit (OFTTC)?",
+  "answer": "The OFTTC is a refundable tax credit of 35% of qualified Ontario labour expenditures for eligible Ontario-based Canadian production companies. Productions outside the Greater Toronto Area can add a 10% regional bonus, and first-time producers get an enhanced 40% rate on part of their labour.",
+  "sources": [
+   "https://ontariocreates.ca/tax-incentives/ofttc"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 22,
+  "question": "What is the Ontario regional bonus for film?",
+  "answer": "The regional bonus adds 10% to the OFTTC on all eligible Ontario labour, for a 45% rate, when a production shoots outside the Greater Toronto Area. A production qualifies if all Ontario principal photography is outside the GTA, or if it has at least 5 Ontario location days and at least 85% of them are outside the GTA.",
+  "sources": [
+   "https://www.ontariocreates.ca/faq1/what-are-the-requirements-for-the-regional-bonus"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 23,
+  "question": "Does Kingston qualify for the Ontario regional bonus?",
+  "answer": "Yes. Kingston is outside the Greater Toronto Area (the City of Toronto plus Durham, Halton, Peel and York regions), so a Canadian production that meets the location-day tests can add Ontario's 10% regional bonus to the 35% OFTTC, for 45% of eligible Ontario labour.",
+  "sources": [
+   "https://www.ontariocreates.ca/faq1/what-are-the-requirements-for-the-regional-bonus"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 24,
+  "question": "What is the Ontario Production Services Tax Credit (OPSTC)?",
+  "answer": "The OPSTC is a refundable tax credit of 21.5% of qualifying Ontario production expenditures, covering labour, service contracts and tangible property, for Canadian or foreign-controlled production companies. It can be combined with the federal Production Services Tax Credit.",
+  "sources": [
+   "https://ontariocreates.ca/tax-incentives/opstc"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 25,
+  "question": "What is the OCASE tax credit?",
+  "answer": "The Ontario Computer Animation and Special Effects (OCASE) tax credit is a refundable credit of 18% of eligible Ontario labour for digital animation and visual effects work. It is claimed in addition to the OFTTC or OPSTC, and the production must hold one of those certificates.",
+  "sources": [
+   "https://ontariocreates.ca/tax-incentives/ocase"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 26,
+  "question": "What is the first-time producer bonus in Ontario?",
+  "answer": "Under the OFTTC, an eligible first-time production can claim an enhanced 40% rate, rather than 35%, on its first $240,000 of qualifying Ontario labour expenditures. It can be combined with the regional bonus.",
+  "sources": [
+   "https://ontariocreates.ca/tax-incentives/ofttc"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 27,
+  "question": "How much can a Kingston film save with Canadian and Ontario tax credits?",
+  "answer": "A Canadian-content production shooting in Kingston can combine the federal CPTC (25% of qualified labour, capped by the 60% rule) with Ontario's OFTTC at 35% plus the 10% regional bonus. Branded to Film estimates its own low-budget features carry about 40% of their budget in credits. The exact amount depends on the labour share and other assistance.",
+  "sources": [
+   "https://www.canada.ca/en/canadian-heritage/services/funding/cavco-tax-credits/canadian-film-video-production.html",
+   "https://ontariocreates.ca/tax-incentives/ofttc"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 28,
+  "question": "Who administers Ontario's film tax credits?",
+  "answer": "Ontario Creates, an agency of the Government of Ontario, issues certificates of eligibility for the OFTTC, OPSTC and OCASE. The production company files the certificate with its tax return, and the Canada Revenue Agency pays the credit.",
+  "sources": [
+   "https://www.ontariocreates.ca/our-sectors/film-tv/tax-credits"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 29,
+  "question": "Are Ontario film tax credits capped?",
+  "answer": "Ontario's film and TV tax credits have no annual program cap, unlike several US state programs. Individual credits have their own calculation limits, so confirm the rules for your production with Ontario Creates.",
+  "sources": [
+   "https://www.ontariocreates.ca/our-sectors/film-tv/tax-credits"
+  ]
+ },
+ {
+  "category": "Ontario tax credits",
+  "order": 30,
+  "question": "Do I need an Ontario screen credit to claim the OFTTC?",
+  "answer": "Yes. Since Ontario's 2023 changes, productions claiming the OFTTC or OPSTC must include an Ontario screen credit. Ontario Creates publishes the required wording and logos.",
+  "sources": [
+   "https://ontariocreates.ca/tax-incentives/ofttc"
+  ]
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 31,
+  "question": "Is it cheaper to shoot in Canada or the United States?",
+  "answer": "For many independent productions, Canada is cheaper once tax credits and the exchange rate are counted. Canadian credits are refundable, Ontario's have no annual cap, and US-dollar budgets go further in Canada. Several US states have raised their incentives since 2025, so producers compare both on net cost per finished picture.",
+  "sources": []
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 32,
+  "question": "How does Ontario compare with Georgia for film incentives?",
+  "answer": "Georgia offers a transferable, uncapped credit of up to 30% (20% base plus a 10% promotional uplift) on qualified Georgia spending. Ontario offers refundable credits: 21.5% OPSTC on qualifying spending for service productions plus the federal 16% PSTC on labour, or 35–45% OFTTC on labour for Canadian productions, also without an annual cap.",
+  "sources": [
+   "https://ontariocreates.ca/tax-incentives/opstc",
+   "https://ontariocreates.ca/tax-incentives/ofttc"
+  ]
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 33,
+  "question": "What are New York's film tax credits?",
+  "answer": "New York's 2025 budget expanded its film credit to a 30% base, raised the annual cap to $800 million, and created a separate independent film credit with a 10% upstate bonus. Kingston is about 500 km from New York City, so New York producers often compare upstate New York with eastern Ontario.",
+  "sources": []
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 34,
+  "question": "What did California change in its film tax credit in 2025?",
+  "answer": "In 2025 California raised its Film and TV Tax Credit cap to $750 million a year and increased the base credit to 35%, with a 5% uplift for filming outside the Los Angeles zone. The program remains capped and competitive, which keeps Canada attractive for independent films.",
+  "sources": []
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 35,
+  "question": "What are British Columbia's film tax credits?",
+  "answer": "For productions starting principal photography on or after January 1, 2025, British Columbia raised its basic Film Incentive BC credit to 40% and its basic production services credit to 36% of eligible BC labour. BC also offers regional and distant-location supplements.",
+  "sources": [
+   "https://www2.gov.bc.ca/gov/content/taxes/tax-updates/budget-changes/2025-budget-tax-changes"
+  ]
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 36,
+  "question": "What are Alberta's film tax credits?",
+  "answer": "Alberta's Film and Television Tax Credit is a refundable credit on eligible production costs, at a rate of either 22% or 30% depending on how the production qualifies, under guidelines updated in May 2026.",
+  "sources": []
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 37,
+  "question": "Does Quebec offer film tax credits?",
+  "answer": "Yes. Quebec has a refundable tax credit for Quebec film and television productions and a refundable tax credit for film and television production services, both administered by SODEC with Revenu Québec. Rates and bonuses depend on the type of production and spending in Quebec.",
+  "sources": []
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 38,
+  "question": "Why choose Ontario over British Columbia for a shoot?",
+  "answer": "Ontario offers a 35% domestic credit with a 10% regional bonus outside Toronto, a 21.5% services credit on labour and other spending, a large crew base, and short drives to Toronto, Montreal, Ottawa and New York. British Columbia has strong labour-based credits and West Coast access, so the right choice depends on the story, schedule and where your financing comes from.",
+  "sources": []
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 39,
+  "question": "What is the exchange rate advantage for US productions in Canada?",
+  "answer": "When a production is financed in US dollars but spends in Canadian dollars, each US dollar buys more crew, gear and locations. Canadian tax credits are then calculated on that Canadian spend, so the two advantages stack. Branded to Film's model is built on combining both.",
+  "sources": []
+ },
+ {
+  "category": "Canada vs. the US and other provinces",
+  "order": 40,
+  "question": "Which North American cities are best for independent film production?",
+  "answer": "Toronto, Vancouver, Montreal, Atlanta, New York, Los Angeles and Albuquerque lead for crew depth. Lower-cost regional hubs such as Kingston, Ontario combine access to big-city crews with regional bonuses, lower location costs and less congestion.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 41,
+  "question": "Why film in Kingston, Ontario?",
+  "answer": "Kingston combines Ontario's refundable tax credits, including the 10% regional bonus outside the GTA, with historic limestone streets, waterfronts and landmark prisons and forts, all under three hours from Toronto, Montreal and Ottawa and about 500 km from New York City. It is quieter and less expensive to shoot in than Toronto, and has a growing local crew trained on Branded to Film productions.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 42,
+  "question": "Where is Kingston, Ontario?",
+  "answer": "Kingston is a city of about 130,000 people in South Eastern Ontario, at the eastern end of Lake Ontario where the St. Lawrence River and the Rideau Canal begin. It sits on Highway 401 roughly halfway between Toronto and Montreal, and about two hours from Ottawa.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 43,
+  "question": "How far is Kingston from Toronto, Montreal, Ottawa and New York?",
+  "answer": "Kingston is under three hours by road from Toronto, Montreal and Ottawa, and about 500 km from New York City. It is on Highway 401 and the VIA Rail Toronto–Montreal corridor.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 44,
+  "question": "What kinds of film locations does Kingston have?",
+  "answer": "Kingston offers 19th-century limestone downtown streets, historic prisons and courthouses, Fort Henry and other military sites, university campuses, waterfronts, islands and marinas, farms and rural roads. You can browse more than 360 listings with photos and maps in Branded to Film's location navigator.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 45,
+  "question": "Can you film in a prison in Kingston?",
+  "answer": "Kingston has several historic prison and jail settings, including former penitentiary sites and county jails in the surrounding region, that are used as filming locations. Use the Branded to Film location navigator to see them, then confirm availability with the location owner and Kingston Film and Media.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 46,
+  "question": "Why is Kingston called the Austin of Canada?",
+  "answer": "Branded to Film's founders call Kingston the 'Austin of Canada' because, like Austin, Texas, it pairs a legendary music scene with a university town and a growing independent film community. The Tragically Hip came from Kingston, and Branded to Film's films use local musicians and composers.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 47,
+  "question": "Does Kingston have a film office?",
+  "answer": "Yes. Kingston Film and Media, part of Tourism Kingston, issues location film permits, helps with road closures, police and fire approvals, and connects productions with locations and local service providers. Contact them at film@tourismkingston.com.",
+  "sources": [
+   "https://www.visitkingston.ca/film-media/permit-applications-forms/"
+  ]
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 48,
+  "question": "Is there a film festival in Kingston?",
+  "answer": "Yes. The Kingston Canadian Film Festival (KCFF) takes place each year in Kingston. Branded to Film premiered Den Mother Crimson there in 2023 and screened Doom Boogie there in 2025.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 49,
+  "question": "Is Kingston a good place for low-budget films?",
+  "answer": "Yes. Branded to Film made Kingston's first $1M end-to-end feature, Den Mother Crimson, with a 60% local crew, and shot Doom Boogie in 15 days with more than 85% local cast and crew. Lower location costs, the Ontario regional bonus and a short commute between sets keep budgets down.",
+  "sources": []
+ },
+ {
+  "category": "Why shoot in Kingston, Ontario",
+  "order": 50,
+  "question": "What universities and colleges are in Kingston?",
+  "answer": "Kingston is home to Queen's University, the Royal Military College of Canada and St. Lawrence College. They provide historic campus locations and a pipeline of young talent for local film and media productions.",
+  "sources": []
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 51,
+  "question": "How do I get a film permit in Kingston, Ontario?",
+  "answer": "Apply to Kingston Film and Media at least 10 business days before filming. Later applications pay rush fees of $100 (four to nine days before) or $200 (one to three days before). A permit is required for filming that uses City property.",
+  "sources": [
+   "https://www.visitkingston.ca/film-media/permit-applications-forms/"
+  ]
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 52,
+  "question": "Do I need a permit to fly a drone for filming in Kingston?",
+  "answer": "Yes. Kingston Film and Media asks productions to submit a drone permit form at least ten business days before the flight so it can be approved by Kingston Police. Federal Transport Canada drone rules also apply.",
+  "sources": [
+   "https://www.visitkingston.ca/film-media/permit-applications-forms/"
+  ]
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 53,
+  "question": "How do I book a paid duty police officer for a shoot in Kingston?",
+  "answer": "Request paid duty officers through Kingston Film and Media at least 96 hours (four days) before the scheduled start time.",
+  "sources": [
+   "https://www.visitkingston.ca/film-media/permit-applications-forms/"
+  ]
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 54,
+  "question": "How much notice do I need for a road closure in Kingston?",
+  "answer": "Contact Kingston Film and Media at least four weeks before a road closure, and have an approved film permit on file.",
+  "sources": [
+   "https://www.visitkingston.ca/film-media/permit-applications-forms/"
+  ]
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 55,
+  "question": "Can I use special effects, fire or firearms on a Kingston film set?",
+  "answer": "Yes, with approval. Kingston Police and Kingston Fire and Rescue must be notified and approve filming with special effects, explosives, fire, smoke or firearms, including blanks. Kingston Film and Media provides the forms.",
+  "sources": [
+   "https://www.visitkingston.ca/film-media/permit-applications-forms/"
+  ]
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 56,
+  "question": "How do I find filming locations in Kingston and South Eastern Ontario?",
+  "answer": "Start with Branded to Film's location navigator, which maps more than 360 locations across Kingston and the region with photos and filters for type, style and town. Kingston Film and Media can also help with location scouting and permissions.",
+  "sources": []
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 57,
+  "question": "Can I list my property as a filming location in Kingston?",
+  "answer": "Yes. Kingston Film and Media is always looking for new locations across Kingston and South Eastern Ontario and accepts submissions from property owners. You can also contact Branded to Film to suggest a location.",
+  "sources": []
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 58,
+  "question": "What historic locations can I film in Kingston?",
+  "answer": "Kingston has Fort Henry, the Martello towers, City Hall, historic courthouses and prisons, limestone churches and mansions, and the Rideau Canal, a UNESCO World Heritage Site. Heritage sites have their own permission processes, so plan ahead with the site owner and the film office.",
+  "sources": []
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 59,
+  "question": "Are there waterfront and island locations near Kingston?",
+  "answer": "Yes. Kingston sits on Lake Ontario at the head of the St. Lawrence and the Thousand Islands, with marinas, beaches, island ferries and boat locations nearby, including Wolfe Island and Gananoque.",
+  "sources": []
+ },
+ {
+  "category": "Permits and locations in Kingston",
+  "order": 60,
+  "question": "What should I send residents before filming in Kingston?",
+  "answer": "Productions deliver a filming notification to nearby residents and businesses before the shoot, under the authority of Kingston Film and Media. The film office provides a template; it gives the dates, the production contact, and how to raise concerns before filming starts.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 61,
+  "question": "What is Branded to Film?",
+  "answer": "Branded to Film (B2F) is Kingston's first-mover independent film and television production company. It offers production services to outside productions, produces its own slate of genre films, and is developing a downtown studio at 170 Queen Street with a soundstage and the Grey Stage virtual production layer.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 62,
+  "question": "What services does Branded to Film offer producers?",
+  "answer": "Branded to Film offers production services for independent producers from Toronto, New York and beyond: line production, local crew, gear, post-production and locations, all charged as Ontario labour for tax credits. B2F sells a measurable cut in the cost of a delivered picture.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 63,
+  "question": "Where is the Branded to Film studio?",
+  "answer": "The Branded to Film studio is at 170 Queen Street, Kingston, Ontario, in a former downtown broadcast centre of 19,167 sq ft with a soundstage, production offices and a private courtyard.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 64,
+  "question": "How big is the Branded to Film soundstage?",
+  "answer": "The soundstage is about 2,600 sq ft with a 23-foot clear span and 600-amp service, and it can expand to about 5,000 sq ft. The 19,167 sq ft building also has production offices, hair, makeup and wardrobe, post-production rooms and a 6,000 sq ft courtyard for parking and load-in.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 65,
+  "question": "What is the Grey Stage?",
+  "answer": "The Grey Stage is Branded to Film's technology layer: a soundstage finished in grey with camera tracking, where real actors, wardrobe and props are filmed, and AI tools in B2F's own post suite create the environments. It offers virtual production without the cost of an LED volume.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 66,
+  "question": "What films has Branded to Film made?",
+  "answer": "Branded to Film has made Den Mother Crimson, a one-room AI thriller and Kingston's first $1M+ end-to-end feature, selected for the Frontières Buyers Showcase at Cannes in 2023, and Doom Boogie, a rock-and-roll horror film shot in 15 days in Kingston with more than 85% local cast and crew.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 67,
+  "question": "What is Branded to Film's hyperlocal model?",
+  "answer": "B2F's hyperlocal model builds a regional film industry by keeping a continuous pipeline of production in one place, so local crew learn by doing and stay employed. Each B2F film raises the share of local cast and crew, from 60% on Den Mother Crimson to more than 85% on Doom Boogie.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 68,
+  "question": "Does Branded to Film accept scripts from writers?",
+  "answer": "Branded to Film looks for original, fully imagined genre stories from Canadian writers to be produced in Kingston and Frontenac as part of its film slate. Contact B2F through the Let's Talk page to ask about submissions.",
+  "sources": []
+ },
+ {
+  "category": "Branded to Film studio and services",
+  "order": 69,
+  "question": "How do I book Branded to Film for my production?",
+  "answer": "Contact Branded to Film at info@brandedtofilm.com or through the Let's Talk page with your project, budget range and dates. B2F can advise on credits, crew, locations and scheduling in Kingston.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 70,
+  "question": "How do independent films get financed in Canada?",
+  "answer": "Canadian independent films are usually financed with a mix of refundable federal and provincial tax credits, public funding from Telefilm Canada, the Canada Media Fund or provincial agencies, distributor and broadcaster licence fees, international pre-sales, private equity and gap loans. Tax credits are often borrowed against during production.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 71,
+  "question": "What is Telefilm Canada?",
+  "answer": "Telefilm Canada is the federal agency that funds and promotes Canadian feature films through development, production and marketing programs. It also administers Canada's official treaty co-productions.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 72,
+  "question": "What is the Canada Media Fund?",
+  "answer": "The Canada Media Fund (CMF) is a public-private fund that finances Canadian television and digital media content, with money from the federal government and Canada's cable and satellite distributors.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 73,
+  "question": "Does Ontario Creates fund films?",
+  "answer": "Yes. Besides administering Ontario's tax credits, Ontario Creates runs programs that support Ontario film and television production, development and marketing. Check its website for current intakes.",
+  "sources": [
+   "https://www.ontariocreates.ca/our-sectors/film-tv/tax-credits"
+  ]
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 74,
+  "question": "What is a film slate?",
+  "answer": "A film slate is a group of films financed or produced together, which spreads risk across several titles instead of one. Branded to Film plans a slate of ten owned genre films at about $1 million each, with world rights held.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 75,
+  "question": "Why invest in low-budget genre films?",
+  "answer": "Low-budget genre films, especially horror and thriller, travel well internationally and can return many times their cost. In Canada, refundable tax credits are certified on what a film spends, not whether it sells, so a large share of a budget comes back before any sale is made.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 76,
+  "question": "How do I invest in a Canadian film company?",
+  "answer": "Private investment in film companies is usually made by qualified investors through offering documents under Canadian securities laws. To learn about Branded to Film, visit the Investor Relations page and request investor materials. This is not investment advice.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 77,
+  "question": "What is gap financing for film?",
+  "answer": "Gap financing is a loan that covers the difference between a film's budget and the financing already secured, such as tax credits and pre-sales. It is secured against unsold territories, so it carries more risk and costs more than tax credit financing.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 78,
+  "question": "What does a film's world rights mean?",
+  "answer": "World rights are the right to sell or license a film in every territory and on every platform. A producer who keeps world rights can sell to buyers country by country and keep the long-term library value.",
+  "sources": []
+ },
+ {
+  "category": "Financing and funding a film in Canada",
+  "order": 79,
+  "question": "What happens at a film market like Cannes?",
+  "answer": "At markets like the Marché du Film in Cannes, producers, sales agents, distributors and financiers meet to buy, sell and finance films. Den Mother Crimson was presented in the Frontières Buyers Showcase at the Marché du Film in 2023.",
+  "sources": []
+ },
+ {
+  "category": "Crew, talent and unions",
+  "order": 80,
+  "question": "Are there experienced film crews in Kingston?",
+  "answer": "Yes, and the base is growing. Branded to Film trained and hired 60% of the crew locally on Den Mother Crimson and more than 85% of cast and crew on Doom Boogie. Specialized department heads can also come from Toronto, Ottawa or Montreal, all under three hours away.",
+  "sources": []
+ },
+ {
+  "category": "Crew, talent and unions",
+  "order": 81,
+  "question": "What film unions operate in Ontario?",
+  "answer": "Ontario film and TV crews and performers are represented by unions and guilds including IATSE Local 873, NABET 700-M UNIFOR, the Directors Guild of Canada Ontario, ACTRA and the Writers Guild of Canada. Which agreements apply depends on the production's budget, type and financing.",
+  "sources": []
+ },
+ {
+  "category": "Crew, talent and unions",
+  "order": 82,
+  "question": "Can I hire non-union crew in Ontario?",
+  "answer": "Yes. Many low-budget and independent Ontario productions use non-union or mixed crews, depending on agreements with performers and the guilds. Check ACTRA's independent production agreements and any distributor or broadcaster requirements first.",
+  "sources": []
+ },
+ {
+  "category": "Crew, talent and unions",
+  "order": 83,
+  "question": "Do foreign actors need a work permit to film in Canada?",
+  "answer": "Usually yes. Foreign performers and crew working on a Canadian shoot generally need work authorization from Immigration, Refugees and Citizenship Canada, and some are exempt from a labour market impact assessment under film and television categories. Confirm with an immigration professional well before the shoot.",
+  "sources": []
+ },
+ {
+  "category": "Crew, talent and unions",
+  "order": 84,
+  "question": "How do I train for a film crew job in Kingston?",
+  "answer": "Branded to Film's model trains local crew on its own productions, so working on a B2F project is a practical way in. Watch the News & Events page for crew calls and casting announcements, and contact B2F through the Let's Talk page.",
+  "sources": []
+ },
+ {
+  "category": "Crew, talent and unions",
+  "order": 85,
+  "question": "How does Branded to Film cast its films?",
+  "answer": "B2F holds open casting calls for some roles, posted on its News & Events page. For Doom Boogie it held auditions in Toronto and cast real-life Kingston musicians in lead roles.",
+  "sources": []
+ },
+ {
+  "category": "Crew, talent and unions",
+  "order": 86,
+  "question": "What is ACTRA?",
+  "answer": "ACTRA, the Alliance of Canadian Cinema, Television and Radio Artists, is the union representing professional performers in English-language recorded media in Canada. Productions using ACTRA members work under its agreements, including ones for independent productions.",
+  "sources": []
+ },
+ {
+  "category": "Crew, talent and unions",
+  "order": 87,
+  "question": "How long does a low-budget feature film shoot take?",
+  "answer": "A low-budget feature typically shoots in 15 to 25 days. Branded to Film shot Doom Boogie in 15 days in Kingston. Keeping locations close together, as Kingston's compact core allows, helps fit more pages into each day.",
+  "sources": []
+ },
+ {
+  "category": "Virtual production, AI and post",
+  "order": 88,
+  "question": "What is virtual production?",
+  "answer": "Virtual production combines live-action filming with real-time computer-generated environments, so filmmakers see or capture the final scene on set instead of adding it all later. It ranges from LED-wall volumes to camera-tracked grey or green stages.",
+  "sources": []
+ },
+ {
+  "category": "Virtual production, AI and post",
+  "order": 89,
+  "question": "What is the difference between an LED volume and a grey stage?",
+  "answer": "An LED volume surrounds actors with large LED screens showing the environment in real time, which is powerful but expensive. A grey stage films actors against neutral grey with precise camera tracking and builds the environment in post, putting the spending into data and compute instead of hardware.",
+  "sources": []
+ },
+ {
+  "category": "Virtual production, AI and post",
+  "order": 90,
+  "question": "How is AI used in film production?",
+  "answer": "AI is used for previsualization, generating and extending environments, relighting, rotoscoping and mattes, upscaling and speeding up editing and visual effects. Branded to Film's Grey Stage pipeline uses AI tools to create locations around real actors, wardrobe and props.",
+  "sources": []
+ },
+ {
+  "category": "Virtual production, AI and post",
+  "order": 91,
+  "question": "Does Ontario offer tax credits for visual effects?",
+  "answer": "Yes. The Ontario Computer Animation and Special Effects (OCASE) tax credit returns 18% of eligible Ontario labour spent on digital animation and visual effects, on top of the OFTTC or OPSTC.",
+  "sources": [
+   "https://ontariocreates.ca/tax-incentives/ocase"
+  ]
+ },
+ {
+  "category": "Virtual production, AI and post",
+  "order": 92,
+  "question": "Can AI-generated environments qualify for Canadian tax credits?",
+  "answer": "Tax credits are based on eligible labour and spending, so the Canadian and Ontario labour that produces the work, such as VFX artists and post staff, can qualify under the usual rules, including OCASE for eligible digital effects. Confirm specifics with CAVCO, Ontario Creates and your tax advisor.",
+  "sources": [
+   "https://ontariocreates.ca/tax-incentives/ocase"
+  ]
+ },
+ {
+  "category": "Virtual production, AI and post",
+  "order": 93,
+  "question": "Does Branded to Film do post-production?",
+  "answer": "Yes. Branded to Film has an in-house post suite that handles editing and visual effects for its own films and for visiting productions, including the Grey Stage environments.",
+  "sources": []
+ },
+ {
+  "category": "Virtual production, AI and post",
+  "order": 94,
+  "question": "What is camera tracking in virtual production?",
+  "answer": "Camera tracking records the exact position, angle and lens of the camera for every frame, so computer-generated environments line up perfectly with live-action footage. On a grey stage it is what makes generated locations believable.",
+  "sources": []
+ },
+ {
+  "category": "Getting started",
+  "order": 95,
+  "question": "What are the first steps to shoot a film in Kingston?",
+  "answer": "Lock your budget and schedule, check which federal and Ontario credits you qualify for, line up a Kingston production services partner such as Branded to Film, scout locations in the location navigator, then apply for permits with Kingston Film and Media at least 10 business days before filming.",
+  "sources": [
+   "https://www.visitkingston.ca/film-media/permit-applications-forms/"
+  ]
+ },
+ {
+  "category": "Getting started",
+  "order": 96,
+  "question": "Who should I contact first about filming in Kingston?",
+  "answer": "For production services, crew, stages and tax-credit planning, contact Branded to Film at info@brandedtofilm.com. For city permits, contact Kingston Film and Media at film@tourismkingston.com.",
+  "sources": [
+   "https://www.visitkingston.ca/film-media/permit-applications-forms/"
+  ]
+ },
+ {
+  "category": "Getting started",
+  "order": 97,
+  "question": "When is the best time of year to film in Kingston?",
+  "answer": "Late spring to early fall gives long days, warm weather and green landscapes and waterfronts. Winter offers snow-covered limestone and frozen lake looks, and the soundstage allows interiors year-round. Plan around Queen's University move-in and summer tourism peaks downtown.",
+  "sources": []
+ },
+ {
+  "category": "Getting started",
+  "order": 98,
+  "question": "Can I shoot a TV series in Kingston?",
+  "answer": "Yes. Ontario's credits apply to television series as well as features, and for the regional bonus a series needs at least as many Ontario location days as episodes, with at least 85% of them outside the GTA, or all Ontario principal photography outside it.",
+  "sources": [
+   "https://www.ontariocreates.ca/faq1/what-are-the-requirements-for-the-regional-bonus"
+  ]
+ },
+ {
+  "category": "Getting started",
+  "order": 99,
+  "question": "Can commercials and branded content be filmed in Kingston?",
+  "answer": "Yes. Kingston's locations, crew and Branded to Film's stage can serve commercial and branded shoots, with a Kingston Film and Media permit for locations. Note that advertising is generally not eligible for the federal and Ontario film tax credits.",
+  "sources": []
+ },
+ {
+  "category": "Getting started",
+  "order": 100,
+  "question": "Where can I find the official rules for Canadian film tax credits?",
+  "answer": "For federal credits, see CAVCO at Canadian Heritage and the Canada Revenue Agency. For Ontario credits, see Ontario Creates. Their guidelines and the underlying legislation take precedence over any summary, including this one.",
+  "sources": [
+   "https://www.canada.ca/cavco",
+   "https://www.ontariocreates.ca/our-sectors/film-tv/tax-credits"
+  ]
+ }
+]

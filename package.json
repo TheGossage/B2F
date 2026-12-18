@@ -1,0 +1,14 @@
+{
+  "name": "b2f-site-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Branded to Film studio concierge: a voice and text assistant powered by Rezolve Labs.",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "setup:dry": "node setup.mjs --dry-run",
+    "setup": "node setup.mjs",
+    "refresh": "node setup.mjs --refresh",
+    "start": "node server.mjs"
+  }
+}

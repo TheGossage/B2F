@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Films, cast &amp; crew — Branded to Film, Kingston</title>
+<meta name="description" content="Search Branded to Film productions, Kingston-area cast and crew, and films and series shot in Ontario or made in Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#E8A33D;--teal:#7FA89C;--bg:#0B0B0C;--panel:#121114;--panel2:#18171A;--line:#222124;--line2:#3A383C;--text:#F2EDE4;--muted:#A39D93;--soft:#C9C3B8;--display:'Big Shoulders Display',sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--text);text-decoration:none}a:hover{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+@media (max-width:600px){.wrap{padding:0 18px}}
+.eyebrow{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.display{font-family:var(--display);font-weight:800;text-transform:uppercase;margin:0;line-height:.92}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header{position:sticky;top:0;z-index:1000;background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+header nav.wrap{padding-top:12px;padding-bottom:12px}
+.logo{display:inline-flex;align-items:center;line-height:0}.logo img{display:block;height:52px;width:auto;transition:transform .2s ease}.logo:hover img{transform:rotate(-4deg) scale(1.04)}@media (prefers-reduced-motion:reduce){.logo img{transition:none}}
+.links{display:flex;flex-wrap:wrap;gap:24px;font-size:14px;font-weight:500}
+.links a[aria-current]{color:var(--accent)}
+
+.intro{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.intro-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.intro h1{font-size:clamp(44px,6vw,88px)}
+.intro p.lede{margin:16px 0 0;max-width:640px;color:var(--soft);font-size:17px;line-height:1.6}
+.searchbar{display:flex;gap:8px;flex:1 1 420px;max-width:560px}
+.searchbar input{flex:1;min-width:0;min-height:52px;padding:0 16px;background:var(--panel);border:1px solid var(--line2);font-size:16px}
+.searchbar input::placeholder{color:#8C877E}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin:26px 0 0}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:var(--text)}
+.stat span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.tabbar{display:flex;gap:0;border-bottom:1px solid var(--line)}
+.tab{min-height:56px;padding:0 22px;background:none;border:0;border-bottom:2px solid transparent;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab small{font-family:Inter,sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-left:8px}
+
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--line)}
+.filters select{min-height:44px;padding:0 36px 0 14px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C9C3B8' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line2);appearance:none;font-size:14px;max-width:100%}
+.filters .count{margin-left:auto;font-size:13px;color:var(--muted)}
+.chip{min-height:36px;padding:0 14px;background:transparent;border:1px solid var(--line2);font-size:13px;color:var(--soft);cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line2);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:var(--bg)}.btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
+
+/* B2F productions strip */
+.ours{padding:32px 0 8px}
+.ours h2{font-family:var(--display);font-weight:800;font-size:30px;text-transform:uppercase;margin:0 0 16px}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.poster-card{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;padding:16px;background:var(--panel);border:1px solid var(--line);text-align:left;cursor:pointer;width:100%}
+.poster-card:hover{border-color:var(--accent)}
+.poster-card img{width:120px;aspect-ratio:2/3;object-fit:cover;display:block;background:#000}
+.poster-card h3{margin:2px 0 6px;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase}
+.poster-card:hover h3{color:var(--accent)}
+.poster-card p{margin:0 0 10px;color:var(--soft);font-size:14px;line-height:1.5}
+.status{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bg);background:var(--teal);padding:3px 8px}
+
+.results{padding:24px 0 64px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:1px}
+.card{position:relative;box-shadow:0 0 0 1px var(--line);background:var(--bg);padding:20px 22px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;border:0;width:100%;min-height:170px}
+.card:hover{background:var(--panel2)}
+.card:hover h3{color:var(--accent)}
+.card .yr{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--muted)}
+.card h3{margin:0;font-family:var(--display);font-weight:700;font-size:26px;line-height:1.02;text-transform:uppercase}
+.who{margin:0;color:var(--soft);font-size:14px;line-height:1.5}
+.who b{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+.card .b2f-flag{position:absolute;top:16px;right:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line2);color:var(--soft)}
+.tag.g{border-color:rgba(232,163,61,.5);color:var(--accent)}
+.tag.t{border-color:rgba(127,168,156,.55);color:var(--teal)}
+.person{flex-direction:row;align-items:flex-start;gap:16px;min-height:0}
+.avatar{flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:24px;color:var(--muted);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.person .body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.person h3{font-size:24px}
+.empty{padding:48px 0;color:var(--muted)}
+.more{display:flex;justify-content:center;padding:28px 0 0}
+.joincta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:0 0 20px;padding:18px 20px;border:1px solid rgba(127,168,156,.45);background:rgba(127,168,156,.06)}
+.joincta p{margin:0;color:var(--soft);font-size:15px}
+
+/* drawer */
+dialog{padding:0;border:0;background:var(--panel);color:var(--text);width:min(760px,100vw);max-width:100vw;height:100vh;max-height:100vh;margin:0 0 0 auto;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.d-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(18,17,20,.95);border-bottom:1px solid var(--line)}
+.d-close{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line2);cursor:pointer}
+.d-close:hover{border-color:var(--accent);color:var(--accent)}
+.d-body{padding:28px 28px 48px}
+.d-top{display:grid;grid-template-columns:1fr;gap:24px}
+.d-top.has-img{grid-template-columns:160px 1fr}
+@media (max-width:560px){.d-top.has-img{grid-template-columns:1fr}.d-top.has-img .d-img{max-width:180px}}
+.d-img img{width:100%;display:block;background:#000}
+.d-img.round img{aspect-ratio:1;object-fit:cover;border-radius:50%}
+.d-body h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:.95;text-transform:uppercase;margin:0}
+.d-sub{margin:10px 0 14px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.d-text{color:var(--soft);font-size:16px;line-height:1.7;white-space:pre-line;margin:16px 0 0}
+.d-facts{margin:24px 0;display:grid;gap:1px;background:var(--line)}
+.d-facts div{background:var(--panel);display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 0}
+.d-facts dt{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.d-facts dd{margin:0;font-size:15px;color:var(--text)}
+.credits h3{margin:28px 0 10px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.credits ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));column-gap:16px;border-top:1px solid var(--line)}
+.credits li{padding:10px 12px 10px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.credits ul.filmo{display:block}
+.credits li a{border-bottom:1px solid var(--line2)}
+.credits li a:hover{border-color:var(--accent)}
+.credits li span{display:block;font-size:13px;color:var(--muted)}
+.credits li .loc{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--teal);border:1px solid rgba(127,168,156,.55);padding:1px 5px;vertical-align:2px}
+.filmo{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.filmo li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.filmo li .y{font-family:var(--display);font-weight:700;color:var(--muted)}
+.filmo li span{display:block;font-size:13px;color:var(--muted)}
+.d-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.inking{margin:24px 0 0;padding:18px 20px;border:1px solid rgba(127,168,156,.5);background:rgba(127,168,156,.07)}
+.inking h3{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.inking p{margin:0 0 14px;color:var(--soft);font-size:15px;line-height:1.6}
+.inking a:not(.btn){color:var(--text);border-bottom:1px solid var(--line2)}
+.who.honour{color:var(--accent);font-size:13px;font-weight:600}
+.inking.honours{border-color:rgba(232,163,61,.5);background:rgba(232,163,61,.06)}
+.inking.honours h3{color:var(--accent)}
+.inking.honours p{margin:0 0 6px}
+.src{margin-top:22px;font-size:12px;color:#8C877E;line-height:1.6}
+.src a{color:var(--soft);border-bottom:1px solid var(--line2)}
+.static{display:none}
+.noscript .static{display:block;padding:24px 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:12px;color:#8C877E}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--soft)}
+</style>
+</head>
+<body class="noscript">
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="/" class="logo" aria-label="Branded to Film home"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="46" height="52" alt="Branded to Film"></a>
+    <div class="links">
+      <a href="/">Home</a><a href="/#vision">Vision</a><a href="/studio.html">The Studio</a><a href="/#slate">The Work</a><a href="/locations">Locations</a><a href="/films" aria-current="page">Film &amp; Crew</a><a href="/news">The Heads Up</a><a href="/#team">The Team</a><a href="/faq">FAQ</a><a href="/investors">Investors</a><a href="/contact">Let&#39;s Talk</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <p class="eyebrow">Film &amp; crew navigator · Kingston, Ontario &amp; Canada</p>
+      <div class="intro-row">
+        <div>
+          <h1 class="display">Who made what</h1>
+          <p class="lede">Our productions, the Kingston-area cast and crew we work with, and films and series shot in Ontario or made in Canada, with their full credits.</p>
+        </div>
+        <form class="searchbar" role="search" onsubmit="return false">
+          <label for="q" class="sr">Search titles and people</label>
+          <input id="q" type="search" placeholder="A title, an actor, a director…" autocomplete="off">
+        </form>
+      </div>
+      <div class="stats" id="stats" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tabbar" role="tablist" aria-label="Browse">
+      <button type="button" class="tab" role="tab" id="tabTitles" aria-controls="panel" aria-selected="true" data-tab="titles">Titles</button>
+      <button type="button" class="tab" role="tab" id="tabPeople" aria-controls="panel" aria-selected="false" data-tab="people">Cast &amp; crew</button>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filters" id="fTitles">
+      <button type="button" class="chip" data-scope="" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-scope="b2f" aria-pressed="false">B2F productions</button>
+      <button type="button" class="chip" data-scope="kingston" aria-pressed="false">Shot in Kingston</button>
+      <button type="button" class="chip" data-scope="celebrated" aria-pressed="false">Celebrated Canadian</button>
+      <button type="button" class="chip" data-scope="ontario" aria-pressed="false">Shot in Ontario</button>
+      <button type="button" class="chip" data-scope="canada" aria-pressed="false">Canadian</button>
+      <label for="fKind" class="sr">Kind</label><select id="fKind"><option value="">Films &amp; series</option></select>
+      <label for="fDecade" class="sr">Decade</label><select id="fDecade"><option value="">Any year</option></select>
+      <label for="fGenre" class="sr">Genre</label><select id="fGenre"><option value="">Any genre</option></select>
+      <label for="fSort" class="sr">Sort</label><select id="fSort"><option value="">Newest first</option><option value="oldest">Oldest first</option><option value="title">A to Z</option></select>
+      <span class="count" id="countT" aria-live="polite"></span>
+    </div>
+    <div class="filters" role="group" aria-label="Filters" id="fPeople" hidden>
+      <button type="button" class="chip" data-who="" aria-pressed="true">Everyone</button>
+      <button type="button" class="chip" data-who="local" aria-pressed="false">Local directory</button>
+      <button type="button" class="chip" data-who="b2f" aria-pressed="false">Worked with B2F</button>
+      <label for="fRole" class="sr">Role</label><select id="fRole"><option value="">Any role</option></select>
+      <span class="count" id="countP" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="wrap" id="panel" role="tabpanel" aria-labelledby="tabTitles">
+    <section class="ours" id="ours" aria-labelledby="oursH" hidden>
+      <h2 id="oursH">Our productions</h2>
+      <div class="posters" id="posters"></div>
+    </section>
+    <section class="results" aria-label="Results">
+      <div class="joincta" id="join" hidden><p><strong>Kingston cast or crew?</strong> Get listed in the directory so productions can find you.</p><a class="btn" href="/contact" id="joinBtn">Ask to be listed →</a></div>
+      <div class="cards" id="cards"></div>
+      <p class="empty" id="empty" hidden></p>
+      <div class="more"><button type="button" class="btn" id="more" hidden>Show more</button></div>
+    </section>
+    <!--FILMS:STATIC--><!--/FILMS:STATIC-->
+  </div>
+</main>
+
+<dialog id="detail" aria-labelledby="dName">
+  <div class="d-head">
+    <span class="eyebrow" style="margin:0" id="dKind">Title</span>
+    <button type="button" class="d-close" id="dClose" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+</dialog>
+
+<footer>
+  <div class="wrap"><span>© 2026 Branded to Film. Catalogue data from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0), updated daily. IMDb links open IMDb; Branded to Film is not affiliated with IMDb.</span><span style="display:inline-flex;flex-wrap:wrap;gap:12px 24px"><a href="https://www.instagram.com/wearebrandedtofilm/" target="_blank" rel="noopener" aria-label="Branded to Film on Instagram (opens in a new tab)">Instagram ↗</a><a href="https://www.facebook.com/Branded2Film/" target="_blank" rel="noopener" aria-label="Branded to Film on Facebook (opens in a new tab)">Facebook ↗</a><a href="https://www.linkedin.com/company/branded-to-film/" target="_blank" rel="noopener" aria-label="Branded to Film on LinkedIn (opens in a new tab)">LinkedIn ↗</a><a href="/">← Back to the home page</a></span></div>
+</footer>
+
+<script>
+(function () {
+  document.body.classList.remove("noscript");
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const initials = (n) => n.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const ext = (href, label) => href ? `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>` : "";
+
+  // ---- state lives in the address, so any view can be shared ----
+  const P = new URLSearchParams(location.search);
+  const S = { tab: P.get("tab") === "people" ? "people" : "titles", q: P.get("q") || "", scope: P.get("scope") || "", kind: P.get("kind") || "", decade: P.get("decade") || "", genre: P.get("genre") || "", sort: P.get("sort") || "", who: P.get("who") || "", role: P.get("role") || "" };
+  let page = 1, first = true, facetsDone = false, rolesDone = false;
+  if (/^\/crew\//.test(location.pathname)) S.tab = "people";
+  $("#q").value = S.q;
+
+  function setTab(t) {
+    S.tab = t;
+    document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+    $("#panel").setAttribute("aria-labelledby", t === "people" ? "tabPeople" : "tabTitles");
+    $("#fTitles").hidden = t !== "titles"; $("#fPeople").hidden = t !== "people";
+    $("#q").placeholder = t === "people" ? "A name, a role, a title…" : "A title, an actor, a director…";
+  }
+  function url() {
+    const p = new URLSearchParams();
+    if (S.tab === "people") { p.set("tab", "people"); for (const k of ["q", "who", "role"]) if (S[k]) p.set(k, S[k]); }
+    else for (const k of ["q", "scope", "kind", "decade", "genre", "sort"]) if (S[k]) p.set(k, S[k]);
+    return "/films" + (p.toString() ? "?" + p : "");
+  }
+
+  function titleCard(t) {
+    return `<button type="button" class="card" data-open="${esc(t.url)}">
+      ${t.b2f ? '<span class="tag g b2f-flag">B2F</span>' : ""}
+      <span class="yr">${t.year || "—"} · ${esc(t.kindLabel)}</span>
+      <h3>${esc(t.title)}</h3>
+      ${t.directors.length ? `<p class="who"><b>Dir.</b>${esc(t.directors.join(", "))}</p>` : ""}
+      ${t.leads.length ? `<p class="who"><b>With</b>${esc(t.leads.join(", "))}</p>` : ""}
+      <span class="tags">${t.genres.slice(0, 2).map((g) => `<span class="tag">${esc(g)}</span>`).join("")}${t.kingston && !t.b2f ? '<span class="tag t">Shot in Kingston</span>' : t.ontario && !t.b2f ? '<span class="tag t">Shot in Ontario</span>' : ""}</span>
+      ${t.kingstonWhere && !t.b2f ? `<p class="who"><b>Here</b>${esc(t.kingstonWhere)}</p>` : ""}
+      ${t.honours && t.honours.length ? `<p class="who honour">★ ${esc(t.honours.join(" · "))}</p>` : ""}
+    </button>`;
+  }
+  function personCard(p) {
+    return `<button type="button" class="card person" data-open="${esc(p.url)}">
+      <span class="avatar">${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy">` : esc(initials(p.name))}</span>
+      <span class="body">
+        <h3>${esc(p.name)}</h3>
+        ${p.roles.length ? `<p class="who">${esc(p.roles.join(" · "))}${p.location ? ` · ${esc(p.location)}` : ""}</p>` : ""}
+        ${p.known.length ? `<p class="who"><b>Known for</b>${esc(p.known.join(", "))}</p>` : ""}
+        <span class="tags">${p.local ? '<span class="tag t">Local directory</span>' : ""}${p.b2f ? '<span class="tag g">B2F</span>' : ""}</span>
+      </span>
+    </button>`;
+  }
+
+  async function load(append) {
+    if (!append) page = 1;
+    const isT = S.tab === "titles";
+    const qs = new URLSearchParams(isT ? { q: S.q, scope: S.scope, kind: S.kind, decade: S.decade, genre: S.genre, sort: S.sort, page, ...(oursShown() ? { nob2f: 1 } : {}) } : { q: S.q, who: S.who, role: S.role, page });
+    let d;
+    try { d = await get((isT ? "/api/films?" : "/api/people?") + qs); } catch { $("#empty").hidden = false; $("#empty").textContent = "The catalogue couldn't be loaded. Please try again in a moment."; return; }
+    if (S.tab !== (isT ? "titles" : "people")) return; // the tab changed while loading
+    if (isT && !append && d.total === 0 && S.q.length >= 3 && !S.scope && !S.kind && !S.decade && !S.genre) return lookup(S.q);
+    const html = d.items.map(isT ? titleCard : personCard).join("");
+    $("#cards").innerHTML = append ? $("#cards").innerHTML + html : html;
+    $("#more").hidden = d.page * d.size >= d.total;
+    $("#empty").hidden = d.total > 0;
+    $("#empty").textContent = isT ? "No titles match. Try a broader search or another filter." : "Nobody matches. Try a broader search or another role.";
+    (isT ? $("#countT") : $("#countP")).textContent = `${d.total.toLocaleString("en-CA")} ${isT ? (d.total === 1 ? "title" : "titles") : d.total === 1 ? "person" : "people"}`;
+    $("#join").hidden = isT;
+    if (isT && !facetsDone) {
+      facetsDone = true;
+      $("#fKind").insertAdjacentHTML("beforeend", Object.entries(d.facets.kinds).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join(""));
+      $("#fDecade").insertAdjacentHTML("beforeend", d.facets.decades.map((y) => `<option value="${y}">${y}s</option>`).join(""));
+      $("#fKind").value = S.kind; $("#fDecade").value = S.decade; $("#fSort").value = S.sort;
+    }
+    if (isT) { const g = $("#fGenre"); const cur = S.genre; g.innerHTML = '<option value="">Any genre</option>' + d.facets.genres.map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c})</option>`).join(""); if (cur && !d.facets.genres.some(([n]) => n === cur)) g.insertAdjacentHTML("beforeend", `<option value="${esc(cur)}">${esc(cur)}</option>`); g.value = cur; }
+    if (!isT && !rolesDone) { rolesDone = true; $("#fRole").insertAdjacentHTML("beforeend", Object.entries(d.roles).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")); $("#fRole").value = S.role; }
+    document.querySelectorAll("#fTitles .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.scope === S.scope)));
+    document.querySelectorAll("#fPeople .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.who === S.who)));
+    if (!/^\/(films|crew)\/./.test(location.pathname)) history.replaceState(null, "", url());
+  }
+
+  // Nothing in the catalogue: look the title up on Wikidata and add it.
+  async function lookup(q) {
+    $("#cards").innerHTML = ""; $("#more").hidden = true; $("#empty").hidden = false;
+    $("#empty").textContent = `Not in the catalogue yet. Looking up “${q}” on Wikidata…`;
+    $("#countT").textContent = "";
+    let r = null; try { r = await get("/api/films-lookup?q=" + encodeURIComponent(q)); } catch {}
+    if (S.q !== q) return; // the search changed meanwhile
+    if (r && r.item) { $("#cards").innerHTML = titleCard(r.item); $("#empty").hidden = true; $("#countT").textContent = "1 title, added from Wikidata"; }
+    else { $("#empty").textContent = `No film or series called “${q}” turned up, here or on Wikidata. Check the spelling, or try the full title.`; $("#countT").textContent = "0 titles"; }
+  }
+
+  // Our productions, shown above the titles when nothing is filtered.
+  let ours = [];
+  const oursShown = () => Boolean(S.tab === "titles" && !S.q && !S.kind && !S.decade && !S.genre && !S.scope && ours.length);
+  function paintOurs() {
+    const show = oursShown();
+    $("#ours").hidden = !show;
+    $("#posters").innerHTML = ours.map((t) => `<button type="button" class="poster-card" data-open="${esc(t.url)}">${t.poster ? `<img src="${esc(t.poster)}" alt="${esc(t.title)} poster" loading="lazy">` : '<span></span>'}<span><span class="status">${esc(t.status || "")}</span><h3>${esc(t.title)}</h3><p>${esc(t.logline)}</p>${t.directors.length ? `<p class="who"><b>Dir.</b>${esc(t.directors.join(", "))}</p>` : ""}</span></button>`).join("");
+  }
+  function refresh() { paintOurs(); return load(false); }
+
+  // ---- detail drawer: /films/<slug> and /crew/<slug> ----
+  const dlg = $("#detail"); let listUrl = "/films";
+  async function open(path, push = true) {
+    const m = /^\/(films|crew)\/([^/?#]+)/.exec(path); if (!m) return;
+    let d; try { d = await get(`/api/${m[1] === "films" ? "films" : "people"}/${m[2]}`); } catch { if (!push) close(false); return; }
+    if (push) { if (!/^\/(films|crew)\/./.test(location.pathname)) listUrl = location.pathname + location.search; history.pushState({}, "", d.canonical); }
+    document.title = `${m[1] === "films" ? d.title : d.name} — Film & Crew — Branded to Film`;
+    $("#dBody").innerHTML = m[1] === "films" ? titleHtml(d) : personHtml(d);
+    $("#dKind").textContent = m[1] === "films" ? (d.b2f ? "B2F production" : d.kindLabel) : (d.local ? "Local cast & crew" : "Cast & crew");
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  function titleHtml(t) {
+    const facts = [["Released", t.date ? new Date(t.date + "T12:00:00").toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" }) : t.year], ["Status", t.status], ["Genre", (t.genresAll || []).join(", ")], ["Filmed in", t.filmedIn], ["Country", (t.countries || []).join(", ")], ["Runtime", t.runtime ? `${t.runtime} min` : ""]].filter((f) => f[1]);
+    return `<div class="d-top${t.poster ? " has-img" : ""}">${t.poster ? `<div class="d-img"><img src="${esc(t.poster)}" alt="${esc(t.title)} poster"></div>` : ""}<div>
+      <h2 id="dName">${esc(t.title)}</h2>
+      <p class="d-sub">${[t.year, t.kindLabel].filter(Boolean).map(esc).join(" · ")}</p>
+      <div class="tags">${t.b2f ? '<span class="tag g">Branded to Film</span>' : ""}${t.kingston && !t.b2f ? '<span class="tag t">Shot in Kingston</span>' : t.ontario && !t.b2f ? '<span class="tag t">Shot in Ontario</span>' : ""}${t.canadian && !t.b2f ? '<span class="tag">Canadian</span>' : ""}</div>
+      ${t.logline && t.b2f ? `<p class="d-text">${esc(t.logline)}</p>` : t.description ? `<p class="d-text">${esc(t.description[0].toUpperCase() + t.description.slice(1))}.</p>` : ""}
+    </div></div>
+    ${t.synopsis ? `<p class="d-text">${esc(t.synopsis)}</p>` : ""}
+    ${t.recognition && t.recognition.length ? `<div class="inking honours"><h3>Recognition</h3>${t.recognition.map((r) => `<p>★ ${esc(r.text)} <a href="${esc(r.source)}" target="_blank" rel="noopener">Source ↗</a></p>`).join("")}</div>` : ""}
+    ${t.inKingston ? `<div class="inking"><h3>In Kingston</h3><p><strong>${esc(t.inKingston.where)}</strong>${t.inKingston.note ? `. ${esc(t.inKingston.note)}` : ""}${t.inKingston.source ? ` <a href="${esc(t.inKingston.source)}" target="_blank" rel="noopener">Source ↗</a>` : ""}</p><a class="btn" href="/locations">Find locations like these →</a></div>` : ""}
+    ${facts.length ? `<dl class="d-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+    <div class="credits">${t.credits.map((g) => `<h3>${esc(g.label)}</h3><ul>${g.people.map((p) => `<li>${p.url ? `<a href="${esc(p.url)}" data-open="${esc(p.url)}">${esc(p.name)}</a>` : esc(p.name)}${p.local ? '<span class="loc">LOCAL</span>' : ""}${p.character ? `<span>as ${esc(p.character)}</span>` : ""}</li>`).join("")}</ul>`).join("") || '<p class="src">No credits recorded yet.</p>'}</div>
+    <div class="d-actions">
+      ${t.links.page ? `<a class="btn btn-solid" href="${esc(t.links.page)}">Full film page</a>` : ""}
+      ${t.b2f ? `<a class="btn${t.links.page ? "" : " btn-solid"}" href="/contact#concierge" data-ask="Tell me about ${esc(t.title)}.">Ask about this film</a>` : ""}
+      ${ext(t.links.trailer, "Trailer")}${ext(t.links.imdb, "IMDb")}${ext(t.links.wikipedia, "Wikipedia")}${ext(t.links.wikidata, "Wikidata")}
+    </div>
+    <p class="src">${t.source === "canon" ? "Listed by Branded to Film from TIFF's all-time poll and the Canadian Screen Awards. Full credits appear once the title is in the Wikidata catalogue." : t.source === "kingston" ? "Listed by Branded to Film from public reports of Kingston productions. Full credits appear once the title is on Wikidata." : t.source === "wikidata" ? `Title and credits from <a href="${esc(t.links.wikidata)}" target="_blank" rel="noopener">Wikidata</a> (CC0), which anyone can correct. Missing someone? Add them there and they will show here after the next daily update.` : "A Branded to Film production."}</p>`;
+  }
+  function personHtml(p) {
+    const facts = [["Roles", (p.rolesAll || []).join(", ")], ["Based in", p.location], ["Unions", (p.unions || []).join(", ")], ["Availability", p.local ? (p.available ? "Taking work" : "Not taking work right now") : ""]].filter((f) => f[1]);
+    return `<div class="d-top${p.photo ? " has-img" : ""}">${p.photo ? `<div class="d-img round"><img src="${esc(p.photo)}" alt="${esc(p.name)}"></div>` : ""}<div>
+      <h2 id="dName">${esc(p.name)}</h2>
+      ${p.headline ? `<p class="d-sub">${esc(p.headline)}</p>` : ""}
+      <div class="tags">${p.local ? '<span class="tag t">Local directory</span>' : ""}${p.b2f ? '<span class="tag g">Worked with B2F</span>' : ""}</div>
+    </div></div>
+    ${p.bio ? `<p class="d-text">${esc(p.bio)}</p>` : ""}
+    ${facts.length ? `<dl class="d-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+    <div class="credits"><h3>Credits</h3>${p.credits.length ? `<ul class="filmo">${p.credits.map((c) => `<li><span class="y">${c.year || "—"}</span><div>${c.url ? `<a href="${esc(c.url)}" data-open="${esc(c.url)}">${esc(c.title)}</a>` : esc(c.title)}<span>${esc(c.role)}${c.character ? ` · ${esc(c.character)}` : ""}${c.note ? ` · ${esc(c.note)}` : ""}</span></div></li>`).join("")}</ul>` : '<p class="src">No credits recorded yet.</p>'}</div>
+    <div class="d-actions">
+      ${p.local ? `<a class="btn btn-solid" href="/contact#concierge" data-ask="I'd like to reach ${esc(p.name)} about a production.">Reach ${esc(p.name.split(" ")[0])} through B2F</a>` : ""}
+      ${ext(p.links.reel, "Reel")}${ext(p.links.website, "Website")}${ext(p.links.instagram, "Instagram")}${ext(p.links.imdb, "IMDb")}${ext(p.links.wikidata, "Wikidata")}
+    </div>
+    <p class="src">${p.source === "wikidata" ? "Credits from Wikidata (CC0) for titles in this catalogue only; see IMDb or Wikidata for a full filmography." : p.local ? "Profile kept by Branded to Film with this person's permission." : "Credited on a Branded to Film production."}</p>`;
+  }
+  function close(push = true) { if (dlg.open) dlg.close(); document.title = "Films, cast & crew — Branded to Film, Kingston"; if (push && /^\/(films|crew)\/./.test(location.pathname)) history.pushState(null, "", listUrl); }
+
+  // ---- events ----
+  let t;
+  $("#q").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value.trim(); refresh(); }, 450); });
+  document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { if (S.tab === b.dataset.tab) return; setTab(b.dataset.tab); $("#cards").innerHTML = ""; refresh(); }));
+  $("#fTitles").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (!c) return; S.scope = c.dataset.scope; refresh(); });
+  $("#fPeople").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (!c) return; S.who = c.dataset.who; refresh(); });
+  for (const [sel, key] of [["#fKind", "kind"], ["#fDecade", "decade"], ["#fGenre", "genre"], ["#fSort", "sort"], ["#fRole", "role"]]) $(sel).addEventListener("change", (e) => { S[key] = e.target.value; refresh(); });
+  $("#more").addEventListener("click", () => { page++; load(true); });
+  document.addEventListener("click", (e) => {
+    const ask = e.target.closest("[data-ask]"); if (ask) { try { sessionStorage.setItem("b2f-ask", ask.dataset.ask); } catch {} return; }
+    const o = e.target.closest("[data-open]"); if (!o) return;
+    e.preventDefault(); open(o.dataset.open);
+  });
+  $("#dClose").addEventListener("click", () => close());
+  dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  window.addEventListener("popstate", () => { if (/^\/(films|crew)\/./.test(location.pathname)) open(location.pathname, false); else close(false); });
+
+  // ---- start ----
+  setTab(S.tab);
+  Promise.all([get("/api/films?scope=b2f&size=12").catch(() => ({ items: [], all: 0 })), get("/api/people?size=6").catch(() => ({ total: 0, local: 0 })), get("/api/films?size=6").catch(() => ({ total: 0 }))]).then(([b, p, all]) => {
+    ours = b.items; paintOurs(); if (!S.scope && !S.q) load(false);
+    $("#stats").innerHTML = [[all.total, "titles"], [p.all, "people credited"], [p.local, "in the local directory"]].filter(([n]) => n).map(([n, l]) => `<div class="stat"><b>${Number(n).toLocaleString("en-CA")}</b><span>${l}</span></div>`).join("");
+  });
+  if (!S.scope && !S.q) { /* wait for the productions strip, so they aren't listed twice */ } else load(false);
+  if (/^\/(films|crew)\/./.test(location.pathname)) open(location.pathname, false);
+})();
+</script>
+</body>
+</html>

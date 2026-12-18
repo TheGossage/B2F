@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SEO admin — Branded to Film</title>
+<style>
+:root{--accent:#E8A33D;--teal:#7FA89C;--red:#E46A4F;--bg:#0B0B0C;--panel:#121114;--panel2:#18171A;--line:#222124;--line2:#3A383C;--text:#F2EDE4;--muted:#A39D93;--soft:#C9C3B8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,12,.95);z-index:1000}
+.brand{font-weight:800;font-size:20px;letter-spacing:.04em}.brand span{color:var(--accent)}
+.brand small{font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0;margin-left:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;background:transparent;border:1px solid var(--line2);font-size:13px;font-weight:600;letter-spacing:.06em;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:var(--bg)}.btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
+.btn-danger{border-color:rgba(228,106,79,.6);color:var(--red)}.btn-danger:hover{border-color:var(--red);color:var(--red)}
+.btn[disabled]{opacity:.5;cursor:default}
+input[type=text],input[type=search],input[type=password],input[type=url],input[type=number],select,textarea{width:100%;min-height:40px;padding:8px 12px;background:var(--panel);border:1px solid var(--line2)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.hint{font-size:12px;color:#8C877E;margin:4px 0 0}
+.login{max-width:380px;margin:12vh auto;padding:32px;border:1px solid var(--line2);background:var(--panel)}
+.login h1{margin:0 0 20px;font-size:22px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:10px 0 0}
+.ok{color:var(--teal)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line)}
+.bar input[type=search]{max-width:360px}
+.sync{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#6E6A64;display:inline-block}
+.dot.done{background:var(--teal)}.dot.error{background:var(--red)}.dot.busy{background:var(--accent);animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.dot.busy{animation:none}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+.tablewrap{overflow:auto;max-height:calc(100vh - 140px)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line2);z-index:1}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td,tr.row.sel td{background:var(--panel2)}
+td .n{font-weight:600}td .s{color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--line2);color:var(--soft);margin:0 4px 4px 0}
+.pill.b2f{border-color:var(--accent);color:var(--accent)}.pill.off{border-color:var(--red);color:var(--red)}
+.editor{border-left:1px solid var(--line);padding:22px 24px 80px;max-height:calc(100vh - 140px);overflow:auto;background:var(--panel)}
+.editor h2{margin:0 0 4px;font-size:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--line2);font-size:12px}
+.chip button{width:22px;height:22px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.chip button:hover{color:var(--red)}
+.add-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+#pickmap{height:260px;margin-top:8px;background:#e9e9e6}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;padding:18px;border:1.5px dashed var(--line2);text-align:center;cursor:pointer;color:var(--soft);font-size:14px}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--text);background:rgba(232,163,61,.06)}
+.drop strong{color:var(--accent)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.upl{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.photos figure{position:relative;margin:0;border:1px solid var(--line2)}
+.photos figure.cover{border-color:var(--accent)}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.photos .badge{position:absolute;left:6px;top:6px;background:var(--accent);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:.1em;padding:2px 6px}
+.photos .tools{display:flex;justify-content:space-between;gap:4px;padding:4px;background:var(--panel2)}
+.photos .tools button{min-width:30px;height:30px;padding:0 6px;background:transparent;border:1px solid var(--line2);color:var(--soft);cursor:pointer;font-size:12px}
+.photos .tools button:hover{border-color:var(--accent);color:var(--accent)}
+.photos .tools button[disabled]{opacity:.35;cursor:default}
+.actions{position:sticky;bottom:-80px;display:flex;flex-wrap:wrap;gap:10px;padding:16px 0;background:var(--panel);border-top:1px solid var(--line);margin-top:8px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;text-transform:none;letter-spacing:0;color:var(--text)}
+.empty{padding:40px 28px;color:var(--muted)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line2);padding:24px;max-width:420px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line2);padding:12px 18px;font-size:14px;z-index:2000}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs a{padding:8px 14px;border:1px solid transparent;color:var(--soft);font-size:13px;font-weight:600;letter-spacing:.06em;text-decoration:none}.tabs a:hover{color:var(--text);border-color:var(--line2)}.tabs a[aria-current]{color:var(--accent);border-color:var(--accent)}
+
+.grid{grid-template-columns:minmax(0,.9fr) minmax(0,620px)}
+.cathead td{background:var(--bg);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:18px}
+.score{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:26px;font-size:12px;font-weight:700;border:1px solid var(--line2)}
+.score.good{border-color:var(--teal);color:var(--teal)}.score.ok{border-color:var(--accent);color:var(--accent)}.score.bad{border-color:var(--red);color:var(--red)}
+.serp{padding:16px 18px;background:#fff;color:#202124;font-family:Arial,sans-serif;border-radius:8px;margin-bottom:12px}
+.serp .u{font-size:12px;color:#4d5156;margin-bottom:2px;overflow-wrap:anywhere}
+.serp .t{font-size:20px;line-height:1.3;color:#1a0dab;margin:0 0 4px;overflow-wrap:anywhere}
+.serp .d{font-size:14px;line-height:1.58;color:#4d5156;overflow-wrap:anywhere}
+.social{border:1px solid var(--line2);background:var(--bg);overflow:hidden;margin-bottom:8px}
+.social .img{aspect-ratio:1.91/1;background:#1D1C20 center/cover no-repeat}
+.social .b{padding:10px 12px}.social .h{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.social .st{font-weight:600;margin:3px 0}.social .sd{font-size:13px;color:var(--soft)}
+.meter{height:4px;background:var(--line);margin-top:6px}.meter i{display:block;height:100%;background:var(--teal)}
+.meter.ok i{background:var(--accent)}.meter.bad i{background:var(--red)}
+.ct{font-size:12px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between}
+.checks{list-style:none;margin:0;padding:0;font-size:14px}
+.checks li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.checks .i{flex:none;width:20px;text-align:center;font-weight:700}
+.checks .pass .i{color:var(--teal)}.checks .warn .i{color:var(--accent)}.checks .fail .i{color:var(--red)}
+.checks small{color:var(--muted)}
+fieldset{border:1px solid var(--line2);padding:14px 14px 2px;margin:0 0 16px}
+legend{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:0 6px}
+textarea.code{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:140px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips2 span{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border:1px solid var(--line2);font-size:12px}
+.chips2 button{width:22px;height:22px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.chips2 button:hover{color:var(--red)}
+.warnbox{border:1px solid rgba(228,106,79,.6);color:var(--red);padding:10px 12px;font-size:13px;margin:0 0 12px}
+</style>
+</head>
+<body>
+<section id="loginView" class="login" hidden>
+  <h1 style="display:flex;align-items:center;gap:14px"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="46" height="52" alt="Branded to Film"> SEO admin</h1>
+  <form id="loginForm">
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn btn-solid" type="submit" style="width:100%;margin-top:8px">Sign in</button>
+  </form>
+</section>
+
+<div id="appView" hidden>
+  <div class="top">
+    <div class="brand" style="display:flex;align-items:center;gap:16px"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="35" height="40" alt="Branded to Film"><nav class="tabs" aria-label="Admin sections"><a href="/admin">Locations</a><a href="/admin/films">Film &amp; Crew</a><a href="/admin/news">News &amp; Events</a><a href="/admin/faq">Q&amp;A</a><a href="/admin/seo" aria-current="page">SEO</a><a href="/admin/social">Social</a></nav></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="/sitemap.xml" target="_blank" rel="noopener">Sitemap ↗</a>
+      <a class="btn" href="/robots.txt" target="_blank" rel="noopener">robots.txt ↗</a>
+      <a class="btn" href="/llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>
+      <button class="btn" id="logout" type="button">Sign out</button>
+    </div>
+  </div>
+  <div class="bar">
+    <label for="search" style="position:absolute;left:-9999px">Search pages</label>
+    <input id="search" type="search" placeholder="Search pages…">
+    <button class="btn btn-solid" id="globalBtn" type="button">Site-wide settings</button>
+    <button class="btn" id="addBtn" type="button">+ Page by address</button>
+    <span class="count" id="count" style="margin-left:auto;font-size:13px;color:var(--muted)"></span>
+  </div>
+  <div class="grid">
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Page</th><th>Score</th><th>Custom</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="hint" style="padding:12px">Every location has its own page too (/locations/name). To change one, use “+ Page by address”.</p>
+    </div>
+
+    <!-- PAGE EDITOR -->
+    <form class="editor" id="editor" autocomplete="off" hidden>
+      <p class="hint" id="edGroup" style="margin:0 0 4px;text-transform:uppercase;letter-spacing:.14em"></p>
+      <h2 id="edTitle"></h2>
+      <p class="hint" style="margin:0 0 16px"><a id="edView" href="#" target="_blank" rel="noopener"></a></p>
+
+      <div class="serp" aria-label="Search result preview"><div class="u" id="pvUrl"></div><p class="t" id="pvTitle"></p><div class="d" id="pvDesc"></div></div>
+
+      <div class="field"><label for="f-title">Page title</label><input id="f-title" type="text" maxlength="120"><div class="meter" id="mTitle"><i></i></div><div class="ct"><span id="cTitle"></span><span>Aim for 30–60 characters</span></div></div>
+      <div class="field"><label for="f-description">Meta description</label><textarea id="f-description" maxlength="320" style="min-height:80px"></textarea><div class="meter" id="mDesc"><i></i></div><div class="ct"><span id="cDesc"></span><span>Aim for 70–160 characters</span></div></div>
+      <div class="field">
+        <label for="tagInput">Tags / keywords</label>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input id="tagInput" type="text" placeholder="Type a tag and press Enter, e.g. Kingston film studio"><button class="btn" type="button" id="tagAdd">Add</button></div>
+        <div class="chips2" id="tags"></div>
+        <p class="hint">The main phrase people search for goes first. Tags go into the keywords meta tag and are used for the checks below.</p>
+      </div>
+
+      <fieldset><legend>Social sharing</legend>
+        <div class="social"><div class="img" id="pvImg"></div><div class="b"><div class="h" id="pvHost"></div><div class="st" id="pvSTitle"></div><div class="sd" id="pvSDesc"></div></div></div>
+        <div class="field"><label for="f-ogTitle">Social title</label><input id="f-ogTitle" type="text" maxlength="120" placeholder="Same as page title"></div>
+        <div class="field"><label for="f-ogDescription">Social description</label><textarea id="f-ogDescription" maxlength="320" style="min-height:60px" placeholder="Same as meta description"></textarea></div>
+        <div class="field"><label for="f-image">Share image</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input id="f-image" type="text" maxlength="600"><label class="btn" style="margin:0;text-transform:none;letter-spacing:.06em">Upload<input id="imgUp" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+          <p class="hint" id="imgHint">Best size 1200 × 630 px.</p></div>
+        <div class="field"><label for="f-imageAlt">Image description</label><input id="f-imageAlt" type="text" maxlength="200"></div>
+      </fieldset>
+
+      <fieldset><legend>Indexing</legend>
+        <div class="field"><label for="f-canonical">Canonical address</label><input id="f-canonical" type="text" maxlength="600"><p class="hint">Only change this if the same content lives at another address.</p></div>
+        <div class="field"><label class="check"><input id="f-noindex" type="checkbox"> Hide from search engines (noindex)</label></div>
+        <div class="field"><label class="check"><input id="f-nofollow" type="checkbox"> Don't follow links on this page (nofollow)</label></div>
+        <div class="field"><label class="check"><input id="f-excludeFromSitemap" type="checkbox"> Leave out of the sitemap</label></div>
+        <div class="field"><label for="f-priority">Sitemap priority</label><select id="f-priority"><option value="">Default</option><option>1.0</option><option>0.9</option><option>0.8</option><option>0.7</option><option>0.6</option><option>0.5</option><option>0.4</option><option>0.3</option><option>0.2</option><option>0.1</option></select></div>
+      </fieldset>
+
+      <fieldset><legend>Structured data (JSON-LD)</legend>
+        <div class="field"><label class="check"><input id="f-autoJsonLd" type="checkbox" checked> Add the automatic structured data for this page</label><p class="hint" id="autoHint"></p></div>
+        <div class="field"><label for="f-jsonLd">Extra structured data</label><textarea id="f-jsonLd" class="code" placeholder='{ "@context": "https://schema.org", "@type": "VideoObject", ... }'></textarea>
+          <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" type="button" id="ldCheck">Check JSON</button><a class="btn" href="https://validator.schema.org/" target="_blank" rel="noopener">Schema validator ↗</a><a class="btn" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich results test ↗</a></div>
+          <p class="hint" id="ldMsg"></p></div>
+      </fieldset>
+
+      <fieldset><legend>Custom head code</legend>
+        <div class="field"><label for="f-headHtml">Extra tags for this page's &lt;head&gt;</label><textarea id="f-headHtml" class="code" placeholder='<meta name="author" content="Branded to Film">'></textarea><p class="hint">Added as-is. Only paste code from sources you trust.</p></div>
+      </fieldset>
+
+      <fieldset><legend>Checks</legend>
+        <ul class="checks" id="checks"></ul>
+        <button class="btn" type="button" id="liveBtn" style="margin:10px 0 12px">Check the live page</button>
+        <ul class="checks" id="live"></ul>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn btn-solid" type="submit" id="saveBtn">Save</button>
+        <button class="btn btn-danger" type="button" id="resetBtn" hidden>Reset to defaults</button>
+        <button class="btn" type="button" id="cancelBtn">Close</button>
+        <p class="err" id="edErr" role="alert" style="flex-basis:100%;margin:0"></p>
+      </div>
+    </form>
+
+    <!-- SITE-WIDE SETTINGS -->
+    <form class="editor" id="global" autocomplete="off" hidden>
+      <p class="hint" style="margin:0 0 4px;text-transform:uppercase;letter-spacing:.14em">Every page</p>
+      <h2>Site-wide settings</h2>
+      <div class="warnbox" id="g-warn" hidden>The whole site is hidden from search engines and AI crawlers.</div>
+      <div class="field"><label for="g-siteName">Site name</label><input id="g-siteName" type="text" maxlength="80"></div>
+      <div class="field"><label for="g-defaultImage">Default share image</label><input id="g-defaultImage" type="text" maxlength="600"><p class="hint">Used when a page has no image of its own.</p></div>
+      <div class="field"><label for="g-twitter">X (Twitter) handle</label><input id="g-twitter" type="text" maxlength="40" placeholder="@brandedtofilm"></div>
+      <div class="field"><label for="g-sameAs">Official profiles (one per line)</label><textarea id="g-sameAs" style="min-height:90px" placeholder="https://www.instagram.com/…&#10;https://www.linkedin.com/company/…&#10;https://www.imdb.com/…"></textarea><p class="hint">Instagram, LinkedIn, IMDb, YouTube, Wikipedia… These tell search engines and AI assistants which profiles are officially yours.</p></div>
+      <fieldset><legend>Search engine verification</legend>
+        <div class="field"><label for="g-googleVerification">Google Search Console code</label><input id="g-googleVerification" type="text" maxlength="120" placeholder="The content value from Google's meta tag"></div>
+        <div class="field"><label for="g-bingVerification">Bing Webmaster Tools code</label><input id="g-bingVerification" type="text" maxlength="120"></div>
+      </fieldset>
+      <fieldset><legend>Crawlers</legend>
+        <div class="field"><label class="check"><input id="g-allowAiCrawlers" type="checkbox"> Let AI search and answer engines read the site (ChatGPT, Claude, Perplexity, Google AI, Apple…)</label><p class="hint">Recommended for answer-engine visibility. The admin and API stay blocked either way.</p></div>
+        <div class="field"><label class="check"><input id="g-noindexSite" type="checkbox"> Hide the whole site from search engines (use only for a test copy)</label></div>
+      </fieldset>
+      <div class="field"><label for="g-headHtml">Code for every page's &lt;head&gt;</label><textarea id="g-headHtml" class="code" placeholder="e.g. your analytics tag"></textarea><p class="hint">Added as-is to every public page. Only paste code from sources you trust.</p></div>
+      <fieldset><legend>Backup &amp; move</legend>
+        <p class="hint" style="margin-top:0">Download everything you've saved in the admin (locations, film &amp; crew, news, Q&amp;A, SEO, social, and uploaded pictures and PDFs). Upload a backup to put it all back, for example when moving the site to a new host. Restoring replaces the matching items here.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="/api/admin/backup" download>Download backup</a>
+          <label class="btn" for="restoreFile" style="cursor:pointer">Restore from backup…</label>
+          <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p class="hint" id="restoreMsg" role="status" style="margin-bottom:0"></p>
+      </fieldset>
+      <div class="actions">
+        <button class="btn btn-solid" type="submit">Save settings</button>
+        <button class="btn" type="button" id="gCancel">Close</button>
+        <p class="err" id="gErr" role="alert" style="flex-basis:100%;margin:0"></p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<dialog id="addDlg">
+  <form method="dialog" id="addForm">
+    <label for="addPath">Page address</label>
+    <input id="addPath" type="text" placeholder="/locations/kingston-penitentiary" style="margin-bottom:12px">
+    <p class="err" id="addErr"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" value="cancel" type="button" id="addNo">Cancel</button><button class="btn btn-solid" type="submit">Open</button></div>
+  </form>
+</dialog>
+<dialog id="confirmDlg">
+  <p id="confirmText" style="margin-top:0"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end">
+    <button class="btn" type="button" id="confirmNo">Keep them</button>
+    <button class="btn btn-danger" type="button" id="confirmYes">Reset</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const api = async (method, path, body, raw) => {
+    const r = await fetch(path, { method, credentials: "same-origin", headers: raw ? { "Content-Type": "application/octet-stream" } : body ? { "Content-Type": "application/json" } : {}, body: raw || (body ? JSON.stringify(body) : undefined) });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && path !== "/api/admin/login") { showLogin(); throw new Error("Signed out."); }
+    if (!r.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
+  };
+  const toast = (msg) => { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); };
+  let S = { pages: [], global: {}, site: "" }, cur = null, tags = [], dirty = false;
+  $("#restoreFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    if (!confirm(`Restore "${f.name}"? Items in the backup replace the matching items on this site.`)) return;
+    const msg = $("#restoreMsg"); msg.textContent = "Restoring…";
+    try {
+      const r = await api("POST", "/api/admin/restore", null, f);
+      msg.textContent = `Restored ${r.dataFiles} data files and ${r.uploads} uploads. ` + (r.restarting ? "The site is restarting; reload in about a minute." : "Restart the server to finish.");
+    } catch (err) { msg.textContent = err.message; }
+  });
+
+  function showLogin() { $("#appView").hidden = true; $("#loginView").hidden = false; $("#pw").focus(); }
+  async function refresh() { S = await api("GET", "/api/admin/seo"); renderRows(); }
+  async function showApp() { await refresh(); $("#loginView").hidden = true; $("#appView").hidden = false; }
+  $("#loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("#loginErr").textContent = "";
+    try { await api("POST", "/api/admin/login", { password: $("#pw").value }); $("#pw").value = ""; await showApp(); }
+    catch (err) { $("#loginErr").textContent = err.message; }
+  });
+  $("#logout").addEventListener("click", async () => { await api("POST", "/api/admin/logout").catch(() => {}); showLogin(); });
+
+  // ---- checks & score ----
+  const host = () => (S.site || location.origin).replace(/^https?:\/\//, "");
+  function checks(p) {
+    const t = p.title || "", d = p.description || "", k = (p.keywords[0] || "").toLowerCase(), out = [];
+    const add = (lvl, text, note) => out.push({ lvl, text, note });
+    t.length >= 30 && t.length <= 60 ? add("pass", `Title length is good (${t.length})`) : add(t.length && t.length <= 70 ? "warn" : "fail", `Title is ${t.length} characters`, "Search results cut titles after about 60 characters.");
+    d.length >= 70 && d.length <= 160 ? add("pass", `Description length is good (${d.length})`) : add(d.length ? "warn" : "fail", `Description is ${d.length} characters`, "Aim for 70–160 so it isn't cut off or replaced.");
+    if (!k) add("warn", "No tags yet", "Add the main phrase people search for.");
+    else {
+      t.toLowerCase().includes(k) ? add("pass", `Title contains “${p.keywords[0]}”`) : add("warn", `Title doesn't contain “${p.keywords[0]}”`, "Put the main phrase in the title, near the start.");
+      d.toLowerCase().includes(k) ? add("pass", `Description contains “${p.keywords[0]}”`) : add("warn", `Description doesn't contain “${p.keywords[0]}”`);
+    }
+    p.image ? add("pass", "Share image is set") : add("warn", "No share image", "Links shared on social media will look plain.");
+    p.noindex ? add("fail", "Hidden from search engines (noindex)") : add("pass", "Visible to search engines");
+    p.autoJsonLd || p.jsonLd ? add("pass", "Has structured data") : add("warn", "No structured data", "AI assistants and search engines understand the page less well.");
+    const dup = S.pages.filter((x) => x.path !== p.path && x.title === p.title).map((x) => x.label);
+    dup.length ? add("warn", "Same title as " + dup.join(", "), "Every page should have its own title.") : add("pass", "Title is unique");
+    return out;
+  }
+  const score = (p) => { const c = checks(p); return Math.round(100 * c.reduce((s, x) => s + (x.lvl === "pass" ? 1 : x.lvl === "warn" ? 0.5 : 0), 0) / c.length); };
+  const scoreCls = (n) => (n >= 85 ? "good" : n >= 65 ? "ok" : "bad");
+
+  function renderRows() {
+    const q = $("#search").value.trim().toLowerCase();
+    const groups = [...new Set(S.pages.map((p) => p.group))];
+    let html = "";
+    for (const g of groups) {
+      const rows = S.pages.filter((p) => p.group === g && (!q || (p.label + " " + p.path + " " + p.title).toLowerCase().includes(q)));
+      if (!rows.length) continue;
+      html += `<tr class="cathead"><td colspan="3">${esc(g)} · ${rows.length}</td></tr>`;
+      for (const p of rows) { const n = score(p); html += `<tr class="row${cur && cur.path === p.path ? " sel" : ""}" data-path="${esc(p.path)}" tabindex="0"><td><div class="n">${esc(p.label)}</div><div class="s">${esc(p.path)}</div></td><td><span class="score ${scoreCls(n)}">${n}</span></td><td>${p.override ? '<span class="pill b2f">Edited</span>' : ""}${p.noindex ? '<span class="pill off">noindex</span>' : ""}</td></tr>`; }
+    }
+    $("#rows").innerHTML = html;
+    const avg = S.pages.length ? Math.round(S.pages.reduce((s, p) => s + score(p), 0) / S.pages.length) : 0;
+    $("#count").textContent = `${S.pages.length} pages · average score ${avg}`;
+  }
+  $("#search").addEventListener("input", renderRows);
+  $("#rows").addEventListener("click", (e) => { const r = e.target.closest("tr.row"); if (r) guard(() => edit(r.dataset.path)); });
+  $("#rows").addEventListener("keydown", (e) => { if (e.key === "Enter") { const r = e.target.closest("tr.row"); if (r) guard(() => edit(r.dataset.path)); } });
+  function guard(fn) { if (dirty && !confirm("You have unsaved changes. Leave them?")) return; fn(); }
+
+  // ---- page editor ----
+  const F = (id) => $("#f-" + id);
+  function edit(path, fresh) {
+    cur = S.pages.find((p) => p.path === path) || fresh;
+    const o = cur.override || {};
+    $("#global").hidden = true; $("#editor").hidden = false; $("#edErr").textContent = ""; $("#live").innerHTML = ""; $("#ldMsg").textContent = "";
+    $("#edGroup").textContent = cur.group; $("#edTitle").textContent = cur.label;
+    $("#edView").href = cur.path; $("#edView").textContent = host() + cur.path + " ↗";
+    F("title").value = o.title || ""; F("title").placeholder = cur.defaults.title || cur.title;
+    F("description").value = o.description || ""; F("description").placeholder = cur.defaults.description || cur.description;
+    tags = (o.keywords && o.keywords.length ? o.keywords : cur.defaults.keywords || []).slice();
+    F("ogTitle").value = o.ogTitle || ""; F("ogDescription").value = o.ogDescription || "";
+    F("image").value = o.image || ""; F("image").placeholder = cur.defaults.image || "(site default image)";
+    F("imageAlt").value = o.imageAlt || ""; F("imageAlt").placeholder = cur.title;
+    F("canonical").value = o.canonical || ""; F("canonical").placeholder = cur.canonical;
+    F("noindex").checked = Boolean(o.noindex); F("nofollow").checked = Boolean(o.nofollow); F("excludeFromSitemap").checked = Boolean(o.excludeFromSitemap);
+    F("priority").value = o.priority != null ? Number(o.priority).toFixed(1) : "";
+    F("autoJsonLd").checked = o.autoJsonLd !== false; F("jsonLd").value = o.jsonLd || ""; F("headHtml").value = o.headHtml || "";
+    $("#autoHint").textContent = autoKind(cur);
+    $("#resetBtn").hidden = !cur.override;
+    paintTags(); paint(); renderRows(); dirty = false;
+  }
+  function autoKind(p) {
+    if (p.path === "/") return "Organization, website and home page details.";
+    if (p.path === "/faq") return "Organization and website (the FAQ page also adds its own FAQPage data).";
+    if (/\/(den-mother-crimson|doom-boogie)\.html$/.test(p.path)) return "Movie: title, director, writers, cast, genre, plus breadcrumbs.";
+    if (p.path === "/studio.html") return "Place: the studio address, map position, size and features, plus breadcrumbs.";
+    if (p.path.startsWith("/news/")) return "News article or event (dates, venue, tickets), plus breadcrumbs.";
+    if (p.path.startsWith("/locations/")) return "Place: the location's address, map position and photos, plus breadcrumbs.";
+    return "Organization, website, page details and breadcrumbs.";
+  }
+  function current() {
+    const val = (k) => F(k).value.trim();
+    return {
+      path: cur.path, title: val("title") || F("title").placeholder, description: val("description") || F("description").placeholder,
+      keywords: tags, image: val("image") || cur.defaults.image || S.global.defaultImage, noindex: F("noindex").checked || S.global.noindexSite,
+      autoJsonLd: F("autoJsonLd").checked, jsonLd: val("jsonLd"), ogTitle: val("ogTitle"), ogDescription: val("ogDescription"),
+    };
+  }
+  function meter(el, n, lo, hi, max) { const m = $(el); m.className = "meter" + (n >= lo && n <= hi ? "" : n && n <= max ? " ok" : " bad"); m.firstElementChild.style.width = Math.min(100, (n / hi) * 100) + "%"; }
+  function paint() {
+    const p = current();
+    $("#pvUrl").textContent = host() + (p.path === "/" ? "" : " › " + p.path.replace(/^\//, "").split("/").join(" › "));
+    $("#pvTitle").textContent = p.title.length > 62 ? p.title.slice(0, 60) + "…" : p.title;
+    $("#pvDesc").textContent = p.description.length > 162 ? p.description.slice(0, 158) + "…" : p.description;
+    $("#cTitle").textContent = `${p.title.length} characters`; $("#cDesc").textContent = `${p.description.length} characters`;
+    meter("#mTitle", p.title.length, 30, 60, 70); meter("#mDesc", p.description.length, 70, 160, 200);
+    const img = p.image ? (/^https?:/.test(p.image) ? p.image : p.image) : "";
+    $("#pvImg").style.backgroundImage = img ? `url("${img.replace(/"/g, "%22")}")` : "none";
+    $("#pvHost").textContent = host(); $("#pvSTitle").textContent = p.ogTitle || p.title; $("#pvSDesc").textContent = (p.ogDescription || p.description).slice(0, 140);
+    $("#checks").innerHTML = checks(p).map((c) => `<li class="${c.lvl}"><span class="i">${c.lvl === "pass" ? "✓" : c.lvl === "warn" ? "!" : "✕"}</span><span>${esc(c.text)}${c.note ? `<br><small>${esc(c.note)}</small>` : ""}</span></li>`).join("");
+  }
+  $("#editor").addEventListener("input", () => { dirty = true; paint(); });
+  $("#editor").addEventListener("change", paint);
+
+  function paintTags() { $("#tags").innerHTML = tags.map((t, i) => `<span>${i === 0 ? "<b>" + esc(t) + "</b>" : esc(t)}<button type="button" data-rmtag="${i}" aria-label="Remove ${esc(t)}">×</button></span>`).join(""); }
+  function addTag() { for (const t of $("#tagInput").value.split(",").map((s) => s.trim()).filter(Boolean)) if (!tags.includes(t)) tags.push(t); $("#tagInput").value = ""; paintTags(); paint(); dirty = true; }
+  $("#tagAdd").addEventListener("click", addTag);
+  $("#tagInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addTag(); } });
+  $("#tags").addEventListener("click", (e) => { const b = e.target.closest("[data-rmtag]"); if (b) { tags.splice(+b.dataset.rmtag, 1); paintTags(); paint(); dirty = true; } });
+
+  $("#imgUp").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    $("#imgHint").textContent = "Uploading…";
+    try { const { url } = await api("POST", "/api/admin/news-images", null, f); F("image").value = url; dirty = true; paint(); $("#imgHint").textContent = "Uploaded. Save to use it."; }
+    catch (err) { $("#imgHint").textContent = err.message; }
+  });
+  $("#ldCheck").addEventListener("click", () => {
+    const v = F("jsonLd").value.trim(); if (!v) { $("#ldMsg").textContent = "Nothing to check."; return; }
+    try { const j = JSON.parse(v); const t = [].concat(j["@graph"] || j).map((x) => x["@type"]).flat().filter(Boolean); $("#ldMsg").textContent = "Valid JSON" + (j["@context"] ? "" : " (add \"@context\": \"https://schema.org\")") + (t.length ? ". Types: " + t.join(", ") : "") + "."; }
+    catch (err) { $("#ldMsg").textContent = "Not valid JSON: " + err.message; }
+  });
+
+  // live page check: fetch the page as served and look at what's really there
+  $("#liveBtn").addEventListener("click", async () => {
+    const ul = $("#live"); ul.innerHTML = "<li>Checking…</li>";
+    try {
+      const r = await fetch(cur.path, { cache: "no-store" });
+      const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+      const out = []; const add = (lvl, text) => out.push(`<li class="${lvl}"><span class="i">${lvl === "pass" ? "✓" : lvl === "warn" ? "!" : "✕"}</span><span>${esc(text)}</span></li>`);
+      r.ok ? add("pass", `Page loads (${r.status})`) : add("fail", `Page returned ${r.status}`);
+      const h1 = doc.querySelectorAll("h1").length; h1 === 1 ? add("pass", "One main heading (h1)") : add(h1 ? "warn" : "fail", `${h1} main headings (h1); use exactly one`);
+      const imgs = [...doc.querySelectorAll("img")]; const noAlt = imgs.filter((i) => !i.hasAttribute("alt")).length;
+      noAlt ? add("warn", `${noAlt} of ${imgs.length} images have no alt text`) : add("pass", `All ${imgs.length} images have alt text`);
+      const main = doc.querySelector("main") || doc.body; const words = (main.textContent || "").trim().split(/\s+/).length;
+      words >= 300 ? add("pass", `${words} words of content`) : add("warn", `${words} words of content; more useful text helps search and AI answers`);
+      const lds = [...doc.querySelectorAll('script[type="application/ld+json"]')]; let bad = 0, types = [];
+      lds.forEach((s) => { try { const j = JSON.parse(s.textContent); types.push(...[].concat(j["@graph"] || j).map((x) => [].concat(x["@type"]).join("+"))); } catch { bad++; } });
+      bad ? add("fail", `${bad} structured data block(s) aren't valid JSON`) : add(lds.length ? "pass" : "warn", lds.length ? `Structured data: ${types.join(", ")}` : "No structured data on the page");
+      const n = (sel) => doc.querySelectorAll(sel).length;
+      n("title") === 1 && n('meta[name="description"]') === 1 && n('link[rel="canonical"]') === 1 ? add("pass", "One title, one description, one canonical") : add("fail", "Duplicate title, description or canonical tags");
+      const links = [...doc.querySelectorAll("a[href]")].filter((a) => /^\/(?!\/)/.test(a.getAttribute("href"))).length;
+      add(links >= 3 ? "pass" : "warn", `${links} links to other pages on the site`);
+      ul.innerHTML = out.join("");
+    } catch (err) { ul.innerHTML = `<li class="fail"><span class="i">✕</span><span>${esc(err.message)}</span></li>`; }
+  });
+
+  $("#editor").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("#edErr").textContent = "";
+    const v = (k) => F(k).value.trim();
+    const body = { path: cur.path, title: v("title"), description: v("description"), keywords: tags, ogTitle: v("ogTitle"), ogDescription: v("ogDescription"), image: v("image"), imageAlt: v("imageAlt"), canonical: v("canonical"), noindex: F("noindex").checked, nofollow: F("nofollow").checked, excludeFromSitemap: F("excludeFromSitemap").checked, priority: v("priority"), autoJsonLd: F("autoJsonLd").checked, jsonLd: v("jsonLd"), headHtml: F("headHtml").value };
+    $("#saveBtn").disabled = true;
+    try { await api("PUT", "/api/admin/seo/page", body); await refresh(); dirty = false; edit(cur.path); toast("Saved. The page now uses these settings."); }
+    catch (err) { $("#edErr").textContent = err.message; }
+    $("#saveBtn").disabled = false;
+  });
+  $("#resetBtn").addEventListener("click", () => { $("#confirmText").textContent = `Reset “${cur.label}” to its default title, description, tags and settings?`; $("#confirmDlg").showModal(); });
+  $("#confirmNo").addEventListener("click", () => $("#confirmDlg").close());
+  $("#confirmYes").addEventListener("click", async () => { $("#confirmDlg").close(); try { await api("DELETE", "/api/admin/seo/page?path=" + encodeURIComponent(cur.path)); await refresh(); dirty = false; const p = S.pages.find((x) => x.path === cur.path); if (p) edit(p.path); else { $("#editor").hidden = true; cur = null; renderRows(); } toast("Back to defaults."); } catch (err) { $("#edErr").textContent = err.message; } });
+  $("#cancelBtn").addEventListener("click", () => guard(() => { $("#editor").hidden = true; cur = null; dirty = false; renderRows(); }));
+
+  // add by address
+  $("#addBtn").addEventListener("click", () => { $("#addErr").textContent = ""; $("#addPath").value = ""; $("#addDlg").showModal(); $("#addPath").focus(); });
+  $("#addNo").addEventListener("click", () => $("#addDlg").close());
+  $("#addForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    let p = $("#addPath").value.trim(); try { if (/^https?:/.test(p)) p = new URL(p).pathname; } catch {}
+    if (!/^\/[A-Za-z0-9\-._~/%]*$/.test(p)) { $("#addErr").textContent = "Enter an address on this site that starts with /, e.g. /locations/kingston-penitentiary"; return; }
+    p = p.length > 1 ? p.replace(/\/+$/, "") : p;
+    $("#addDlg").close();
+    guard(async () => {
+      if (S.pages.some((x) => x.path === p)) return edit(p);
+      try { const { page } = await api("GET", "/api/admin/seo/page?path=" + encodeURIComponent(p)); page.defaults = { ...page.defaults, title: page.defaults.title || page.title, description: page.defaults.description || page.description }; edit(p, page); }
+      catch (err) { toast(err.message); }
+    });
+  });
+
+  // ---- site-wide settings ----
+  const G = (id) => $("#g-" + id);
+  function openGlobal() {
+    const g = S.global; cur = null; renderRows();
+    $("#editor").hidden = true; $("#global").hidden = false; $("#gErr").textContent = "";
+    for (const k of ["siteName", "defaultImage", "twitter", "googleVerification", "bingVerification", "headHtml"]) G(k).value = g[k] || "";
+    G("sameAs").value = (g.sameAs || []).join("\n"); G("allowAiCrawlers").checked = g.allowAiCrawlers !== false; G("noindexSite").checked = Boolean(g.noindexSite);
+    $("#g-warn").hidden = !g.noindexSite;
+  }
+  $("#globalBtn").addEventListener("click", () => guard(openGlobal));
+  G("noindexSite").addEventListener("change", () => { $("#g-warn").hidden = !G("noindexSite").checked; });
+  $("#global").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("#gErr").textContent = "";
+    const body = { siteName: G("siteName").value, defaultImage: G("defaultImage").value, twitter: G("twitter").value, sameAs: G("sameAs").value.split(/\s+/).filter(Boolean), googleVerification: G("googleVerification").value, bingVerification: G("bingVerification").value, headHtml: G("headHtml").value, allowAiCrawlers: G("allowAiCrawlers").checked, noindexSite: G("noindexSite").checked };
+    try { await api("PUT", "/api/admin/seo/global", body); await refresh(); openGlobal(); toast("Site-wide settings saved."); } catch (err) { $("#gErr").textContent = err.message; }
+  });
+  $("#gCancel").addEventListener("click", () => { $("#global").hidden = true; });
+  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  api("GET", "/api/admin/seo").then(() => showApp()).catch(() => showLogin());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location navigator — Branded to Film, Kingston</title>
+<meta name="description" content="Search film locations in Kingston and South Eastern Ontario by type, style and place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+<style>
+:root{--accent:#E8A33D;--teal:#7FA89C;--bg:#0B0B0C;--panel:#121114;--panel2:#18171A;--line:#222124;--line2:#3A383C;--text:#F2EDE4;--muted:#A39D93;--soft:#C9C3B8;--display:'Big Shoulders Display',sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+a{color:var(--text);text-decoration:none}a:hover{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+.eyebrow{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.display{font-family:var(--display);font-weight:800;text-transform:uppercase;margin:0;line-height:.92}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header{position:sticky;top:0;z-index:1000;background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;}
+header nav.wrap{padding-top:12px;padding-bottom:12px}
+.logo{display:inline-flex;align-items:center;line-height:0}.logo img{display:block;height:52px;width:auto;transition:transform .2s ease}.logo:hover img{transform:rotate(-4deg) scale(1.04)}@media (prefers-reduced-motion:reduce){.logo img{transition:none}}
+.links{display:flex;flex-wrap:wrap;gap:24px;font-size:14px;font-weight:500}
+.links a[aria-current]{color:var(--accent)}
+
+.intro{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.intro-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.intro h1{font-size:clamp(44px,6vw,88px)}
+.intro p.lede{margin:16px 0 0;max-width:620px;color:var(--soft);font-size:17px;line-height:1.6}
+.searchbar{display:flex;gap:8px;flex:1 1 420px;max-width:560px}
+.searchbar input{flex:1;min-width:0;min-height:52px;padding:0 16px;background:var(--panel);border:1px solid var(--line2);font-size:16px}
+.searchbar input::placeholder{color:#8C877E}
+
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--line)}
+.filters select{min-height:44px;padding:0 36px 0 14px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23C9C3B8' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line2);appearance:none;font-size:14px;max-width:100%}
+.filters .count{margin-left:auto;font-size:13px;color:var(--muted)}
+.chip{min-height:36px;padding:0 14px;background:transparent;border:1px solid var(--line2);font-size:13px;color:var(--soft);cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line2);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:var(--bg)}.btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 0}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;min-height:calc(100vh - 80px)}
+.list{padding:24px 24px 64px 0;border-right:1px solid var(--line)}
+.mapcol{position:sticky;top:77px;height:calc(100vh - 77px)}
+#map{position:absolute;inset:0;background:#e9e9e6}
+.viewtoggle{display:none}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}.list{padding-right:0;border-right:0}
+  .mapcol{position:relative;top:0;height:60vh;display:none}
+  .layout.show-map .mapcol{display:block}.layout.show-map .list{display:none}
+  .viewtoggle{display:inline-flex}
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:1px}
+.card{position:relative;box-shadow:0 0 0 1px var(--line);background:var(--bg);padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;cursor:pointer;text-align:left;border:0;width:100%}
+.card:hover,.card.hl{background:var(--panel2)}
+.card:hover h3,.card.hl h3{color:var(--accent)}
+.card .cover{margin:-22px -22px 6px;aspect-ratio:16/10;overflow:hidden;background:#000}
+.card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.card:hover .cover img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.card .cover img{transition:none}}
+.card h3{margin:0;font-family:var(--display);font-weight:700;font-size:26px;line-height:1.02;text-transform:uppercase}
+.card .place{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card p{margin:0;color:var(--soft);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line2);color:var(--soft)}
+.tag.g{border-color:rgba(232,163,61,.5);color:var(--accent)}
+.empty{padding:48px 0;color:var(--muted)}
+.more{display:flex;justify-content:center;padding:28px 0 0}
+
+/* detail drawer */
+dialog{padding:0;border:0;background:var(--panel);color:var(--text);width:min(720px,100vw);max-width:100vw;height:100vh;max-height:100vh;margin:0 0 0 auto;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.d-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(18,17,20,.95);border-bottom:1px solid var(--line)}
+.d-close{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line2);cursor:pointer}
+.d-close:hover{border-color:var(--accent);color:var(--accent)}
+.d-body{padding:28px 28px 48px}
+.d-body h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,56px);line-height:.95;text-transform:uppercase;margin:0}
+.d-place{margin:10px 0 18px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.d-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;margin:20px 0 6px}
+.d-photos a:first-child{grid-column:1/-1}
+.d-photos a:first-child img{aspect-ratio:16/9}
+.d-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.d-credit{margin:0 0 18px;font-size:12px;color:#8C877E}
+.d-text{color:var(--soft);font-size:16px;line-height:1.7;white-space:pre-line}
+.d-facts{margin:24px 0;display:grid;gap:1px;background:var(--line)}
+.d-facts div{background:var(--panel);display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0}
+.d-facts dt{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.d-facts dd{margin:0;font-size:15px;color:var(--text)}
+#dmap{height:280px;margin:8px 0 24px;background:#e9e9e6}
+.d-actions{display:flex;flex-wrap:wrap;gap:10px}
+.src{margin-top:22px;font-size:12px;color:#8C877E;line-height:1.6}
+.src a{color:var(--soft);border-bottom:1px solid var(--line2)}
+
+/* map */
+.maplibregl-map{font-family:Inter,system-ui,sans-serif}
+.maplibregl-popup-content{background:var(--panel);color:var(--text);border-radius:0;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.maplibregl-popup-tip{border-top-color:var(--panel)!important;border-bottom-color:var(--panel)!important}
+.maplibregl-popup-content b{font-family:var(--display);font-size:18px;text-transform:uppercase}
+.maplibregl-popup-content button.go{margin-top:6px;background:none;border:0;padding:0;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.maplibregl-popup-close-button{color:var(--muted);font-size:18px;width:28px;height:28px}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:12px;color:#8C877E}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="/" class="logo" aria-label="Branded to Film home"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="46" height="52" alt="Branded to Film"></a>
+    <div class="links">
+      <a href="/">Home</a><a href="/#vision">Vision</a><a href="/studio.html">The Studio</a><a href="/#slate">The Work</a><a href="/locations" aria-current="page">Locations</a><a href="/films">Film &amp; Crew</a><a href="/news">The Heads Up</a><a href="/#team">The Team</a><a href="/faq">FAQ</a><a href="/investors">Investors</a><a href="/contact">Let&#39;s Talk</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <p class="eyebrow">Location navigator · Kingston &amp; South Eastern Ontario</p>
+      <div class="intro-row">
+        <div>
+          <h1 class="display">Find your location</h1>
+          <p class="lede">Castles, limestone streets, prisons, shorelines, farms and grand hotels, all within reach of the studio. Search by name or feel, filter by type and style, and see it on the map.</p>
+        </div>
+        <form class="searchbar" role="search" onsubmit="return false">
+          <label for="q" class="sr">Search locations</label>
+          <input id="q" type="search" placeholder="Try “limestone”, “waterfront”, “prison”…" autocomplete="off">
+        </form>
+      </div>
+      <div class="quick" aria-label="Popular searches" id="quick"></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filters">
+      <label for="fGroup" class="sr">Type</label>
+      <select id="fGroup"><option value="">All types</option></select>
+      <label for="fCat" class="sr">Sub-type</label>
+      <select id="fCat" disabled><option value="">All sub-types</option></select>
+      <label for="fStyle" class="sr">Architectural style</label>
+      <select id="fStyle"><option value="">Any style</option></select>
+      <label for="fPlace" class="sr">Place</label>
+      <select id="fPlace"><option value="">Anywhere</option></select>
+      <button type="button" class="btn" id="reset">Clear</button>
+      <button type="button" class="btn viewtoggle" id="viewToggle" aria-pressed="false">Show map</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="layout" id="layout">
+      <section class="list" aria-label="Locations">
+        <div class="cards" id="cards"></div>
+        <p class="empty" id="empty" hidden>No locations match. Try a broader search or clear the filters.</p>
+        <div class="more"><button type="button" class="btn" id="more" hidden>Show more</button></div>
+      </section>
+      <div class="mapcol"><div id="map" role="region" aria-label="Map of locations"></div></div>
+    </div>
+  </div>
+</main>
+
+<dialog id="detail" aria-labelledby="dName">
+  <div class="d-head">
+    <span class="eyebrow" style="margin:0">Location</span>
+    <button type="button" class="d-close" id="dClose" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="d-body">
+    <h2 id="dName"></h2>
+    <p class="d-place" id="dPlace"></p>
+    <div class="tags" id="dTags"></div>
+    <div class="d-photos" id="dPhotos"></div>
+    <p class="d-credit" id="dCredit" hidden></p>
+    <p class="d-text" id="dText"></p>
+    <dl class="d-facts" id="dFacts"></dl>
+    <div id="dmap" role="img" aria-label="Map of this location"></div>
+    <div class="d-actions">
+      <a class="btn btn-solid" id="dAsk" href="/contact#concierge">Ask about this location</a>
+      <a class="btn" id="dDirections" target="_blank" rel="noopener">Directions</a>
+      <a class="btn" id="dSource" target="_blank" rel="noopener">View on Kingston Film &amp; Media ↗</a>
+    </div>
+    <p class="src" id="dSrc"></p>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap"><span>© 2026 Branded to Film. Location listings courtesy of <a href="https://kfmc.reel-scout.com/loc_results.aspx" target="_blank" rel="noopener">Kingston Film &amp; Media</a>.</span><span style="display:inline-flex;flex-wrap:wrap;gap:12px 24px"><a href="https://www.instagram.com/wearebrandedtofilm/" target="_blank" rel="noopener" aria-label="Branded to Film on Instagram (opens in a new tab)">Instagram ↗</a><a href="https://www.facebook.com/Branded2Film/" target="_blank" rel="noopener" aria-label="Branded to Film on Facebook (opens in a new tab)">Facebook ↗</a><a href="https://www.linkedin.com/company/branded-to-film/" target="_blank" rel="noopener" aria-label="Branded to Film on LinkedIn (opens in a new tab)">LinkedIn ↗</a><a href="/">← Back to the home page</a></span></div>
+</footer>
+
+<script src="/vendor/maplibre/maplibre-gl.js"></script>
+<script src="/b2f-map.js"></script>
+<script>
+(async function () {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const title = (s) => String(s || "").toLowerCase().replace(/(^|[\s/(-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  const placeOf = (l) => (l.place || "").replace(/, (Ontario|ON), CA$/i, "").replace(/, CA$/, "");
+  const PAGE = 48;
+
+  let all = [];
+  try { all = (await fetch("/api/locations").then((r) => r.json())).locations || []; } catch {}
+  all.sort((a, b) => a.name.localeCompare(b.name));
+
+  // ---- filter options ----
+  const groups = {}, styles = new Set(), places = {};
+  for (const l of all) {
+    for (const c of l.categories) (groups[c.group] ||= new Set()).add(c.label);
+    l.styles.forEach((s) => styles.add(s));
+    const p = placeOf(l); if (p) places[p] = (places[p] || 0) + 1;
+  }
+  const opt = (sel, v, t) => sel.insertAdjacentHTML("beforeend", `<option value="${esc(v)}">${esc(t)}</option>`);
+  Object.keys(groups).sort().forEach((g) => opt($("#fGroup"), g, title(g)));
+  [...styles].sort().forEach((s) => opt($("#fStyle"), s, s));
+  Object.entries(places).sort((a, b) => b[1] - a[1]).forEach(([p, n]) => opt($("#fPlace"), p, `${p} (${n})`));
+  const QUICK = ["Limestone", "Waterfront", "Historic", "Prison", "Castle", "Farm", "Church", "Hotel", "Brewery", "Island"];
+  $("#quick").innerHTML = QUICK.map((q) => `<button type="button" class="chip" aria-pressed="false" data-q="${q}">${q}</button>`).join("");
+
+  // ---- state in the URL, so a filtered view can be shared ----
+  const params = new URLSearchParams(location.search);
+  const state = { q: params.get("q") || "", group: params.get("type") || "", cat: params.get("sub") || "", style: params.get("style") || "", place: params.get("place") || "" };
+  const fillCats = () => {
+    const sel = $("#fCat"); sel.innerHTML = '<option value="">All sub-types</option>';
+    if (state.group && groups[state.group]) { [...groups[state.group]].sort().forEach((c) => opt(sel, c, c)); sel.disabled = false; } else sel.disabled = true;
+  };
+  $("#q").value = state.q; $("#fGroup").value = state.group; fillCats(); $("#fCat").value = state.cat; $("#fStyle").value = state.style; $("#fPlace").value = state.place;
+
+  const haystack = new Map(all.map((l) => [l.id, [l.name, l.place, l.address, l.summary, l.description, ...l.categories.flatMap((c) => [c.label, c.group]), ...l.styles].join(" ").toLowerCase()]));
+  const matches = (l) => {
+    if (state.group && !l.categories.some((c) => c.group === state.group)) return false;
+    if (state.cat && !l.categories.some((c) => c.label === state.cat && (!state.group || c.group === state.group))) return false;
+    if (state.style && !l.styles.includes(state.style)) return false;
+    if (state.place && placeOf(l) !== state.place) return false;
+    if (state.q) { const h = haystack.get(l.id); return state.q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => h.includes(w)); }
+    return true;
+  };
+
+  // ---- map: vector, tilted, buildings in teal/orange (see /b2f-map.js) ----
+  let map = null, mapReady = null, hoverId = null;
+  const popup = window.maplibregl ? new maplibregl.Popup({ closeButton: true, offset: 12, maxWidth: "260px" }) : null;
+  if (window.maplibregl && window.B2FMap) {
+    map = await B2FMap.create("map", { zoom: 10, pitch: 35 });
+    mapReady = B2FMap.ready(map).then(() => {
+      map.addSource("locs", { type: "geojson", data: { type: "FeatureCollection", features: [] }, promoteId: "id" });
+      map.addLayer({ id: "locs-halo", type: "circle", source: "locs", paint: {
+        "circle-radius": ["case", ["boolean", ["feature-state", "hover"], false], 16, 0], "circle-color": "rgba(232,163,61,.25)" } });
+      map.addLayer({ id: "locs", type: "circle", source: "locs", paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, ["case", ["boolean", ["feature-state", "hover"], false], 9, 4.5], 14, ["case", ["boolean", ["feature-state", "hover"], false], 12, 7]],
+        "circle-color": ["case", ["boolean", ["feature-state", "hover"], false], "#0B0B0C", B2FMap.PIN],
+        "circle-stroke-color": B2FMap.INK, "circle-stroke-width": 1.5, "circle-pitch-alignment": "viewport" } });
+      map.on("mouseenter", "locs", () => (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", "locs", () => { map.getCanvas().style.cursor = ""; if (hoverId) highlight(hoverId, false); });
+      map.on("mousemove", "locs", (e) => { const id = e.features[0]?.id; if (id && id !== hoverId) { if (hoverId) highlight(hoverId, false); highlight(id, true); } });
+      map.on("click", "locs", (e) => {
+        const f = e.features[0]; if (!f) return;
+        popup.setLngLat(f.geometry.coordinates).setHTML(`<b>${esc(f.properties.name)}</b><br><span style="color:#A39D93">${esc(f.properties.place)}</span><br><button type="button" class="go" data-open="${esc(f.id)}">View location →</button>`).addTo(map);
+      });
+    });
+  }
+
+  let shown = [], limit = PAGE;
+  function render(fit) {
+    shown = all.filter(matches);
+    $("#count").textContent = `${shown.length} of ${all.length} locations`;
+    $("#empty").hidden = shown.length > 0;
+    $("#cards").innerHTML = shown.slice(0, limit).map((l) => {
+      const gs = [...new Set(l.categories.map((c) => c.group))].slice(0, 2);
+      const subs = l.categories.map((c) => c.label).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
+      const cover = (l.photos || [])[0];
+      return `<button type="button" class="card" data-id="${esc(l.id)}" aria-label="${esc(l.name)}, ${esc(placeOf(l))}">
+        ${cover ? `<span class="cover"><img src="${esc(cover)}" alt="" loading="lazy"></span>` : ""}
+        <span class="place">${esc(placeOf(l))}</span>
+        <h3>${esc(l.name)}</h3>
+        <p>${esc(l.summary)}</p>
+        <span class="tags">${gs.map((g) => `<span class="tag g">${esc(title(g))}</span>`).join("")}${subs.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</span>
+      </button>`;
+    }).join("");
+    $("#more").hidden = shown.length <= limit;
+    if (map) {
+      const feats = shown.filter((l) => l.lat != null && l.lng != null).map((l) => ({ type: "Feature", id: l.id, properties: { id: l.id, name: l.name, place: placeOf(l) }, geometry: { type: "Point", coordinates: [l.lng, l.lat] } }));
+      mapReady.then(() => {
+        map.getSource("locs").setData({ type: "FeatureCollection", features: feats });
+        if (fit && feats.length) {
+          const b = new maplibregl.LngLatBounds(); feats.forEach((f) => b.extend(f.geometry.coordinates));
+          map.fitBounds(b, { padding: 60, maxZoom: 15, pitch: 35, duration: 900 });
+        }
+      });
+    }
+    const p = new URLSearchParams();
+    if (state.q) p.set("q", state.q); if (state.group) p.set("type", state.group); if (state.cat) p.set("sub", state.cat);
+    if (state.style) p.set("style", state.style); if (state.place) p.set("place", state.place);
+    const qs = p.toString();
+    if (!location.pathname.startsWith("/locations/")) history.replaceState(null, "", "/locations" + (qs ? "?" + qs : ""));
+    document.querySelectorAll("#quick .chip").forEach((c) => c.setAttribute("aria-pressed", String(state.q.toLowerCase() === c.dataset.q.toLowerCase())));
+  }
+  function highlight(id, on) {
+    const c = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`); if (c) c.classList.toggle("hl", on);
+    if (map && mapReady) mapReady.then(() => { try { map.setFeatureState({ source: "locs", id }, { hover: on }); } catch {} });
+    hoverId = on ? id : (hoverId === id ? null : hoverId);
+  }
+
+  let t;
+  $("#q").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); limit = PAGE; render(true); }, 150); });
+  $("#fGroup").addEventListener("change", (e) => { state.group = e.target.value; state.cat = ""; fillCats(); limit = PAGE; render(true); });
+  $("#fCat").addEventListener("change", (e) => { state.cat = e.target.value; limit = PAGE; render(true); });
+  $("#fStyle").addEventListener("change", (e) => { state.style = e.target.value; limit = PAGE; render(true); });
+  $("#fPlace").addEventListener("change", (e) => { state.place = e.target.value; limit = PAGE; render(true); });
+  $("#reset").addEventListener("click", () => { Object.assign(state, { q: "", group: "", cat: "", style: "", place: "" }); $("#q").value = ""; ["#fGroup", "#fStyle", "#fPlace"].forEach((s) => ($(s).value = "")); fillCats(); limit = PAGE; render(true); });
+  $("#quick").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; const on = state.q.toLowerCase() === b.dataset.q.toLowerCase(); state.q = on ? "" : b.dataset.q; $("#q").value = state.q; limit = PAGE; render(true); });
+  $("#more").addEventListener("click", () => { limit += PAGE; render(false); });
+  $("#cards").addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) open(c.dataset.id); });
+  $("#cards").addEventListener("mouseover", (e) => { const c = e.target.closest(".card"); if (c) highlight(c.dataset.id, true); });
+  $("#cards").addEventListener("mouseout", (e) => { const c = e.target.closest(".card"); if (c) highlight(c.dataset.id, false); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) open(b.dataset.open); });
+  $("#viewToggle").addEventListener("click", (e) => { const on = $("#layout").classList.toggle("show-map"); e.currentTarget.textContent = on ? "Show list" : "Show map"; e.currentTarget.setAttribute("aria-pressed", String(on)); if (on && map) setTimeout(() => map.resize(), 50); });
+
+  // ---- detail drawer: /locations/<slug> ----
+  const dlg = $("#detail"); let dmap = null, dmapPin = null, listUrl = "/locations";
+  function open(id, push = true) {
+    const l = all.find((x) => x.id === id || x.slug === id); if (!l) return;
+    if (push) { listUrl = location.pathname + location.search; history.pushState({ slug: l.slug }, "", "/locations/" + l.slug); }
+    document.title = `${l.name} — Locations — Branded to Film`;
+    $("#dName").textContent = l.name;
+    $("#dPlace").textContent = placeOf(l);
+    $("#dTags").innerHTML = l.categories.map((c) => `<span class="tag">${esc(c.label)}</span>`).join("") + l.styles.map((s) => `<span class="tag g">${esc(s)}</span>`).join("");
+    $("#dPhotos").innerHTML = (l.photos || []).map((p, i) => `<a href="${esc(p)}" target="_blank" rel="noopener" aria-label="Open photo ${i + 1} of ${esc(l.name)} full size"><img src="${esc(p)}" alt="${esc(l.name)}, photo ${i + 1}" loading="lazy"></a>`).join("");
+    $("#dPhotos").hidden = !(l.photos || []).length;
+    $("#dCredit").textContent = l.photoCredit || ""; $("#dCredit").hidden = !l.photoCredit;
+    const ownText = l.source !== "kfmc" && l.description;
+    $("#dText").textContent = ownText ? l.description : l.summary;
+    const facts = [["Address", l.address], ["Type", [...new Set(l.categories.map((c) => title(c.group)))].join(", ")], ["Style", l.styles.join(", ")], ["Contact", l.contact]].filter((f) => f[1]);
+    $("#dFacts").innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    const q = l.lat != null ? `${l.lat},${l.lng}` : l.address;
+    $("#dDirections").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q || l.name);
+    $("#dSource").hidden = !l.sourceUrl; if (l.sourceUrl) $("#dSource").href = l.sourceUrl;
+    $("#dSrc").innerHTML = l.source === "kfmc" ? `Listing courtesy of Kingston Film &amp; Media. Full description and photos are on <a href="${esc(l.sourceUrl)}" target="_blank" rel="noopener">their location page</a>.` : "";
+    $("#dAsk").onclick = () => { try { sessionStorage.setItem("b2f-ask", `Tell me about ${l.name} as a film location.`); } catch {} };
+    if (!dlg.open) dlg.showModal();
+    $("#dmap").hidden = l.lat == null;
+    if (window.B2FMap && l.lat != null) {
+      (async () => {
+        if (!dmap) {
+          dmap = await B2FMap.create("dmap", { center: [l.lng, l.lat], zoom: 16.5, pitch: 50, bearing: -15, cooperative: true });
+          dmapPin = new maplibregl.Marker({ color: "#E8A33D" });
+        }
+        dmap.resize(); dmap.jumpTo({ center: [l.lng, l.lat], zoom: 16.5, pitch: 50, bearing: -15 });
+        dmapPin.setLngLat([l.lng, l.lat]).addTo(dmap);
+      })();
+    }
+    dlg.scrollTop = 0;
+  }
+  function close(push = true) { if (dlg.open) dlg.close(); document.title = "Location navigator — Branded to Film, Kingston"; if (push && location.pathname.startsWith("/locations/")) history.pushState(null, "", listUrl); }
+  $("#dClose").addEventListener("click", () => close());
+  dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  window.addEventListener("popstate", () => { const m = location.pathname.match(/^\/locations\/([^/]+)/); if (m) open(decodeURIComponent(m[1]), false); else close(false); });
+
+  render(true);
+  const m = location.pathname.match(/^\/locations\/([^/]+)/);
+  if (m) open(decodeURIComponent(m[1]), false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* B2F studio concierge — matches the redesign: near-black, warm off-white, tungsten accent. */
+.b2fc{--b2f-accent:#E8A33D;--b2f-bg:#0B0B0C;--b2f-panel:#151417;--b2f-line:#3A383C;--b2f-text:#F2EDE4;--b2f-muted:#A39D93;
+  --b2fc-card:#0B0B0C;--b2fc-edge:#2E2C30;
+  /* backlight: tune here */
+  --backlight-spread:-18px;--backlight-blur:35px;--backlight-opacity:.85;--backlight-duration:6s;--backlight-pulses:3;
+  background:transparent;border:0;padding:28px;display:flex;flex-direction:column;gap:16px;isolation:isolate;
+  font-family:Inter,system-ui,sans-serif;color:var(--b2f-text);box-sizing:border-box;position:relative}
+.b2fc *{box-sizing:border-box}
+.b2fc-topics{display:flex;flex-wrap:wrap;gap:8px}
+.b2fc-topics button{min-height:44px;padding:0 16px;background:transparent;border:1px solid var(--b2f-line);color:#C9C3B8;font:500 13px Inter,sans-serif;cursor:pointer}
+.b2fc-topics button:hover{border-color:var(--b2f-accent);color:var(--b2f-text)}
+.b2fc-log{min-height:140px;max-height:360px;overflow-y:auto;padding:20px;background:var(--b2f-panel);display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.6}
+.b2fc-msg{max-width:92%}
+.b2fc-you{align-self:flex-end;color:var(--b2f-text);border-right:2px solid var(--b2f-accent);padding-right:12px;text-align:right}
+.b2fc-bot{color:#C9C3B8}
+.b2fc-bot.pending{color:#8C877E}
+.b2fc-link{display:block;margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b2f-accent);text-decoration:none}
+.b2fc-link:hover{text-decoration:underline}
+.b2fc-label{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C877E;margin-bottom:8px}
+.b2fc-row{display:flex;gap:8px}
+.b2fc-mic{width:52px;min-height:52px;flex:none;background:transparent;border:1px solid var(--b2f-accent);color:var(--b2f-accent);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.b2fc-mic.on{background:var(--b2f-accent);color:var(--b2f-bg)}
+.b2fc-row input{flex:1;min-width:0;min-height:52px;padding:0 16px;background:var(--b2f-panel);border:1px solid var(--b2f-line);color:var(--b2f-text);font:400 15px Inter,sans-serif}
+.b2fc-row input::placeholder{color:#8C877E}
+.b2fc-ask{min-height:52px;padding:0 24px;background:var(--b2f-accent);color:var(--b2f-bg);border:0;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.b2fc-speak{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--b2f-muted);cursor:pointer}
+.b2fc-speak[hidden]{display:none}
+.b2fc button:focus-visible,.b2fc input:focus-visible,.b2fc a:focus-visible{outline:2px solid var(--b2f-accent);outline-offset:2px}
+
+/* Camera tally light: dark until you press the mic, fades up red in half a second,
+   and fades back out over 3 seconds once the question is asked. */
+.b2fc-tally{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:2;width:16px;height:16px;border-radius:50%;padding:2px;background:#060606;box-shadow:0 0 0 1px #3A383C;pointer-events:none;transition:box-shadow 3s ease-in-out}
+.b2fc-tally-lamp{position:relative;display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a1b1b,#1e0a0a 70%);box-shadow:inset 0 -1px 2px rgba(0,0,0,.6)}
+.b2fc-tally-lamp::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3ad,#ff3b30 45%,#c4160d 100%);box-shadow:0 0 6px 2px rgba(255,59,48,.85),0 0 18px 6px rgba(255,59,48,.45),0 0 36px 10px rgba(255,59,48,.18);opacity:0;transition:opacity 3s ease-in-out}
+.b2fc > .b2fc-topics{margin-top:20px}
+.b2fc-recording .b2fc-tally{box-shadow:0 0 0 1px rgba(255,59,48,.5);transition:box-shadow .5s ease}
+.b2fc-recording .b2fc-tally-lamp::after{opacity:1;transition:opacity .5s ease;animation:b2fc-tally 1.6s ease-in-out .5s infinite}
+@keyframes b2fc-tally{50%{box-shadow:0 0 4px 1px rgba(255,59,48,.7),0 0 12px 4px rgba(255,59,48,.3),0 0 24px 6px rgba(255,59,48,.1)}}
+@media (prefers-reduced-motion:reduce){.b2fc-recording .b2fc-tally-lamp::after{animation:none}}
+
+/* Locations the answer is about, as links. */
+.b2fc-locs{margin-top:12px}
+.b2fc-locs ul{list-style:none;margin:0;padding:0;border-top:1px solid #2E2C30}
+.b2fc-locs li{border-bottom:1px solid #2E2C30}
+.b2fc-locs li a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 2px;color:var(--b2f-text);text-decoration:none;font-size:14px;font-weight:500}
+.b2fc-locs li a span{flex:none;font-size:12px;font-weight:400;color:var(--b2f-muted)}
+.b2fc-locs li a::after{content:"→";color:var(--b2f-accent);margin-left:4px}
+.b2fc-locs li a:hover{color:var(--b2f-accent)}
+.b2fc-locs li a span{margin-left:auto}
+
+/* Backlight: a slow, blurred wash of the site's tungsten colours glowing out from behind the box.
+   ::before is the light, ::after is the box face, so the light only shows around the edges. */
+.b2fc::before{content:"";position:absolute;inset:var(--backlight-spread);z-index:-2;border-radius:2rem;pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 20%,rgba(232,163,61,.95),transparent 42%),
+    radial-gradient(circle at 50% 0%,rgba(255,196,110,.75),transparent 40%),
+    radial-gradient(circle at 95% 20%,rgba(200,55,45,.95),transparent 42%),
+    radial-gradient(circle at 95% 80%,rgba(241,92,23,.9),transparent 42%),
+    radial-gradient(circle at 50% 100%,rgba(232,163,61,.8),transparent 40%),
+    radial-gradient(circle at 5% 80%,rgba(18,147,154,.7),transparent 42%);
+  filter:blur(var(--backlight-blur));opacity:var(--backlight-opacity);transform:scale(.98);
+  animation:b2fc-backlight var(--backlight-duration) ease-in-out var(--backlight-pulses)}
+.b2fc::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--b2fc-card);border:1px solid var(--b2fc-edge)}
+/* One pulse starts and ends at the resting position, so after the last pulse the light simply stays put. */
+@keyframes b2fc-backlight{
+  0%,100%{transform:scale(.98);opacity:var(--backlight-opacity)}
+  25%{transform:translate(-6px,4px) scale(.94) rotate(-3deg);opacity:.6}
+  60%{transform:translate(8px,-6px) scale(1.06) rotate(3deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.b2fc::before{animation:none;transform:none;opacity:var(--backlight-opacity)}}

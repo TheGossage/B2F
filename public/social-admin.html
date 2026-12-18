@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Social admin — Branded to Film</title>
+<style>
+:root{--accent:#E8A33D;--teal:#7FA89C;--red:#E46A4F;--bg:#0B0B0C;--panel:#121114;--panel2:#18171A;--line:#222124;--line2:#3A383C;--text:#F2EDE4;--muted:#A39D93;--soft:#C9C3B8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,12,.95);z-index:1000}
+.brand{font-weight:800;font-size:20px;letter-spacing:.04em}.brand span{color:var(--accent)}
+.brand small{font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0;margin-left:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;background:transparent;border:1px solid var(--line2);font-size:13px;font-weight:600;letter-spacing:.06em;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:var(--bg)}.btn-solid:hover{color:var(--bg);filter:brightness(1.08)}
+.btn-danger{border-color:rgba(228,106,79,.6);color:var(--red)}.btn-danger:hover{border-color:var(--red);color:var(--red)}
+.btn[disabled]{opacity:.5;cursor:default}
+input[type=text],input[type=search],input[type=password],input[type=url],input[type=number],select,textarea{width:100%;min-height:40px;padding:8px 12px;background:var(--panel);border:1px solid var(--line2)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.hint{font-size:12px;color:#8C877E;margin:4px 0 0}
+.login{max-width:380px;margin:12vh auto;padding:32px;border:1px solid var(--line2);background:var(--panel)}
+.login h1{margin:0 0 20px;font-size:22px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:10px 0 0}
+.ok{color:var(--teal)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 28px;border-bottom:1px solid var(--line)}
+.bar input[type=search]{max-width:360px}
+.sync{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#6E6A64;display:inline-block}
+.dot.done{background:var(--teal)}.dot.error{background:var(--red)}.dot.busy{background:var(--accent);animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.dot.busy{animation:none}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}}
+.tablewrap{overflow:auto;max-height:calc(100vh - 140px)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line2);z-index:1}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td,tr.row.sel td{background:var(--panel2)}
+td .n{font-weight:600}td .s{color:var(--muted);font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border:1px solid var(--line2);color:var(--soft);margin:0 4px 4px 0}
+.pill.b2f{border-color:var(--accent);color:var(--accent)}.pill.off{border-color:var(--red);color:var(--red)}
+.editor{border-left:1px solid var(--line);padding:22px 24px 80px;max-height:calc(100vh - 140px);overflow:auto;background:var(--panel)}
+.editor h2{margin:0 0 4px;font-size:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--line2);font-size:12px}
+.chip button{width:22px;height:22px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.chip button:hover{color:var(--red)}
+.add-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+#pickmap{height:260px;margin-top:8px;background:#e9e9e6}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:120px;padding:18px;border:1.5px dashed var(--line2);text-align:center;cursor:pointer;color:var(--soft);font-size:14px}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--text);background:rgba(232,163,61,.06)}
+.drop strong{color:var(--accent)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.upl{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:18px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.photos figure{position:relative;margin:0;border:1px solid var(--line2)}
+.photos figure.cover{border-color:var(--accent)}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.photos .badge{position:absolute;left:6px;top:6px;background:var(--accent);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:.1em;padding:2px 6px}
+.photos .tools{display:flex;justify-content:space-between;gap:4px;padding:4px;background:var(--panel2)}
+.photos .tools button{min-width:30px;height:30px;padding:0 6px;background:transparent;border:1px solid var(--line2);color:var(--soft);cursor:pointer;font-size:12px}
+.photos .tools button:hover{border-color:var(--accent);color:var(--accent)}
+.photos .tools button[disabled]{opacity:.35;cursor:default}
+.actions{position:sticky;bottom:-80px;display:flex;flex-wrap:wrap;gap:10px;padding:16px 0;background:var(--panel);border-top:1px solid var(--line);margin-top:8px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;text-transform:none;letter-spacing:0;color:var(--text)}
+.empty{padding:40px 28px;color:var(--muted)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line2);padding:24px;max-width:420px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line2);padding:12px 18px;font-size:14px;z-index:2000}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}.tabs a{padding:8px 14px;border:1px solid transparent;color:var(--soft);font-size:13px;font-weight:600;letter-spacing:.06em;text-decoration:none}.tabs a:hover{color:var(--text);border-color:var(--line2)}.tabs a[aria-current]{color:var(--accent);border-color:var(--accent)}
+
+.wrapS{max-width:1400px;margin:0 auto;padding:20px 28px 80px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line2);font-size:13px}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.chip.on .dot{background:var(--teal)} .chip.on{border-color:rgba(18,147,154,.6)}
+.cols{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;margin-top:20px}
+@media (max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line2);background:var(--panel);padding:20px}
+.panel h2{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:16px}
+.card{border:1px solid var(--line2);background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:10px}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3{margin:0;font-size:16px}
+.card textarea{min-height:170px;font-size:14px;line-height:1.5}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.card .meta .over{color:var(--red);font-weight:700}
+.card .btns{display:flex;flex-wrap:wrap;gap:8px}
+.card .btns .btn{min-height:36px;padding:0 12px;font-size:12px}
+.card .res{font-size:13px;padding:8px 10px;border:1px solid var(--line2)}
+.card .res.ok{border-color:rgba(18,147,154,.6);color:var(--teal)} .card .res.err{border-color:rgba(228,106,79,.6);color:var(--red)}
+.card .res a{color:inherit}
+.card.off textarea{opacity:.55}
+.imgprev{display:block;max-width:100%;max-height:160px;margin-top:8px;border:1px solid var(--line2)}
+.postbar{position:sticky;bottom:0;z-index:5;margin-top:20px;padding:14px 20px;background:rgba(11,11,12,.95);border:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.hist{width:100%;border-collapse:collapse;font-size:14px}
+.hist td,.hist th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.hist th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hist .r{display:inline-flex;gap:6px;align-items:center;margin:0 10px 4px 0;font-size:13px}
+.hist .r.ok{color:var(--teal)}.hist .r.err{color:var(--red)}.hist .r a{color:inherit}
+.setup li{margin:0 0 14px}
+.setup code{background:var(--bg);padding:1px 5px;border:1px solid var(--line2);font-size:12px}
+.note{font-size:13px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<section id="loginView" class="login" hidden>
+  <h1 style="display:flex;align-items:center;gap:14px"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="46" height="52" alt="Branded to Film"> Social admin</h1>
+  <form id="loginForm">
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn btn-solid" type="submit" style="width:100%;margin-top:8px">Sign in</button>
+  </form>
+</section>
+
+<div id="appView" hidden>
+  <div class="top">
+    <div class="brand" style="display:flex;align-items:center;gap:16px"><img src="/logo-160.png" srcset="/logo-160.png 1x, /logo-320.png 2x" width="35" height="40" alt="Branded to Film"><nav class="tabs" aria-label="Admin sections"><a href="/admin">Locations</a><a href="/admin/films">Film &amp; Crew</a><a href="/admin/news">News &amp; Events</a><a href="/admin/faq">Q&amp;A</a><a href="/admin/seo">SEO</a><a href="/admin/social" aria-current="page">Social</a></nav></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="setupBtn" type="button">Connect accounts</button><button class="btn" id="logout" type="button">Sign out</button></div>
+  </div>
+
+  <div class="wrapS">
+    <div class="chips" id="chips" aria-label="Channel status"></div>
+
+    <div class="cols">
+      <form class="panel" id="compose" autocomplete="off">
+        <h2>1. What to share</h2>
+        <div class="field"><label for="src">Start from</label><select id="src"><option value="">Write my own</option></select></div>
+        <div class="field"><label for="f-title">Headline</label><input id="f-title" type="text" maxlength="200"></div>
+        <div class="field"><label for="f-summary">Summary</label><textarea id="f-summary" maxlength="1200" style="min-height:110px"></textarea></div>
+        <div class="field"><label for="f-url">Link</label><input id="f-url" type="text" maxlength="600" placeholder="/news/… or https://…"><p class="hint" id="urlHint"></p></div>
+        <div class="field"><label for="f-image">Image</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px"><input id="f-image" type="text" maxlength="600" placeholder="Image address (needed for Instagram)"><label class="btn" style="margin:0;text-transform:none;letter-spacing:.06em">Upload<input id="imgUp" type="file" accept="image/jpeg,image/png" hidden></label></div>
+          <p class="hint" id="imgHint">JPEG or PNG. Instagram needs one; it must be reachable online.</p>
+          <img id="imgPrev" class="imgprev" alt="" hidden></div>
+        <div class="field"><label for="f-tags">Hashtag topics</label><input id="f-tags" type="text" maxlength="300" placeholder="Doom Boogie, KCFF"></div>
+        <button class="btn btn-solid" type="submit" style="width:100%">Write the posts →</button>
+        <p class="note" style="margin:12px 0 0">Each network gets its own version: X and Bluesky are kept short, Instagram gets more hashtags and “link in bio”, links get tracking tags so your analytics show which network sent visitors.</p>
+      </form>
+
+      <div>
+        <div class="panel" style="padding-bottom:12px"><h2 style="margin:0">2. Check each post, then share or post</h2><p class="note" style="margin:8px 0 0">Edit any post. <strong>Share</strong> opens that network with the post filled in (you press Post there). <strong>Post</strong> sends it straight from here, for accounts you've connected.</p></div>
+        <div class="cards" id="cards" style="margin-top:16px"></div>
+        <div class="postbar">
+          <span class="note" id="postNote">Write the posts first.</span>
+          <button class="btn btn-solid" id="postBtn" type="button" disabled>Post to selected</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:28px">
+      <h2>History</h2>
+      <table class="hist"><thead><tr><th style="width:150px">When</th><th>Post</th><th>Where</th></tr></thead><tbody id="hist"></tbody></table>
+      <p class="note" id="histEmpty">Nothing shared yet.</p>
+    </div>
+  </div>
+</div>
+
+<dialog id="confirmDlg" style="max-width:520px">
+  <h3 style="margin-top:0">Post now?</h3>
+  <p id="confirmText"></p>
+  <p class="note">Posts go out publicly right away. You can delete them on each network afterwards.</p>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" type="button" id="confirmNo">Cancel</button><button class="btn btn-solid" type="button" id="confirmYes">Post</button></div>
+</dialog>
+
+<dialog id="setupDlg" style="max-width:720px;width:92vw">
+  <h3 style="margin-top:0">Connect accounts for direct posting</h3>
+  <p class="note">Keys are kept in the server's <code>.env</code> file, never in the browser. Add them, restart the server (<code>node server.mjs</code>), then press <strong>Test</strong>. Share buttons work without any of this.</p>
+  <ul class="setup" id="setupList" style="padding-left:18px"></ul>
+  <div style="display:flex;justify-content:flex-end"><button class="btn" type="button" id="setupClose">Close</button></div>
+</dialog>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const api = async (method, path, body, raw) => {
+    const r = await fetch(path, { method, credentials: "same-origin", headers: raw ? { "Content-Type": "application/octet-stream" } : body ? { "Content-Type": "application/json" } : {}, body: raw || (body ? JSON.stringify(body) : undefined) });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && path !== "/api/admin/login") { showLogin(); throw new Error("Signed out."); }
+    if (!r.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
+  };
+  const toast = (msg) => { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); };
+  const ORDER = ["facebook", "instagram", "linkedin", "x", "bluesky"];
+  const SETUP = {
+    facebook: "Create a Meta app at developers.facebook.com, add your Page, and get a long-lived <b>Page access token</b> with <code>pages_manage_posts</code> and <code>pages_read_engagement</code>. Put <code>FB_PAGE_ID</code> and <code>FB_PAGE_TOKEN</code> in .env.",
+    instagram: "Your Instagram must be a Business or Creator account linked to the Facebook Page. Using the same Meta app, add <code>instagram_basic</code> and <code>instagram_content_publish</code> to the Page token, then put the Instagram account id in <code>IG_USER_ID</code> (it uses <code>FB_PAGE_TOKEN</code>). Images must be online, so this works once the site is live.",
+    linkedin: "Create an app at linkedin.com/developers, link it to the Branded to Film page, and request the <b>Community Management API</b> (LinkedIn reviews this). Get a token with <code>w_organization_social</code> and put <code>LINKEDIN_TOKEN</code> and your page's number in <code>LINKEDIN_ORG_ID</code>. Tokens last about 60 days.",
+    x: "At developer.x.com, create a project and app with <b>Read and write</b> permission, then generate the consumer keys and your access token and secret. Put <code>X_API_KEY</code>, <code>X_API_SECRET</code>, <code>X_ACCESS_TOKEN</code> and <code>X_ACCESS_SECRET</code> in .env. X's free tier allows a limited number of posts a month.",
+    bluesky: "In Bluesky, go to Settings › Privacy and security › App passwords and create one. Put your handle in <code>BLUESKY_HANDLE</code> (e.g. brandedtofilm.bsky.social) and the app password in <code>BLUESKY_APP_PASSWORD</code>. This is the quickest to set up.",
+  };
+  let S = { channels: {}, history: [], sources: {}, site: "" }, current = null, source = "";
+
+  function showLogin() { $("#appView").hidden = true; $("#loginView").hidden = false; $("#pw").focus(); }
+  async function load() { S = await api("GET", "/api/admin/social"); paintChips(); paintSources(); paintHistory(); }
+  async function showApp() { await load(); $("#loginView").hidden = true; $("#appView").hidden = false; const q = new URLSearchParams(location.search).get("news"); if (q) { $("#src").value = "news:" + q; pick(); } }
+  $("#loginForm").addEventListener("submit", async (e) => { e.preventDefault(); $("#loginErr").textContent = ""; try { await api("POST", "/api/admin/login", { password: $("#pw").value }); $("#pw").value = ""; await showApp(); } catch (err) { $("#loginErr").textContent = err.message; } });
+  $("#logout").addEventListener("click", async () => { await api("POST", "/api/admin/logout").catch(() => {}); showLogin(); });
+
+  function paintChips() { $("#chips").innerHTML = ORDER.map((c) => { const ch = S.channels[c]; return `<span class="chip${ch.connected ? " on" : ""}"><span class="dot"></span>${esc(ch.name)}: ${ch.connected ? "direct posting" : "share button"}</span>`; }).join(""); }
+  function paintSources() {
+    const g = (label, list, key) => list.length ? `<optgroup label="${esc(label)}">${list.map((x) => `<option value="${key}:${esc(x.id)}">${esc(x.label.slice(0, 90))}</option>`).join("")}</optgroup>` : "";
+    $("#src").innerHTML = '<option value="">Write my own</option>' + g("News & Events", S.sources.news, "news") + g("Pages", S.sources.pages, "page") + g("Q&A answers", S.sources.faq, "faq");
+  }
+  const F = (k) => $("#f-" + k);
+  function pick() {
+    const v = $("#src").value; source = v;
+    if (!v) return;
+    const [kind, ...rest] = v.split(":"); const id = rest.join(":");
+    const x = (kind === "news" ? S.sources.news : kind === "faq" ? S.sources.faq : S.sources.pages).find((y) => y.id === id); if (!x) return;
+    F("title").value = x.title; F("summary").value = x.summary; F("url").value = x.url; F("image").value = x.image || ""; F("tags").value = (x.tags || []).join(", ");
+    paintImg(); paintUrl();
+  }
+  $("#src").addEventListener("change", pick);
+  const abs = (u) => !u ? "" : /^https?:/.test(u) ? u : (S.site || location.origin) + (u.startsWith("/") ? u : "/" + u);
+  function paintImg() { const u = F("image").value.trim(); $("#imgPrev").hidden = !u; if (u) $("#imgPrev").src = /^https?:/.test(u) ? u : u; }
+  function paintUrl() { const u = F("url").value.trim(); $("#urlHint").textContent = u ? "Shared as " + abs(u) : "Optional. Posts link to your live site address."; }
+  F("image").addEventListener("change", paintImg); F("url").addEventListener("input", paintUrl);
+  $("#imgUp").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    $("#imgHint").textContent = "Uploading…";
+    try { const { url } = await api("POST", "/api/admin/news-images", null, f); F("image").value = url; paintImg(); $("#imgHint").textContent = "Uploaded."; } catch (err) { $("#imgHint").textContent = err.message; }
+  });
+
+  // ---- cards ----
+  const xLen = (t) => t.replace(/https?:\/\/\S+/g, "x".repeat(23)).length;
+  const lenOf = (c, t) => (c === "x" ? xLen(t) : c === "bluesky" ? [...t].length : t.length);
+  function withUtm(url, ch) { try { const u = new URL(abs(url)); if (u.origin === new URL(S.site || location.origin).origin) { u.searchParams.set("utm_source", ch); u.searchParams.set("utm_medium", "social"); u.searchParams.set("utm_campaign", "b2f-admin"); } return u.href; } catch { return url; } }
+  function share(c, text) {
+    const url = current.url, l = url ? withUtm(url, c) : "";
+    if (c === "facebook") return url ? "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(l) : "https://www.facebook.com/";
+    if (c === "linkedin") return url ? "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(l) : "https://www.linkedin.com/feed/";
+    if (c === "x") return "https://x.com/intent/post?text=" + encodeURIComponent(l ? text.replace(l, "").trim() : text) + (l ? "&url=" + encodeURIComponent(l) : "");
+    if (c === "bluesky") return "https://bsky.app/intent/compose?text=" + encodeURIComponent(text);
+    return "https://www.instagram.com/";
+  }
+  function paintCards(text) {
+    $("#cards").innerHTML = ORDER.map((c) => { const ch = S.channels[c]; return `<section class="card" data-ch="${c}">
+      <header><h3>${esc(ch.name)}</h3><span class="pill${ch.connected ? "" : " off"}"${ch.connected ? ' style="border-color:var(--teal);color:var(--teal)"' : ""}>${ch.connected ? "Connected" : "Share only"}</span></header>
+      <textarea aria-label="${esc(ch.name)} post">${esc(text[c] || "")}</textarea>
+      <div class="meta"><span class="n"></span>${ch.connected ? `<label class="check" style="margin:0;font-size:13px;text-transform:none;letter-spacing:0"><input type="checkbox" class="sel" checked> Post here</label>` : ""}</div>
+      <div class="btns">
+        ${c === "instagram" ? `<button class="btn" type="button" data-act="copy">Copy caption</button><button class="btn" type="button" data-act="img">Open image</button><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener" data-act="ig">Open Instagram ↗</a>` : `<button class="btn" type="button" data-act="share">Share on ${esc(ch.name.split(" ")[0])} ↗</button><button class="btn" type="button" data-act="copy">Copy</button>`}
+      </div>
+      ${c === "facebook" && !ch.connected ? '<p class="note" style="margin:0">Facebook\'s share window takes the link only; paste the copied text into it.</p>' : ""}
+      ${c === "linkedin" && !ch.connected ? '<p class="note" style="margin:0">LinkedIn\'s share window takes the link only; paste the copied text into it. To share as the company page, switch to the page in LinkedIn first.</p>' : ""}
+      ${c === "instagram" ? '<p class="note" style="margin:0">Instagram has no web share: copy the caption, save the image, and post from the app.</p>' : ""}
+      <div class="res" hidden></div>
+    </section>`; }).join("");
+    document.querySelectorAll(".card").forEach(count);
+    paintPostBar();
+  }
+  function count(card) {
+    const c = card.dataset.ch, t = card.querySelector("textarea").value, n = lenOf(c, t), lim = S.channels[c].limit;
+    card.querySelector(".n").innerHTML = `<span class="${n > lim ? "over" : ""}">${n.toLocaleString()} / ${lim.toLocaleString()}</span>${c === "x" ? " (links count as 23)" : ""}${c === "instagram" && !F("image").value.trim() ? ' · <span class="over">needs an image</span>' : ""}`;
+  }
+  $("#cards").addEventListener("input", (e) => { const card = e.target.closest(".card"); if (card) count(card); paintPostBar(); });
+  $("#cards").addEventListener("change", paintPostBar);
+  $("#cards").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return; const card = b.closest(".card"); const c = card.dataset.ch; const t = card.querySelector("textarea").value;
+    if (b.dataset.act === "copy") { try { await navigator.clipboard.writeText(t); toast("Copied."); } catch { card.querySelector("textarea").select(); toast("Press ⌘C to copy."); } }
+    if (b.dataset.act === "img") { const u = F("image").value.trim(); if (u) window.open(abs(u), "_blank", "noopener"); else toast("Add an image first."); }
+    if (b.dataset.act === "share") {
+      if ((c === "facebook" || c === "linkedin")) { try { await navigator.clipboard.writeText(t); toast("Post text copied: paste it into the share window."); } catch {} }
+      window.open(share(c, t), "_blank", "noopener,width=720,height=680");
+      api("POST", "/api/admin/social/shared", { channel: c, title: current.title, url: current.url, source }).then(load).catch(() => {});
+    }
+  });
+  function selected() { return [...document.querySelectorAll(".card")].filter((card) => S.channels[card.dataset.ch].connected && card.querySelector(".sel")?.checked).map((card) => card.dataset.ch); }
+  function paintPostBar() {
+    const sel = selected(), conn = ORDER.filter((c) => S.channels[c].connected);
+    $("#postBtn").disabled = !current || !sel.length;
+    $("#postNote").textContent = !current ? "Write the posts first." : !conn.length ? "No accounts connected for direct posting yet. Use the Share buttons, or connect accounts." : sel.length ? `Will post to: ${sel.map((c) => S.channels[c].name).join(", ")}.` : "Tick “Post here” on a connected account.";
+  }
+
+  $("#compose").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    current = { title: F("title").value.trim(), summary: F("summary").value.trim(), url: F("url").value.trim(), image: F("image").value.trim(), tags: F("tags").value.split(",").map((s) => s.trim()).filter(Boolean) };
+    if (!current.title && !current.summary) { toast("Add a headline or summary."); current = null; return; }
+    try { const { text } = await api("POST", "/api/admin/social/drafts", current); paintCards(text); $("#cards").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { toast(err.message); }
+  });
+
+  $("#postBtn").addEventListener("click", () => { const sel = selected(); $("#confirmText").textContent = `Post “${current.title || current.summary.slice(0, 60)}” to ${sel.map((c) => S.channels[c].name).join(", ")}?`; $("#confirmDlg").showModal(); });
+  $("#confirmNo").addEventListener("click", () => $("#confirmDlg").close());
+  $("#confirmYes").addEventListener("click", async () => {
+    $("#confirmDlg").close();
+    const sel = selected(); const text = {};
+    document.querySelectorAll(".card").forEach((card) => { text[card.dataset.ch] = card.querySelector("textarea").value; });
+    $("#postBtn").disabled = true; $("#postNote").textContent = "Posting…";
+    try {
+      const { entry } = await api("POST", "/api/admin/social/publish", { channels: sel, text, url: current.url, image: current.image, title: current.title, summary: current.summary, source });
+      for (const [c, r] of Object.entries(entry.results)) {
+        const box = document.querySelector(`.card[data-ch="${c}"] .res`); box.hidden = false;
+        box.className = "res " + (r.ok ? "ok" : "err");
+        box.innerHTML = r.ok ? `Posted.${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">View it ↗</a>` : ""}` : esc(r.error);
+      }
+      const ok = Object.values(entry.results).filter((r) => r.ok).length;
+      toast(`${ok} of ${sel.length} posted.`); await load();
+    } catch (err) { toast(err.message); }
+    paintPostBar();
+  });
+
+  function paintHistory() {
+    const h = S.history || [];
+    $("#histEmpty").hidden = h.length > 0;
+    $("#hist").innerHTML = h.map((x) => `<tr><td>${esc(new Date(x.at).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" }))}</td><td>${esc(x.title || "(untitled)")}${x.url ? `<br><a class="note" href="${esc(abs(x.url))}" target="_blank" rel="noopener">${esc(x.url)}</a>` : ""}</td><td>${Object.entries(x.results).map(([c, r]) => `<span class="r ${r.ok ? "ok" : "err"}">${r.ok ? "✓" : "✕"} ${esc(S.channels[c]?.name || c)}${r.manual ? " (share window)" : ""}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">↗</a>` : ""}${!r.ok && r.error ? `: ${esc(r.error.slice(0, 90))}` : ""}</span>`).join("")}</td></tr>`).join("");
+  }
+
+  // ---- setup ----
+  $("#setupBtn").addEventListener("click", () => {
+    $("#setupList").innerHTML = ORDER.map((c) => { const ch = S.channels[c]; return `<li><strong>${esc(ch.name)}</strong> · ${ch.connected ? '<span style="color:var(--teal)">keys found</span>' : `missing: ${ch.missing.map((k) => `<code>${esc(k)}</code>`).join(" ")}`}<br><span class="note">${SETUP[c]}</span><br><button class="btn" type="button" data-test="${c}" style="margin-top:6px;min-height:34px;font-size:12px">Test</button> <span class="note" data-testres="${c}"></span></li>`; }).join("");
+    $("#setupDlg").showModal();
+  });
+  $("#setupList").addEventListener("click", async (e) => { const b = e.target.closest("[data-test]"); if (!b) return; const out = document.querySelector(`[data-testres="${b.dataset.test}"]`); out.textContent = "Checking…"; try { const r = await api("POST", "/api/admin/social/test", { channel: b.dataset.test }); out.textContent = r.ok ? `Connected as ${r.account}` : r.error; out.style.color = r.ok ? "var(--teal)" : "var(--red)"; } catch (err) { out.textContent = err.message; } });
+  $("#setupClose").addEventListener("click", () => $("#setupDlg").close());
+
+  api("GET", "/api/admin/social").then(() => showApp()).catch(() => showLogin());
+})();
+</script>
+</body>
+</html>
