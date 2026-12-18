@@ -24,14 +24,15 @@ services:
         value: /var/data/uploads
       - key: SITE_URL
         value: https://www.brandedtofilm.com
-      # Secrets: Render asks for these when you create the Blueprint.
-      - key: LABS_API_KEY
-        sync: false
+      # Concierge IDs (not secret: useless without the API key).
       - key: LABS_AGENT_ID
-        sync: false
+        value: "8a141438-56ca-4279-a54d-21ff34d677c5"
       - key: LABS_KB_ID
-        sync: false
+        value: "9914459b-a62c-474c-9ff6-2ae66e2f3e41"
       - key: LABS_VOICE_ID
+        value: "532e79bd-c178-4e25-b6a5-78651434c15d"
+      # Secrets: entered in Render only, never stored here.
+      - key: LABS_API_KEY
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
