@@ -3,7 +3,7 @@
 //   node server.mjs        (Node 20.12+, no dependencies)
 import { UPLOADS_DIR } from "./lib/paths.mjs";
 import http from "node:http";
-import { readFileSync, existsSync, createReadStream, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, createReadStream, createWriteStream, statSync, writeFileSync, mkdirSync, renameSync, unlinkSync } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { labs, dataOf, events, ROOT } from "./lib/labs.mjs";
 import { randomBytes, timingSafeEqual, createHash } from "node:crypto";
@@ -291,6 +291,20 @@ async function adminRoutes(req, res, url) {
     res.writeHead(200, { "Content-Type": "application/json", "Content-Disposition": `attachment; filename="b2f-backup-${day}.json"`, "Cache-Control": "no-store" });
     return res.end(JSON.stringify(makeBackup()));
   }
+  if (thing === "media" && req.method === "POST" && id) {
+    if (!VIDEO_NAME.test(id)) return send(res, 400, { error: "Video names must be letters, numbers, - or _, ending .mp4, .webm or .mov." });
+    const dir = join(UPLOADS_DIR, "media"); mkdirSync(dir, { recursive: true });
+    const final = join(dir, id), tmp = final + ".part";
+    const LIMIT = 1024 * 1024 * 1024; let size = 0, tooBig = false;
+    const out = createWriteStream(tmp);
+    await new Promise((resolve, reject) => {
+      req.on("data", (c) => { size += c.length; if (size > LIMIT && !tooBig) { tooBig = true; req.unpipe(out); out.destroy(); req.destroy(); resolve(); } });
+      req.pipe(out); out.on("finish", resolve); out.on("error", reject); req.on("error", reject);
+    });
+    if (tooBig) { try { unlinkSync(tmp); } catch {} return; }
+    renameSync(tmp, final);
+    return send(res, 201, { url: `/${id}`, bytes: size });
+  }
   if (thing === "restore" && req.method === "POST") {
     const done = restoreBackup(await readBody(req, 400 * 1024 * 1024));
     // On Render the server restarts itself so every page picks up the restored data.
@@ -523,12 +537,15 @@ function homePage(req, res) {
 }
 
 // ---- static files from ./public ----
+const VIDEO_NAME = /^[A-Za-z0-9_-]+\.(mp4|webm|mov)$/;
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime", ".pdf": "application/pdf" };
 function serveStatic(req, res) {
   const url = new URL(req.url, "http://x");
   const rel = normalize(decodeURIComponent(url.pathname)).replace(/^([/\\])+/, "") || "index.html";
   if (rel.includes("..")) return send(res, 400, { error: "bad path" });
-  const file = rel.startsWith("uploads/") ? join(UPLOADS_DIR, rel.slice(8)) : join(ROOT, "public", rel);
+  let file = rel.startsWith("uploads/") ? join(UPLOADS_DIR, rel.slice(8)) : join(ROOT, "public", rel);
+  // Videos too big for GitHub live on the persistent disk (uploads/media) and are served from the site root.
+  if (!existsSync(file) && VIDEO_NAME.test(rel)) file = join(UPLOADS_DIR, "media", rel);
   if (!existsSync(file) || !statSync(file).isFile()) return send(res, 404, { error: "not found" });
   const type = TYPES[extname(file).toLowerCase()] || "application/octet-stream";
   // Public HTML pages get their <head> from the SEO settings; the admin pages don't.
