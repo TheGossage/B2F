@@ -15,6 +15,7 @@ import * as seo from "./lib/seo.mjs";
 import * as social from "./lib/social.mjs";
 import * as films from "./lib/films.mjs";
 import { makeBackup, restoreBackup } from "./lib/backup.mjs";
+import { followUps } from "./lib/followups.mjs";
 import { lookupFilm, describe as describeFilm, lookupPerson, describePerson } from "./lib/filmlookup.mjs";
 import { syncFilms, syncState as filmSyncState, schedule as scheduleFilmSync, isRunning as filmSyncRunning } from "./lib/filmsync.mjs";
 films.productions(); films.kingstonTitles(); // seeds data/productions.json and data/kingston-titles.json on first start
@@ -152,7 +153,8 @@ function withLocations(question, full) {
 }
 
 async function chat(req, res, ip) {
-  const { text, chatId: given } = await readJson(req);
+  const { text, chatId: given, asked: askedRaw } = await readJson(req);
+  const asked = Array.isArray(askedRaw) ? askedRaw.filter((q) => typeof q === "string").slice(-10).map((q) => q.slice(0, 300)) : [];
   if (typeof text !== "string" || !text.trim() || text.length > 1000) return send(res, 400, { error: "Ask a question of up to 1,000 characters." });
   if (!allow(ip)) return send(res, 429, { error: "That's a lot of questions at once. Please wait a minute." });
 
@@ -197,6 +199,8 @@ async function chat(req, res, ip) {
       console.log(`[films] concierge didn't know "${text.slice(0, 80)}"; Wikidata lookup ${found ? "answered" : "found nothing"}`);
       if (found) answer = found;
     }
+    // Suggested next questions, shown as buttons under the answer (never read aloud).
+    try { answer.next = followUps(text, answer, asked); } catch (err) { console.error("[followups]", err.message); }
     emit("answer", answer);
   } catch (err) {
     console.error("[chat]", err.message);

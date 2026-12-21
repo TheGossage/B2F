@@ -16,6 +16,14 @@
 .b2fc-bot.pending{color:#8C877E}
 .b2fc-link{display:block;margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b2f-accent);text-decoration:none}
 .b2fc-link:hover{text-decoration:underline}
+/* "Ask next": suggested follow-up questions under the latest answer. */
+.b2fc-next{display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:92%;animation:b2fc-next-in .25s ease-out both}
+.b2fc-next-label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C877E}
+.b2fc-next button{min-height:40px;padding:8px 14px;text-align:left;background:transparent;border:1px solid var(--b2f-line);color:#C9C3B8;font:500 13px/1.4 Inter,sans-serif;cursor:pointer;transition:border-color .15s ease,color .15s ease}
+.b2fc-next button::before{content:"\2192\00a0";color:var(--b2f-accent)}
+.b2fc-next button:hover{border-color:var(--b2f-accent);color:var(--b2f-text)}
+@keyframes b2fc-next-in{from{opacity:0;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.b2fc-next{animation:none}}
 .b2fc-label{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8C877E;margin-bottom:8px}
 .b2fc-row{display:flex;gap:8px}
 .b2fc-mic{width:52px;min-height:52px;flex:none;background:transparent;border:1px solid var(--b2f-accent);color:var(--b2f-accent);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}

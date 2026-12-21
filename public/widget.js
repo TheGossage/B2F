@@ -15,6 +15,7 @@
     ["Investing in B2F", "How can I invest in the Kingston studio?"],
   ];
   let chatId = sessionStorageGet("b2f-chat");
+  let asked = []; try { asked = JSON.parse(sessionStorageGet("b2f-asked") || "[]"); } catch {}
   let busy = false, speak = false, voiceAvailable = false, audio = null;
 
   root.classList.add("b2fc");
@@ -89,11 +90,12 @@
     q = (q || "").trim();
     if (!q || busy) return;
     busy = true; input.value = ""; stopAudio();
+    log.querySelectorAll(".b2fc-next").forEach((n) => n.remove()); // only the latest answer offers next steps
     addBubble("you", q);
     const bubble = addBubble("bot", "…");
     bubble.classList.add("pending");
     try {
-      const res = await fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: q, chatId }) });
+      const res = await fetch(API + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: q, chatId, asked }) });
       if (!res.ok || !res.body) { const e = await res.json().catch(() => ({})); throw new Error(e.error || "The assistant is unavailable right now."); }
       for await (const [event, data] of sse(res)) {
         if (event === "chat") { chatId = data.chatId; sessionStorageSet("b2f-chat", chatId); }
@@ -123,9 +125,24 @@
             bubble.appendChild(box);
             log.scrollTop = log.scrollHeight;
           }
+          if (data.next && data.next.length) {
+            const next = document.createElement("div");
+            next.className = "b2fc-next"; next.setAttribute("role", "group"); next.setAttribute("aria-label", "Ask next");
+            const lbl = document.createElement("span"); lbl.className = "b2fc-next-label"; lbl.textContent = "Ask next";
+            next.appendChild(lbl);
+            data.next.slice(0, 3).forEach((s) => {
+              const b = document.createElement("button");
+              b.type = "button"; b.textContent = s;
+              b.addEventListener("click", () => ask(s));
+              next.appendChild(b);
+            });
+            log.appendChild(next);
+          }
+          log.scrollTop = log.scrollHeight;
           if (speak && data.text) play(data.text);
         } else if (event === "error") throw new Error(data.message);
       }
+      asked = [...asked, q].slice(-10); sessionStorageSet("b2f-asked", JSON.stringify(asked));
     } catch (err) {
       bubble.classList.remove("pending");
       bubble.textContent = err.message || "Something went wrong. Please try again.";
