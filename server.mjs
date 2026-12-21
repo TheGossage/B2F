@@ -15,7 +15,7 @@ import * as seo from "./lib/seo.mjs";
 import * as social from "./lib/social.mjs";
 import * as films from "./lib/films.mjs";
 import { makeBackup, restoreBackup } from "./lib/backup.mjs";
-import { followUps } from "./lib/followups.mjs";
+import { followUps, bestQa } from "./lib/followups.mjs";
 import { lookupFilm, describe as describeFilm, lookupPerson, describePerson } from "./lib/filmlookup.mjs";
 import { syncFilms, syncState as filmSyncState, schedule as scheduleFilmSync, isRunning as filmSyncRunning } from "./lib/filmsync.mjs";
 films.productions(); films.kingstonTitles(); // seeds data/productions.json and data/kingston-titles.json on first start
@@ -152,6 +152,28 @@ function withLocations(question, full) {
   return answer;
 }
 
+// Which Q&A topics (categories) the knowledge base thinks a question is about, best first.
+// Uses Rezolve's knowledge-base search, which costs no credits.
+async function qaTopics(question) {
+  const kb = process.env.LABS_KB_ID;
+  if (!kb) return [];
+  try {
+    const r = await labs("POST", "/unstructured-data/search", { knowledgeBaseId: kb, query: question.slice(0, 300), searchMode: "hybrid", limit: 3 });
+    if (!r.ok) return [];
+    const results = (await r.json()).data?.results ?? [];
+    const ids = [];
+    for (const hit of results) for (const m of JSON.stringify(hit).matchAll(/\/faq#(c-[a-z0-9-]+)/g)) if (!ids.includes(m[1])) ids.push(m[1]);
+    return ids.slice(0, 1);
+  } catch { return []; }
+}
+// When the concierge says it doesn't know, answer from the site's own Q&A if it covers the question.
+async function answerFromQa(question) {
+  const categoryIds = await qaTopics(question);
+  const qa = bestQa(question, { categoryIds });
+  if (!qa) return null;
+  return { text: qa.text, link: { ...qa.link, title: "the full answer" }, fromQa: qa.question };
+}
+
 async function chat(req, res, ip) {
   const { text, chatId: given, asked: askedRaw } = await readJson(req);
   const asked = Array.isArray(askedRaw) ? askedRaw.filter((q) => typeof q === "string").slice(-10).map((q) => q.slice(0, 300)) : [];
@@ -198,9 +220,16 @@ async function chat(req, res, ip) {
       const found = plural ? (await asPerson()) || (await asFilm()) : (await asFilm()) || (await asPerson());
       console.log(`[films] concierge didn't know "${text.slice(0, 80)}"; Wikidata lookup ${found ? "answered" : "found nothing"}`);
       if (found) answer = found;
+      else {
+        const qa = await answerFromQa(text);
+        console.log(`[qa] concierge didn't know "${text.slice(0, 80)}"; ${qa ? `answered from the Q&A: "${qa.fromQa}"` : "no Q&A match"}`);
+        // "Yes."/"No." only makes sense next to the question it answers, so name that question first.
+        if (qa) answer = { text: /^(yes|no)\b/i.test(qa.text) ? `${qa.fromQa} ${qa.text}` : qa.text, link: qa.link, fromQa: qa.fromQa };
+      }
     }
     // Suggested next questions, shown as buttons under the answer (never read aloud).
-    try { answer.next = followUps(text, answer, asked); } catch (err) { console.error("[followups]", err.message); }
+    try { answer.next = followUps(text, answer, answer.fromQa ? [...asked, answer.fromQa] : asked); } catch (err) { console.error("[followups]", err.message); }
+    delete answer.fromQa;
     emit("answer", answer);
   } catch (err) {
     console.error("[chat]", err.message);
